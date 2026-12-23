@@ -63,4 +63,70 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
       },
     ],
   },
+  {
+    id: 'adult-skilled-work', age: 40, kicker: '三岁后的熟练工', icon: 'check', pool: 'core', season: '全年', tags: ['成年', '工作', '熟练'], softLinks: ['adult-region-duty'],
+    title: (game) => ({ city: '电梯到了，我会先等', country: '院门的事，不用提醒了', grassland: '羊群一动，我知道往哪边' })[game.home],
+    paragraphs: (game) => [
+      {
+        city: '楼道里的铁盒子“叮”了一声，你不再探头研究里面换了什么味道，只往旁边让出半步，给要出来的人留出位置。',
+        country: '院门被风吹开一条缝，你正在软垫上趴着。听见那一点门轴声，你就起身走过去，先把门边闻了一圈。',
+        grassland: '坡上的羊慢慢散开，你没有立刻冲过去，只顺着风向绕到外侧。老牧羊犬坐在后面，连站都没有站起来。',
+      }[game.home],
+      '主人还没有开口。你已经知道这件事该怎么做，但也记得留一点时间，等那个熟悉的口令。',
+    ],
+    choices: () => [
+      {
+        id: 'lead', label: '自己先做好', hint: '学过的步骤，我都记得', icon: 'check', effect: { wit: 8, courage: 5 },
+        result: (game) => game.home === 'city'
+          ? '你等人出来，再和主人一起走进去。门关上时，你稳稳坐在主人脚边，没有再被换楼层的味道吓一跳。'
+          : game.home === 'country'
+            ? '你先检查门缝，再坐到主人平时站的位置。主人赶来时，院门已经关好，你正端坐在旁边等下一步。'
+            : '你从外侧慢慢收拢羊群，没有多抢一步。主人吹响收工的哨子时，老牧羊犬这才起身和你一起回去。',
+      },
+      {
+        id: 'cooperate', label: '和主人配合', hint: '我会做，也听主人的', icon: 'heart', effect: { bond: 9, social: 4 },
+        result: '你先做好自己的那一半，再回头看主人。主人补上下一步口令，你们把这件做过许多次的小事，又稳稳完成了一次。',
+      },
+    ],
+  },
+  {
+    id: 'adult-little-help', age: 44, kicker: '生活里的搭把手', icon: 'gift', pool: 'core', season: '全年', tags: ['成年', '主人', '责任'],
+    title: () => '主人掉了东西，我先看见了',
+    paragraphs: () => [
+      '主人抱着今天买回来的东西，手臂上挂着一个袋子，怀里还有一盒。钥匙从袋口滑出来，落在地上，轻轻响了一声。主人没有听见。',
+      '你低头闻了闻钥匙，又抬头看看主人。那串东西有家门口的味道，也有主人手掌的味道。它不能就这么躺在地上。',
+    ],
+    choices: () => [
+      {
+        id: 'pickup', label: '叼起来送回去', hint: '轻轻咬住，不让它再跑', icon: 'gift', effect: { wit: 7, bond: 7 },
+        result: '你小心叼起钥匙，追上主人，再把它们放进空下来的手里。主人把怀里的东西放到桌上，蹲下来摸了摸你的头，又把钥匙收进口袋。',
+      },
+      {
+        id: 'alert', label: '叫主人回头看', hint: '我不碰，主人来捡也好', icon: 'sound', effect: { social: 6, bond: 6, mood: 4 },
+        result: '你站在钥匙旁边汪了一声，主人回头看见，立刻腾出手捡起来。你跟着主人走到桌边，看他把钥匙和晚饭都放稳。',
+      },
+    ],
+  },
+  {
+    id: 'adult-weather-duty', age: 48, kicker: '四岁天气值班', icon: 'cloud', pool: 'core', season: '全年', tags: ['成年', '天气', '责任'], softLinks: ['thunder-night', 'adult-calm-thunder'],
+    title: () => '雨还没下，我先去喊主人',
+    paragraphs: (game) => [
+      '风忽然变重了，云后面有低低的响声。你没有躲起来，只抬头闻了闻：湿土味越来越近，今天的主人还没有把外面的东西收回来。',
+      {
+        city: '阳台上的毛巾被吹得一鼓一鼓，主人的衣服还挂在外面。你跑到门边，又回头看了看客厅。',
+        country: '院里的粮食还铺在阳光下，装谷物的筐没有盖好。你绕着院墙跑了一步，又看向厨房。',
+        grassland: '围栏边的工具还没有收，羊群也开始往有遮蔽的地方挪。你站在风口，主人正在不远处整理缰绳。',
+      }[game.home],
+    ],
+    choices: () => [
+      {
+        id: 'notify', label: '叫主人来收', hint: '先报信，再一起做', icon: 'sound', effect: { bond: 8, wit: 5 },
+        result: '你冲着主人叫了两声，等他看见外面的天，再带他走到该收的地方。第一滴雨落下时，你们已经把最后一样东西放回了屋里。',
+      },
+      {
+        id: 'guard', label: '守着要收的东西', hint: '主人来以前，我先看着', icon: 'shield', effect: { courage: 5, mood: 6, bond: 4 },
+        result: '你坐在该收的东西旁边，没有自己乱拖。主人赶来时，你往旁边让出一步，再陪他把东西一件件收好。雨下起来以后，你已经趴在干燥的窝边了。',
+      },
+    ],
+  },
 ]
