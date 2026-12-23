@@ -39,7 +39,7 @@ export default function NamingCard({ game, onSelect, onReroll, onConfirm }: Nami
           </button>
         ))}
       </div>
-      <button type="button" className="name-reroll" onClick={() => { setCustomName(''); onReroll() }}><Dices size={14} />随机换一批</button>
+      <button type="button" className="name-reroll" onClick={() => { setCustomName(''); onReroll() }}><Dices size={14} />换一批名字</button>
       <form onSubmit={(submitEvent) => { submitEvent.preventDefault(); onConfirm(customName.trim() || game.name) }}>
         <label className="custom-name-label" htmlFor="dog-custom-name">或者，亲自取一个名字</label>
         <input id="dog-custom-name" className="custom-name-input" value={customName} onChange={(changeEvent) => setCustomName(changeEvent.target.value)} maxLength={12} placeholder="输入 1—12 个字" autoComplete="off" />

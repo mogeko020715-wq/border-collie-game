@@ -555,7 +555,15 @@ function gameOnlyEscapeText() {
 
 const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS]
 export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...ALL_RANDOM_EVENTS]
-const RANDOM_EVENTS_PER_LIFE = 5
+const RANDOM_EVENTS_PER_LIFE = 6
+const REQUIRED_CHILDHOOD_IDS = new Set(['birth', 'vaccine', 'vaccine-boost', 'outing', 'training', 'birthday'])
+const REQUIRED_LIFE_EVENTS = [
+  ...STORY_EVENTS.filter((event) => REQUIRED_CHILDHOOD_IDS.has(event.id)),
+  ...ADULT_EVENTS,
+  ...DRAFTED_ADULT_EVENTS,
+  ...INBOX_ADULT_EVENTS,
+]
+const CHILDHOOD_ROTATION_EVENTS = STORY_EVENTS.filter((event) => !REQUIRED_CHILDHOOD_IDS.has(event.id))
 
 export type EventIdentity = Pick<GameState, 'home' | 'sex' | 'coat' | 'litterTogether' | 'householdDogs' | 'householdCats' | 'birthOrder' | 'litterSize'>
 
@@ -578,36 +586,53 @@ export function matchesEventCondition(condition: EventCondition | undefined, gam
   return true
 }
 
+function selectWeightedEvent(pool: StoryEvent[], included: StoryEvent[], seenEventIds: ReadonlySet<string>) {
+  const includedIds = new Set(included.map((event) => event.id))
+  const weights = pool.map((event) => {
+    const linked = event.softLinks?.some((id) => includedIds.has(id)) || included.some((includedEvent) => includedEvent.softLinks?.includes(event.id))
+    const collectionWeight = seenEventIds.has(event.id) ? 0.75 : 2.5
+    return (event.weight ?? 1) * (linked ? 2 : 1) * collectionWeight
+  })
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
+  let roll = Math.random() * totalWeight
+  let index = pool.length - 1
+  for (let candidate = 0; candidate < pool.length; candidate++) {
+    roll -= weights[candidate]
+    if (roll < 0) {
+      index = candidate
+      break
+    }
+  }
+  return pool[index]
+}
+
 export function buildDeck(
   identity: EventIdentity,
   randomEvents: StoryEvent[] = ALL_RANDOM_EVENTS,
-  coreEvents: StoryEvent[] = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS],
+  coreEvents: StoryEvent[] = REQUIRED_LIFE_EVENTS,
   randomCount = RANDOM_EVENTS_PER_LIFE,
+  seenEventIds: ReadonlySet<string> = new Set(),
 ) {
   const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity))
-  const drawn: StoryEvent[] = []
-  const usedMutexGroups = new Set(core.map((event) => event.mutexGroup).filter((group): group is string => Boolean(group)))
-  const pool = randomEvents.filter((event) => matchesEventCondition(event.condition, identity) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
+  const coreIds = new Set(core.map((event) => event.id))
+  const rotationPool = CHILDHOOD_ROTATION_EVENTS.filter((event) => matchesEventCondition(event.condition, identity) && !coreIds.has(event.id))
+  const rotation: StoryEvent[] = []
+  while (rotation.length < 2 && rotationPool.length > 0) {
+    const selected = selectWeightedEvent(rotationPool, [...core, ...rotation], seenEventIds)
+    rotation.push(rotationPool.splice(rotationPool.indexOf(selected), 1)[0])
+  }
 
-  while (drawn.length < randomCount && pool.length > 0) {
-    const included = [...core, ...drawn]
-    const includedIds = new Set(included.map((event) => event.id))
-    const weights = pool.map((event) => {
-      const linked = event.softLinks?.some((id) => includedIds.has(id)) || included.some((includedEvent) => includedEvent.softLinks?.includes(event.id))
-      return (event.weight ?? 1) * (linked ? 3 : 1)
-    })
-    const totalWeight = weights.reduce((sum, weight) => sum + weight, 0)
-    let roll = Math.random() * totalWeight
-    let index = pool.length - 1
-    for (let candidate = 0; candidate < pool.length; candidate++) {
-      roll -= weights[candidate]
-      if (roll < 0) {
-        index = candidate
-        break
-      }
-    }
-    const selected = pool.splice(index, 1)[0]
+  const opening = [...core, ...rotation]
+  const openingIds = new Set(opening.map((event) => event.id))
+  const usedMutexGroups = new Set(opening.map((event) => event.mutexGroup).filter((group): group is string => Boolean(group)))
+  const pool = randomEvents.filter((event) => matchesEventCondition(event.condition, identity) && !openingIds.has(event.id) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
+  const drawn: StoryEvent[] = []
+
+  const drawFrom = (candidates: StoryEvent[]) => {
+    if (candidates.length === 0) return
+    const selected = selectWeightedEvent(candidates, [...opening, ...drawn], seenEventIds)
     drawn.push(selected)
+    pool.splice(pool.indexOf(selected), 1)
     if (selected.mutexGroup) {
       usedMutexGroups.add(selected.mutexGroup)
       for (let candidate = pool.length - 1; candidate >= 0; candidate--) {
@@ -616,7 +641,21 @@ export function buildDeck(
     }
   }
 
-  return [...core, ...drawn]
+  if (randomCount === RANDOM_EVENTS_PER_LIFE) {
+    const ageSlots = [
+      { minAge: 0, maxAge: 6, count: 3 },
+      { minAge: 7, maxAge: 12, count: 2 },
+      { minAge: 13, maxAge: 24, count: 1 },
+    ]
+    for (const slot of ageSlots) {
+      for (let index = 0; index < slot.count; index += 1) {
+        drawFrom(pool.filter((event) => event.age >= slot.minAge && event.age <= slot.maxAge))
+      }
+    }
+  }
+  while (drawn.length < randomCount && pool.length > 0) drawFrom(pool)
+
+  return [...opening, ...drawn]
     .sort((left, right) => left.age - right.age)
     .map((event) => event.id)
 }
@@ -674,13 +713,13 @@ function randomCoat(): CoatKey {
   return coats[Math.floor(Math.random() * coats.length)]
 }
 
-export function createNewGame(): GameState {
+export function createNewGame(options: { seenEventIds?: string[]; preferredHome?: HomeKey } = {}): GameState {
   if (import.meta.env?.DEV) {
     const issues = validateStoryEvents()
     if (issues.length > 0) throw new Error(`剧情配置校验失败：\n${issues.join('\n')}`)
   }
   const homes: HomeKey[] = ['city', 'country', 'grassland']
-  const home = homes[Math.floor(Math.random() * homes.length)]
+  const home = options.preferredHome ?? homes[Math.floor(Math.random() * homes.length)]
   const litterSize = randomInt(2, 6)
   const litterTogether = home === 'grassland' && Math.random() < 0.55
   const companionRoll = Math.random()
@@ -691,7 +730,13 @@ export function createNewGame(): GameState {
   const coat = randomCoat()
   const birthOrder = randomInt(1, litterSize)
   const nameOptions = drawNameOptions(home, coat)
-  const deck = buildDeck({ home, sex, coat, litterTogether, householdDogs, householdCats, birthOrder, litterSize })
+  const deck = buildDeck(
+    { home, sex, coat, litterTogether, householdDogs, householdCats, birthOrder, litterSize },
+    ALL_RANDOM_EVENTS,
+    REQUIRED_LIFE_EVENTS,
+    RANDOM_EVENTS_PER_LIFE,
+    new Set(options.seenEventIds ?? []),
+  )
   return {
     version: 3,
     lifeId: createLifeId(),
@@ -763,6 +808,12 @@ function formedPersonality(game: GameState, eventId: string, choiceId: string): 
   return candidates.find((candidate) => !game.personalityTags.includes(candidate))
 }
 
+export function applyStatDelta(value: number, delta: number) {
+  if (delta <= 0) return Math.max(0, value + delta)
+  const factor = value < 70 ? 1 : value < 85 ? 0.55 : value < 95 ? 0.3 : 0.1
+  return Math.min(100, value + Math.floor(delta * factor))
+}
+
 export function makeChoice(game: GameState, choiceId: string): GameState {
   if (game.phase !== 'story') return game
   const event = currentEvent(game)
@@ -773,7 +824,7 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
   const actualDelta: Partial<Stats> = {}
   for (const key of Object.keys(choice.effect) as StatKey[]) {
     const before = stats[key]
-    stats[key] = Math.max(0, Math.min(100, before + (choice.effect[key] ?? 0)))
+    stats[key] = applyStatDelta(before, choice.effect[key] ?? 0)
     actualDelta[key] = stats[key] - before
   }
   const result = typeof choice.result === 'function' ? choice.result(game) : choice.result

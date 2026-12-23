@@ -575,3 +575,10 @@ button.result-reward:active { transform: scale(.99); }
 
 .keepsake-collection-heading > div { display: flex; align-items: center; gap: 9px; }
 .keepsake-chips span { cursor: help; }
+
+.home-preference { margin: 0 0 17px; padding: 12px; border: 1px solid var(--dog-line); border-radius: 11px; background: rgba(238, 231, 214, .32); text-align: left; }
+.home-preference > span { display: block; margin-bottom: 9px; color: var(--dog-copy); font-size: 11px; font-weight: 650; }
+.home-preference > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.home-preference button { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 34px; padding: 6px 4px; border: 1px solid var(--dog-line); border-radius: 7px; color: var(--dog-muted); background: var(--dog-paper-light); font-size: 10px; cursor: pointer; }
+.home-preference button.selected { border-color: var(--dog-green); color: var(--dog-green-dark); background: var(--dog-green-soft); }
+.home-preference small { display: block; margin-top: 8px; color: var(--dog-muted); font-size: 10px; line-height: 1.6; }

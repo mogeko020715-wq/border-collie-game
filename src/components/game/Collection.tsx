@@ -116,7 +116,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
           </div>
           {visibleEvents.length === 0 && <div className="empty-state"><BookOpen size={30} /><h3>这一页还空着</h3><p>回到生活里走几步，遇见的事会自己留在这里。</p></div>}
           {remainingEvents > 0 && <button className="collection-more" onClick={() => setVisibleLimit((limit) => limit + EVENT_PAGE_SIZE)}>再看一些 <span>还有 {remainingEvents} 段</span></button>}
-          <p className="collection-tip"><Dices size={15} />重开不会清空图鉴 · 已保存 {legacy.endings.length} 段成年回忆</p>
+          <p className="collection-tip"><Dices size={15} />重新开始不会清空图鉴 · 已保存 {legacy.endings.length} 个成年结局</p>
         </>
       )}
 

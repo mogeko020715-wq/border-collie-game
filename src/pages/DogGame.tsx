@@ -23,7 +23,7 @@ import {
   HOME_META, makeChoice, parseSavedGame, rerollNameOptions, STAT_META, ageLabel,
 } from '../game/dog-story'
 import { companionNoteFor } from '../game/dog-feedback'
-import type { GameState, StatKey } from '../game/dog-story'
+import type { GameState, HomeKey, StatKey } from '../game/dog-story'
 import { LEGACY_STORAGE_KEY, mergeGameIntoLegacy, parseLegacy } from '../game/dog-progress'
 import type { LegacyState } from '../game/dog-progress'
 import { readStorage, writeStorage } from '../game/dog-storage'
@@ -41,7 +41,7 @@ function initialGame() {
     const migrated = parseSavedGame(readStorage(key))
     if (migrated) return migrated
   }
-  return createNewGame()
+  return createNewGame({ seenEventIds: initialLegacy().unlocked })
 }
 
 function initialLegacy() {
@@ -67,6 +67,7 @@ export default function DogGame() {
   const [journalSection, setJournalSection] = useState<JournalSection>('memories')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
+  const [nextHome, setNextHome] = useState<HomeKey | 'random'>('random')
   const [celebration, setCelebration] = useState<CelebrationType | null>(null)
   const mainRef = useRef<HTMLElement>(null)
   const event = currentEvent(game)
@@ -94,7 +95,10 @@ export default function DogGame() {
   }
 
   const restart = () => {
-    commitGame(createNewGame())
+    commitGame(createNewGame({
+      seenEventIds: legacy.unlocked,
+      preferredHome: nextHome === 'random' ? undefined : nextHome,
+    }))
     setTab('life')
     setJournalSection('memories')
     setSettingsOpen(false)
@@ -192,7 +196,7 @@ export default function DogGame() {
               <span className="dog-brand-subtitle">边牧成长手记</span>
             </div>
             {game.phase === 'naming' ? (
-              <span className="dog-new-life">新的小狗</span>
+              <span className="dog-new-life">新的故事</span>
             ) : (
               <button className="icon-button" onClick={() => setSettingsOpen(true)} aria-label="打开游戏设置" title="游戏设置">
                 <Settings size={18} />
@@ -341,7 +345,7 @@ export default function DogGame() {
         <GameDialog
           title="游戏设置"
           titleId="settings-title"
-          description="存好当前进度，也可以换只小狗重新开始。"
+          description="存好当前进度，也可以重新开始。"
           icon={<Settings size={26} />}
           className="settings-modal"
           onClose={() => setSettingsOpen(false)}
@@ -355,22 +359,35 @@ export default function DogGame() {
             onExport={exportSave}
             onImport={importSave}
           />
-          <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />换一只小狗</button>
+          <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />重新开始</button>
         </GameDialog>
       )}
 
       {resetOpen && (
         <GameDialog
-          title="要换一只小狗吗？"
+          title="要重新开始吗？"
           titleId="restart-title"
-          description="出生地、性别、毛色、同窝排行和主人家宠物结构会重新随机。当前成长册将清空，但图鉴、性格标签和成年称号会保留。"
+          description="重新开始后，出生地、性别、毛色、同窝排行和家庭伙伴会重新随机。当前成长册会重置，图鉴、性格标签和成年称号继续保留。"
           icon={<Dices size={28} />}
           onClose={() => setResetOpen(false)}
         >
+          {legacy.endings.length > 0 && (
+            <div className="home-preference">
+              <span>下一世出生地</span>
+              <div role="group" aria-label="选择下一世出生地">
+                <button className={nextHome === 'random' ? 'selected' : ''} onClick={() => setNextHome('random')} aria-pressed={nextHome === 'random'}>随机</button>
+                {(['city', 'country', 'grassland'] as HomeKey[]).map((home) => {
+                  const Icon = HOME_ICONS[home]
+                  return <button className={nextHome === home ? 'selected' : ''} key={home} onClick={() => setNextHome(home)} aria-pressed={nextHome === home}><Icon size={13} />{HOME_META[home].short}</button>
+                })}
+              </div>
+              <small>未见过的剧情会更常出现。</small>
+            </div>
+          )}
           <div className="modal-possibilities"><span>三种出生地</span><span>独宠 / 多宠家庭</span><span>随机性别毛色</span></div>
           <div className="modal-actions">
-            <button className="secondary-button" onClick={() => setResetOpen(false)}>继续这辈子</button>
-            <button className="primary-button" onClick={restart}>随机换一只</button>
+            <button className="secondary-button" onClick={() => setResetOpen(false)}>返回当前故事</button>
+            <button className="primary-button" onClick={restart}>{nextHome === 'random' ? '重新开始' : `去${HOME_META[nextHome].short}生活`}</button>
           </div>
         </GameDialog>
       )}

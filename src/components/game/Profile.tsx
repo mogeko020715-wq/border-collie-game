@@ -94,9 +94,9 @@ export default function Profile({ game, legacy }: ProfileProps) {
       <button className="profile-stats-toggle" onClick={() => setShowAllStats((visible) => !visible)} aria-expanded={showAllStats}>
         {showAllStats ? <><ChevronUp size={14} />收起次要本事</> : <><ChevronDown size={14} />查看全部 {statKeys.length} 项本事</>}
       </button>
-      <div className="profile-section-title"><span>以前的小狗</span><small>{legacy.endings.length} 只走完成年</small></div>
+      <div className="profile-section-title"><span>成年档案</span><small>{legacy.endings.length} 个成年结局</small></div>
       {legacy.endings.length === 0 ? (
-        <div className="life-archive-empty"><Award size={21} /><p>这只小狗长大后，名字和成年称号会留在这里。</p></div>
+        <div className="life-archive-empty"><Award size={21} /><p>完成成长后，名字和成年称号会留在这里。</p></div>
       ) : (
         <div className="life-archive">
           {legacy.endings.map((record) => {

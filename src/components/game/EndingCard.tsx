@@ -57,7 +57,7 @@ export default function EndingCard({ game, legacy, onRestart, onOpenJournal }: E
       </div>
       <p className="ending-plan"><Award size={14} />成长小目标完成 {completedGoals}/{goals.length}</p>
       <div className="ending-next"><strong>{presentation.nextTitle}</strong><p>{presentation.nextText}</p></div>
-      <button className="continue-button" onClick={onRestart}><RotateCcw size={17} />随机换一只小狗</button>
+      <button className="continue-button" onClick={onRestart}><RotateCcw size={17} />重新开始</button>
       <button className="ending-journal-button" onClick={onOpenJournal}><ScrollText size={16} />再看看这只小狗的成长册</button>
     </article>
   )
