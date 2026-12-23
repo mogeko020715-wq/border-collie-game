@@ -1,0 +1,11 @@
+{
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "spec": "cover-source.html",
+  "spec_sha256": "3baa1ae79aa7e0f2ddd9c816da768d46b161700a313efd92e45f5ee59a43762a",
+  "output": "../public/cover-768x1024.png",
+  "width": 768,
+  "height": 1024,
+  "ratio": "3:4"
+}

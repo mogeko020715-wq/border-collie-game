@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="demo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f4e9" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="小狗在人间体验版" />
+    <meta name="description" content="免费体验一只边牧的成长日常：随机出生、起名、剧情选择、性格与珍贵回忆收集。" />
+    <link rel="icon" type="image/svg+xml" href="./dog-icon.svg" />
+    <title>小狗在人间 · 免费体验版</title>
+    <style>
+      .startup-screen { box-sizing: border-box; min-height: 100vh; padding: 96px 28px; color: #30372f; background: #f8f4e9; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; text-align: center; }
+      .startup-screen h1 { margin: 0 0 18px; font-size: 28px; }
+      .startup-screen p { margin: 10px 0; color: #73766a; font-size: 14px; line-height: 1.8; }
+      .startup-error { padding: 40px 24px; color: #a45242; background: #f8f4e9; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="startup-screen" aria-busy="true">
+        <h1>小狗在人间 · 免费体验版</h1>
+        <p>一只边牧，从出生到两岁的成长手记。</p>
+        <p role="status">正在准备第一段狗生。若长时间未就绪，请退出后重新打开。</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

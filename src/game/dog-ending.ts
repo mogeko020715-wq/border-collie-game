@@ -46,7 +46,7 @@ export function endingPresentationFor(game: GameState, legacy: LegacyState) {
   const summary = adjectives.length > 0
     ? `你${adjectives.slice(0, 2).join('、')}。${ending.text}`
     : ending.text
-  const keepsake = game.keepsakes.at(-1)
+  const keepsake = game.keepsakes[game.keepsakes.length - 1]
 
   return {
     ending,

@@ -23,16 +23,18 @@ import {
   HOME_META, makeChoice, parseSavedGame, rerollNameOptions, STAT_META, ageLabel,
 } from '../game/dog-story'
 import { companionNoteFor } from '../game/dog-feedback'
+import { IS_DEMO } from '../game/edition'
 import type { GameState, HomeKey, StatKey } from '../game/dog-story'
 import { LEGACY_STORAGE_KEY, mergeGameIntoLegacy, parseLegacy } from '../game/dog-progress'
 import type { LegacyState } from '../game/dog-progress'
-import { readStorage, writeStorage } from '../game/dog-storage'
+import { GAME_STORAGE_KEY, PREVIOUS_GAME_STORAGE_KEYS, flushStorage, readStorage, subscribeToStorageErrors, writeStorage, writeStorageAndWait } from '../game/dog-storage'
 import { createSaveBundle, loadSaveSlots, parseSaveBundle, SAVE_SLOTS_STORAGE_KEY } from '../game/dog-saves'
 import type { SaveBundle, SaveSlotId, SaveSlots } from '../game/dog-saves'
 import './DogGame.css'
+import './DogGame.compat.css'
 
-const STORAGE_KEY = 'border-collie-life-v3'
-const PREVIOUS_STORAGE_KEYS = ['border-collie-life-v2']
+const STORAGE_KEY = GAME_STORAGE_KEY
+const PREVIOUS_STORAGE_KEYS = PREVIOUS_GAME_STORAGE_KEYS
 
 function initialGame() {
   const current = parseSavedGame(readStorage(STORAGE_KEY))
@@ -69,6 +71,9 @@ export default function DogGame() {
   const [resetOpen, setResetOpen] = useState(false)
   const [nextHome, setNextHome] = useState<HomeKey | 'random'>('random')
   const [celebration, setCelebration] = useState<CelebrationType | null>(null)
+  const [transferMode, setTransferMode] = useState<'export' | 'import' | null>(null)
+  const [transferText, setTransferText] = useState('')
+  const [transferError, setTransferError] = useState('')
   const mainRef = useRef<HTMLElement>(null)
   const event = currentEvent(game)
   const HomeIcon = HOME_ICONS[game.home]
@@ -76,6 +81,20 @@ export default function DogGame() {
   const growthGoals = growthGoalsFor(game)
   const completedGoals = growthGoals.filter((goal) => goal.complete).length
   const companionNote = companionNoteFor(game)
+
+  useEffect(() => subscribeToStorageErrors(setAutoSaveFailed), [])
+
+  useEffect(() => {
+    const flushBeforeLeaving = () => {
+      if (document.visibilityState === 'hidden') void flushStorage()
+    }
+    document.addEventListener('visibilitychange', flushBeforeLeaving)
+    window.addEventListener('pagehide', flushBeforeLeaving)
+    return () => {
+      document.removeEventListener('visibilitychange', flushBeforeLeaving)
+      window.removeEventListener('pagehide', flushBeforeLeaving)
+    }
+  }, [])
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -106,9 +125,10 @@ export default function DogGame() {
     setCelebration(null)
   }
 
-  const storeSlots = (nextSlots: SaveSlots, notice: string) => {
-    if (!writeStorage(SAVE_SLOTS_STORAGE_KEY, JSON.stringify(nextSlots))) {
-      setSaveNotice('浏览器拒绝了本地写入，请改用“导出备份”保存文件。')
+  const storeSlots = async (nextSlots: SaveSlots, notice: string) => {
+    const saved = await writeStorageAndWait(SAVE_SLOTS_STORAGE_KEY, JSON.stringify(nextSlots))
+    if (!saved) {
+      setSaveNotice('存储没有确认成功，请改用备份文本保存进度。')
       return false
     }
     setSaveSlots(nextSlots)
@@ -116,10 +136,10 @@ export default function DogGame() {
     return true
   }
 
-  const saveToSlot = (slotId: SaveSlotId) => {
+  const saveToSlot = async (slotId: SaveSlotId) => {
     if (saveSlots[slotId] && !window.confirm('这个存档位已有内容，确定用当前进度覆盖吗？')) return
     const nextSlots = { ...saveSlots, [slotId]: createSaveBundle(game, legacy) }
-    storeSlots(nextSlots, '当前进度和图鉴都存好了。')
+    await storeSlots(nextSlots, '当前进度和图鉴都存好了。')
   }
 
   const restoreSave = (bundle: SaveBundle) => {
@@ -139,16 +159,23 @@ export default function DogGame() {
     setSaveNotice('存档读取成功，回到了保存时的那一天。')
   }
 
-  const deleteSlot = (slotId: SaveSlotId) => {
+  const deleteSlot = async (slotId: SaveSlotId) => {
     if (!window.confirm('确定删除这个手动存档吗？当前游戏进度不受影响。')) return
     const nextSlots = { ...saveSlots }
     delete nextSlots[slotId]
-    storeSlots(nextSlots, '手动存档已删除。')
+    await storeSlots(nextSlots, '手动存档已删除。')
   }
 
   const exportSave = () => {
     const bundle = createSaveBundle(game, legacy)
-    const url = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }))
+    const serialized = JSON.stringify(bundle, null, 2)
+    if (__MINI_TOOL__) {
+      setTransferMode('export')
+      setTransferText(serialized)
+      setTransferError('')
+      return
+    }
+    const url = URL.createObjectURL(new Blob([serialized], { type: 'application/json' }))
     const anchor = document.createElement('a')
     anchor.href = url
     anchor.download = `小狗在人间-${game.name}-${bundle.savedAt.slice(0, 10)}.json`
@@ -179,6 +206,22 @@ export default function DogGame() {
     }
   }
 
+  const openImportText = () => {
+    setTransferMode('import')
+    setTransferText('')
+    setTransferError('')
+  }
+
+  const importText = () => {
+    const bundle = parseSaveBundle(transferText)
+    if (!bundle) {
+      setTransferError('无法识别这段备份，请粘贴完整 JSON 文本。')
+      return
+    }
+    setTransferMode(null)
+    restoreSave(bundle)
+  }
+
   const selectTab = (nextTab: Tab) => {
     setTab(nextTab)
     if (nextTab === 'journal') setJournalSection('memories')
@@ -186,22 +229,16 @@ export default function DogGame() {
 
   return (
     <div className="dog-game">
-      <div className="dog-game-shell" data-phase={game.phase} inert={settingsOpen || resetOpen || celebration !== null ? true : undefined}>
+      <div className="dog-game-shell" data-phase={game.phase} inert={settingsOpen || resetOpen || celebration !== null || transferMode !== null ? true : undefined}>
         <header className="dog-game-header">
           <div className="dog-topbar">
             <div className="dog-brand">
               <span className="dog-brand-mark"><PawPrint size={16} strokeWidth={1.8} /></span>
               <span>小狗在人间</span>
               <span className="dog-brand-divider" />
-              <span className="dog-brand-subtitle">边牧成长手记</span>
+              <span className="dog-brand-subtitle">{IS_DEMO ? '免费体验版 · 精选剧情' : '边牧成长手记'}</span>
             </div>
-            {game.phase === 'naming' ? (
-              <span className="dog-new-life">新的故事</span>
-            ) : (
-              <button className="icon-button" onClick={() => setSettingsOpen(true)} aria-label="打开游戏设置" title="游戏设置">
-                <Settings size={18} />
-              </button>
-            )}
+            {game.phase === 'naming' && <span className="dog-new-life">新的故事</span>}
           </div>
 
           {autoSaveFailed && (
@@ -337,6 +374,10 @@ export default function DogGame() {
                 {item.id === 'journal' && game.history.length > 0 && <small>{game.history.length}</small>}
               </button>
             ))}
+            <button className={settingsOpen ? 'active' : ''} onClick={() => setSettingsOpen(true)} aria-label="打开游戏设置" aria-haspopup="dialog" aria-expanded={settingsOpen}>
+              <Settings size={20} strokeWidth={settingsOpen ? 2 : 1.6} />
+              <span>设置</span>
+            </button>
           </nav>
         )}
       </div>
@@ -358,6 +399,7 @@ export default function DogGame() {
             onDelete={deleteSlot}
             onExport={exportSave}
             onImport={importSave}
+            onImportText={openImportText}
           />
           <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />重新开始</button>
         </GameDialog>
@@ -389,6 +431,28 @@ export default function DogGame() {
             <button className="secondary-button" onClick={() => setResetOpen(false)}>返回当前故事</button>
             <button className="primary-button" onClick={restart}>{nextHome === 'random' ? '重新开始' : `去${HOME_META[nextHome].short}生活`}</button>
           </div>
+        </GameDialog>
+      )}
+
+      {transferMode && (
+        <GameDialog
+          title={transferMode === 'export' ? '导出备份文本' : '导入备份文本'}
+          titleId="transfer-title"
+          description={transferMode === 'export' ? '长按选择并复制全部文本，保存为 .json 文件即可备份。' : '粘贴之前导出的完整 JSON 文本。'}
+          onClose={() => setTransferMode(null)}
+        >
+          <textarea
+            className="save-transfer-text"
+            value={transferText}
+            readOnly={transferMode === 'export'}
+            onChange={(changeEvent) => setTransferText(changeEvent.target.value)}
+            onFocus={(focusEvent) => {
+              if (transferMode === 'export') focusEvent.currentTarget.select()
+            }}
+            aria-label={transferMode === 'export' ? '备份 JSON 文本' : '粘贴备份 JSON 文本'}
+          />
+          {transferError && <p className="transfer-error" role="alert">{transferError}</p>}
+          {transferMode === 'import' && <button className="continue-button" onClick={importText}>读取备份文本</button>}
         </GameDialog>
       )}
 

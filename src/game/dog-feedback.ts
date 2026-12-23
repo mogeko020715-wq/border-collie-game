@@ -153,7 +153,7 @@ export function resultReactionFor(game: GameState) {
 }
 
 export function personalitySummaryFor(game: GameState) {
-  const latest = game.personalityTags.at(-1)
+  const latest = game.personalityTags[game.personalityTags.length - 1]
   if (latest) return PERSONALITY_META[latest]
   return {
     title: '正在认识这个世界',

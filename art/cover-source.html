@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>嗷呜，长大啦 · 封面</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 768px; height: 1024px; overflow: hidden; }
+    body { font-family: 'PingFang SC', 'Noto Sans SC', sans-serif; }
+    .cover {
+      position: relative;
+      width: 768px;
+      height: 1024px;
+      overflow: hidden;
+      color: #354437;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255,255,255,.78) 0 24%, transparent 48%),
+        radial-gradient(circle at 12% 12%, rgba(164,82,66,.07), transparent 30%),
+        radial-gradient(circle at 90% 88%, rgba(86,110,87,.11), transparent 35%),
+        #f8f3e7;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .28;
+      background-image: radial-gradient(rgba(92,78,52,.14) .7px, transparent .7px);
+      background-size: 8px 8px;
+    }
+    .frame { position: absolute; inset: 25px; border: 1px solid rgba(123,113,88,.22); border-radius: 30px; }
+    .frame::before, .frame::after { content: ''; position: absolute; top: 42px; width: 44px; height: 1px; background: #b7a98c; }
+    .frame::before { left: 38px; }
+    .frame::after { right: 38px; }
+    .brand { position: absolute; top: 64px; left: 0; width: 100%; text-align: center; color: #69735e; font-size: 22px; letter-spacing: 8px; }
+    .brand::before, .brand::after { content: ''; display: inline-block; width: 46px; height: 1px; margin: 0 20px 7px 0; background: #c8bda6; }
+    .brand::after { margin: 0 0 7px 20px; }
+    h1 { position: absolute; top: 127px; left: 0; width: 100%; margin: 0; text-align: center; font-family: 'Songti SC', 'STSong', serif; font-size: 84px; line-height: 1.2; font-weight: 700; letter-spacing: 3px; }
+    h1 .accent { color: #a45242; }
+    .subtitle { position: absolute; top: 253px; left: 0; width: 100%; color: #777563; text-align: center; font-family: 'Songti SC', 'STSong', serif; font-size: 23px; letter-spacing: 4px; }
+    .portrait-wrap { position: absolute; top: 335px; left: 154px; width: 460px; height: 430px; }
+    .portrait-bg { position: absolute; left: 20px; top: 6px; width: 420px; height: 420px; border: 1px solid #becab2; border-radius: 50%; background: #e8eddf; box-shadow: 0 16px 45px rgba(60,73,48,.09), 0 0 0 15px rgba(232,237,223,.45); }
+    .portrait-bg::before { content: ''; position: absolute; inset: 25px; border: 1px dashed rgba(86,110,87,.26); border-radius: 50%; }
+    .portrait { position: absolute; left: 36px; top: 20px; width: 390px; height: 390px; filter: drop-shadow(0 7px 5px rgba(56,59,43,.08)); }
+    .tag { position: absolute; right: -13px; bottom: 28px; display: grid; place-items: center; width: 77px; height: 77px; border: 5px solid #f8f3e7; border-radius: 50%; background: #a45242; transform: rotate(10deg); box-shadow: 0 7px 14px rgba(83,55,42,.12); }
+    .tag svg { width: 41px; height: 41px; }
+    .leaf { position: absolute; width: 66px; height: 66px; color: #819171; opacity: .75; }
+    .leaf.one { left: 75px; top: 430px; transform: rotate(-24deg); }
+    .leaf.two { right: 73px; top: 392px; transform: rotate(31deg); }
+    .leaf.three { right: 90px; top: 682px; transform: rotate(-18deg); }
+    .leaf svg { width: 66px; height: 66px; }
+    .mini-paw { position: absolute; left: 91px; top: 677px; width: 59px; height: 59px; color: #b3a889; transform: rotate(-22deg); opacity: .75; }
+    .mini-paw svg { width: 59px; height: 59px; }
+    .quote { position: absolute; top: 802px; left: 0; width: 100%; text-align: center; color: #696b5d; font-family: 'Songti SC', 'STSong', serif; font-size: 22px; letter-spacing: 2px; }
+    .features { position: absolute; top: 884px; left: 78px; display: flex; gap: 16px; }
+    .feature { display: flex; align-items: center; justify-content: center; width: 194px; height: 58px; border: 1px solid #c9c2af; border-radius: 14px; color: #566e57; background: rgba(255,253,247,.66); font-size: 20px; letter-spacing: 2px; }
+    .feature i { width: 6px; height: 6px; margin-right: 12px; border-radius: 50%; background: #a45242; }
+    .footer { position: absolute; bottom: 48px; left: 0; width: 100%; color: #9b927f; text-align: center; font-size: 13px; letter-spacing: 5px; }
+  </style>
+</head>
+<body>
+  <main class="cover">
+    <div class="frame"></div>
+    <div class="brand">一只边牧的成长手记</div>
+    <h1>嗷呜，<span class="accent">长大啦</span></h1>
+    <p class="subtitle">把每一件小事，都认真过成成长</p>
+
+    <svg class="leaf one" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M51 9C27 10 11 22 12 40c1 13 16 17 25 8 10-10 12-25 14-39Z"/><path d="M10 56c7-15 18-25 34-36M22 39l-8-7m18-4 1-10"/></svg>
+    <svg class="leaf two" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M51 9C27 10 11 22 12 40c1 13 16 17 25 8 10-10 12-25 14-39Z"/><path d="M10 56c7-15 18-25 34-36M22 39l-8-7m18-4 1-10"/></svg>
+    <svg class="leaf three" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2"><path d="M51 9C27 10 11 22 12 40c1 13 16 17 25 8 10-10 12-25 14-39Z"/><path d="M10 56c7-15 18-25 34-36M22 39l-8-7m18-4 1-10"/></svg>
+
+    <div class="portrait-wrap">
+      <div class="portrait-bg"></div>
+      <img class="portrait" src="/dog-icon.svg" alt="黑白边牧头像" />
+      <div class="tag">
+        <svg viewBox="0 0 64 64" fill="#fff8e9"><ellipse cx="32" cy="40" rx="13" ry="11"/><ellipse cx="13" cy="27" rx="7" ry="9"/><ellipse cx="25" cy="19" rx="7" ry="9"/><ellipse cx="39" cy="19" rx="7" ry="9"/><ellipse cx="51" cy="27" rx="7" ry="9"/></svg>
+      </div>
+    </div>
+
+    <svg class="mini-paw" viewBox="0 0 64 64" fill="currentColor"><ellipse cx="32" cy="40" rx="13" ry="11"/><ellipse cx="13" cy="27" rx="7" ry="9"/><ellipse cx="25" cy="19" rx="7" ry="9"/><ellipse cx="39" cy="19" rx="7" ry="9"/><ellipse cx="51" cy="27" rx="7" ry="9"/></svg>
+
+    <p class="quote">一只小狗，正在认真认识这个世界</p>
+    <div class="features">
+      <div class="feature"><i></i>随机出生</div>
+      <div class="feature"><i></i>剧情选择</div>
+      <div class="feature"><i></i>性格收集</div>
+    </div>
+    <div class="footer">边牧主角 · 成长互动游戏</div>
+  </main>
+</body>
+</html>

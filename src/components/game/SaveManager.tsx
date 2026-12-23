@@ -3,6 +3,7 @@ import type { ChangeEvent } from 'react'
 import { Download, FolderOpen, HardDrive, Save, Trash2, Upload } from 'lucide-react'
 import { currentEvent, HOME_META, ageLabel } from '../../game/dog-story'
 import { SAVE_SLOT_IDS } from '../../game/dog-saves'
+import { isMiniToolRuntime } from '../../game/dog-storage'
 import type { SaveBundle, SaveSlotId, SaveSlots } from '../../game/dog-saves'
 import { formatSaveTime } from './format'
 
@@ -14,10 +15,12 @@ interface SaveManagerProps {
   onDelete: (slotId: SaveSlotId) => void
   onExport: () => void
   onImport: (changeEvent: ChangeEvent<HTMLInputElement>) => void
+  onImportText: () => void
 }
 
-export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, onExport, onImport }: SaveManagerProps) {
+export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, onExport, onImport, onImportText }: SaveManagerProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const miniTool = isMiniToolRuntime()
 
   return (
     <section className="save-manager" aria-label="存档与备份">
@@ -51,8 +54,8 @@ export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, o
       </div>
       <div className="save-transfer-actions">
         <button onClick={onExport}><Download size={15} />导出备份</button>
-        <button onClick={() => fileInputRef.current?.click()}><Upload size={15} />导入备份</button>
-        <input className="save-file-input" ref={fileInputRef} type="file" accept="application/json,.json" onChange={onImport} tabIndex={-1} aria-hidden="true" />
+        <button onClick={miniTool ? onImportText : () => fileInputRef.current?.click()}><Upload size={15} />导入备份</button>
+        {!miniTool && <input className="save-file-input" ref={fileInputRef} type="file" accept="application/json,.json" onChange={onImport} tabIndex={-1} aria-hidden="true" />}
       </div>
       {notice && <p className="save-notice" role="status">{notice}</p>}
     </section>

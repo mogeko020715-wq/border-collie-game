@@ -24,7 +24,7 @@ export const INBOX_ADULT_EVENTS: StoryEvent[] = [
 export const INBOX_RANDOM_EVENTS: StoryEvent[] = [
   {
     id: 'tomato-taste', age: 4, kicker: '酸香好奇心', icon: 'leaf', pool: 'random', season: '全年', weight: 4, tags: ['幼年', '食物', '好奇心'], softLinks: ['meal-beg-puppy'],
-    title: () => '那颗红红的，酸酸的吗',
+    title: () => '那个红红的，酸不酸？',
     paragraphs: () => [
       '主人正在吃一颗红红的番茄。牙齿咬下去，汁水“噗”地响了一声，一股酸酸甜甜的味道飘到你鼻尖。你往前凑了凑，舌头已经先伸出来了。',
       '主人把绿色蒂叶收走，切下一小角熟透的果肉，放在掌心。你闻了又闻：这个味道，好像和肉干一点也不一样。',
@@ -95,8 +95,8 @@ export const INBOX_RANDOM_EVENTS: StoryEvent[] = [
     ],
   },
   {
-    id: 'meal-beg-puppy', age: 3, kicker: '幼年讨饭记', icon: 'bone', pool: 'random', season: '全年', weight: 5, tags: ['幼年', '吃饭', '讨食'], softLinks: ['meal-wait-adult'],
-    title: () => '主人腿边，长出一个讨饭的',
+    id: 'meal-beg-puppy', age: 3, kicker: '开饭前的固定节目', icon: 'bone', pool: 'random', season: '全年', weight: 5, tags: ['幼年', '吃饭', '开饭'], softLinks: ['meal-wait-adult'],
+    title: () => '主人的饭桌一响，我就到了',
     paragraphs: () => [
       '主人的饭桌一响，你就到了。两只前爪搭上主人的腿，鼻尖努力往上抬，脖子伸得老长。上面的香味一层一层，你一层也闻不明白，只知道每样都想尝。',
       '主人把你的爪子轻轻放下来，指了指旁边的小饭盆。你回头看了看，又立刻转回来。饭盆会跑，主人的腿不会。',
@@ -150,7 +150,7 @@ export const INBOX_RANDOM_EVENTS: StoryEvent[] = [
   },
   {
     id: 'elbow-jacket', age: 13, kicker: '护肘新装备', icon: 'shield', pool: 'random', season: '全年', weight: 3, tags: ['城市', '成长', '护肘'], condition: { homes: ['city'] },
-    title: () => '这件衣服，是专门护住手肘的',
+    title: () => '手肘底下，多了一层软',
     paragraphs: () => [
       '最近你长重了不少，趴在硬地板上时，手肘的毛有点磨薄，还有一小块发红。主人摸了摸那里，第二天带回来几件软软的护肘衣。',
       '你闻着新衣服，不太想把腿伸进去。主人没有追着套，只把衣服铺在你常趴的软垫上，又把袖口撑开，等你自己过来。',

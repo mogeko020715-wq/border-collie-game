@@ -5,6 +5,7 @@ import { DRAFTED_HOUSEHOLD_EVENTS } from './dog-drafted-household'
 import { DRAFTED_ADULT_EVENTS } from './dog-drafted-adult'
 import { keepsakeForChoice } from './dog-keepsakes'
 import { INBOX_ADULT_EVENTS, INBOX_RANDOM_EVENTS } from './dog-inbox-events'
+import { DEMO_RANDOM_EVENT_IDS, IS_DEMO } from './edition'
 
 export type HomeKey = 'city' | 'country' | 'grassland'
 export type StatKey = 'health' | 'mood' | 'bond' | 'wit' | 'courage' | 'mischief' | 'social'
@@ -730,9 +731,12 @@ export function createNewGame(options: { seenEventIds?: string[]; preferredHome?
   const coat = randomCoat()
   const birthOrder = randomInt(1, litterSize)
   const nameOptions = drawNameOptions(home, coat)
+  const randomEvents = IS_DEMO
+    ? ALL_RANDOM_EVENTS.filter((event) => DEMO_RANDOM_EVENT_IDS.includes(event.id as typeof DEMO_RANDOM_EVENT_IDS[number]))
+    : ALL_RANDOM_EVENTS
   const deck = buildDeck(
     { home, sex, coat, litterTogether, householdDogs, householdCats, birthOrder, litterSize },
-    ALL_RANDOM_EVENTS,
+    randomEvents,
     REQUIRED_LIFE_EVENTS,
     RANDOM_EVENTS_PER_LIFE,
     new Set(options.seenEventIds ?? []),

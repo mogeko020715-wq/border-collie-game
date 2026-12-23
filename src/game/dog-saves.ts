@@ -3,8 +3,9 @@ import type { GameState } from './dog-story'
 import { parseLegacy } from './dog-progress'
 import type { LegacyState } from './dog-progress'
 import { readStorage } from './dog-storage'
+import { STORAGE_SUFFIX } from './edition'
 
-export const SAVE_SLOTS_STORAGE_KEY = 'border-collie-test-saves-v1'
+export const SAVE_SLOTS_STORAGE_KEY = `border-collie-test-saves-v1${STORAGE_SUFFIX}`
 export const SAVE_SLOT_IDS = ['slot-1', 'slot-2', 'slot-3'] as const
 export type SaveSlotId = typeof SAVE_SLOT_IDS[number]
 

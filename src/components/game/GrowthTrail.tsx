@@ -6,7 +6,7 @@ const MILESTONES = [1, 2, 6, 12, 18, 24]
 
 export default function GrowthTrail({ game }: { game: GameState }) {
   const age = currentEvent(game).age
-  const currentMilestone = MILESTONES.find((milestone) => milestone >= age) ?? MILESTONES.at(-1)
+  const currentMilestone = MILESTONES.find((milestone) => milestone >= age) ?? MILESTONES[MILESTONES.length - 1]
   return (
     <div className="growth-trail" role="img" aria-label={`成长进度：当前 ${ageLabel(age)}，第 ${game.eventIndex + 1} 段，共 ${game.deck.length} 段`}>
       {MILESTONES.map((milestone, index) => {

@@ -1,8 +1,9 @@
 import { ALL_EVENTS, endingFor, PERSONALITY_KEYS } from './dog-story'
 import type { GameState, HomeKey, PersonalityKey } from './dog-story'
 import { KEEPSAKES } from './dog-keepsakes'
+import { STORAGE_SUFFIX } from './edition'
 
-export const LEGACY_STORAGE_KEY = 'border-collie-legacy-v1'
+export const LEGACY_STORAGE_KEY = `border-collie-legacy-v1${STORAGE_SUFFIX}`
 const MAX_ENDING_RECORDS = 12
 
 export interface EndingRecord {

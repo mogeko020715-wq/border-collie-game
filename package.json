@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --mode demo",
+    "compat:css": "node scripts/css-flex-fallback.mjs",
     "check": "tsc --noEmit",
     "lint": "eslint .",
     "preview": "vite preview"
