@@ -1,5 +1,5 @@
 import { Award, Check, Gift, PawPrint, ScrollText, Syringe } from 'lucide-react'
-import { growthGoalsFor } from '../../game/dog-story'
+import { growthGoalsFor, ageLabel } from '../../game/dog-story'
 import type { GameState, HistoryEntry } from '../../game/dog-story'
 
 export type JournalSection = 'memories' | 'goals'
@@ -23,7 +23,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
   return (
     <section className="subpage journal-page">
       <div className="subpage-heading">
-        <div><span>每一步都算数</span><h2>{game.name}的成长册</h2></div>
+        <div><span>闻过的味道，做过的选择</span><h2>{game.name}的成长册</h2></div>
         <span className="subpage-count">{game.history.length} 段</span>
       </div>
       <div className="journal-section-tabs" role="group" aria-label="成长册内容">
@@ -51,7 +51,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
           </div>
         </section>
       ) : game.history.length === 0 ? (
-        <div className="empty-state"><ScrollText size={32} /><h3>第一页还空着</h3><p>回到生活，做出小狗的第一个选择吧。</p></div>
+        <div className="empty-state"><ScrollText size={32} /><h3>第一页还没踩上爪印</h3><p>回到生活，先挑一件小事去做吧。</p></div>
       ) : (
         <div className="journal-groups">
           {MEMORY_GROUPS.map((group) => {
@@ -63,7 +63,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
                 <div className="journal-list">
                   {entries.map((entry, index) => (
                     <article className="journal-entry" key={`${entry.eventId}-${index}`}>
-                      <div className="journal-age">{entry.age}<span>月龄</span></div>
+                      <div className="journal-age">{ageLabel(entry.age)}</div>
                       <div className="journal-entry-body">
                         <h3>{entry.title}</h3>
                         <span className="journal-choice">你的选择 · {entry.choice}</span>

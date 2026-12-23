@@ -3,6 +3,8 @@ import { DRAFTED_GENERAL_EVENTS } from './dog-drafted-general'
 import { DRAFTED_REGION_EVENTS } from './dog-drafted-regions'
 import { DRAFTED_HOUSEHOLD_EVENTS } from './dog-drafted-household'
 import { DRAFTED_ADULT_EVENTS } from './dog-drafted-adult'
+import { keepsakeForChoice } from './dog-keepsakes'
+import { INBOX_ADULT_EVENTS, INBOX_RANDOM_EVENTS } from './dog-inbox-events'
 
 export type HomeKey = 'city' | 'country' | 'grassland'
 export type StatKey = 'health' | 'mood' | 'bond' | 'wit' | 'courage' | 'mischief' | 'social'
@@ -104,9 +106,9 @@ export interface GrowthGoal {
 }
 
 export const HOME_META: Record<HomeKey, { label: string; short: string; description: string }> = {
-  city: { label: '市中心 · 梧桐里', short: '市中心', description: '楼房、街角公园和川流不息的车笛声' },
-  country: { label: '乡村 · 稻香村', short: '乡村', description: '菜畦、鸭塘和总是路过的村口大鹅' },
-  grassland: { label: '草原 · 风口牧场', short: '草原', description: '草甸、羊群和一直延伸到天边的小路' },
+  city: { label: '市中心 · 梧桐里', short: '市中心', description: '楼下葱花味、街角公园和总叫个不停的车笛' },
+  country: { label: '乡村 · 稻香村', short: '乡村', description: '菜畦、鸭塘和每天等你路过的大鹅' },
+  grassland: { label: '草原 · 风口牧场', short: '草原', description: '草浪、羊群和能一路跑进风里的小路' },
 }
 
 export const STAT_META: Record<StatKey, { label: string; color: string }> = {
@@ -147,10 +149,19 @@ const COAT_KEYS = Object.keys(COAT_META) as CoatKey[]
 const INITIAL_STATS: Stats = { health: 72, mood: 70, bond: 20, wit: 55, courage: 35, mischief: 30, social: 0 }
 
 const NAME_POOLS: Record<HomeKey, string[]> = {
-  city: ['豆包', '奥利奥', '年糕', '芝麻', '可乐', '团团', '拿铁', '摩卡', '胡椒'],
-  country: ['豆包', '年糕', '芝麻', '团团', '麦穗', '米粒', '地瓜', '土豆', '花生'],
-  grassland: ['豆包', '芝麻', '可乐', '团团', '追风', '云朵', '星星', '奶茶', '奶昔'],
+  city: ['豆包', '奥利奥', '年糕', '芝麻', '可乐', '团团', '拿铁', '摩卡', '胡椒', '奶盖', '曲奇', '布丁', '栗子', '墨墨', '桃酥', '可可', '噗噗', '松果'],
+  country: ['豆包', '年糕', '芝麻', '团团', '麦穗', '米粒', '地瓜', '土豆', '花生', '麦芽', '谷粒', '米花', '蚕豆', '板栗', '谷雨', '小满', '桃花', '石头'],
+  grassland: ['豆包', '芝麻', '可乐', '团团', '追风', '云朵', '星星', '奶茶', '奶昔', '追云', '听风', '星野', '牧云', '风铃', '流星', '遥遥', '牧星'],
 }
+
+const COAT_NAME_POOLS: Record<CoatKey, string[]> = {
+  'black-white': ['墨点', '围棋', '踏雪', '奶牛'],
+  'red-white': ['焦糖', '可可', '栗栗', '曲奇'],
+  'blue-merle': ['云石', '雾雾', '水墨', '岚岚'],
+  golden: ['麦芽', '蛋黄', '阳阳', '布丁'],
+}
+
+const COAT_NAME_CHANCE = 0.45
 
 export function ageLabel(age: number) {
   const years = Math.floor(age / 12)
@@ -173,22 +184,35 @@ export function householdDescription(game: GameState) {
   return parts.length > 0 ? parts.join('、') : '主人家里唯一的宠物'
 }
 
+function birthParagraphs(game: GameState): [string, string] {
+  const litter = `同窝一共有${game.litterSize}只小狗，你排行第${game.birthOrder}，周围几团芝麻汤圆正哼哼唧唧地挤来挤去。`
+  const future = game.litterTogether ? '这些同窝伙伴以后还会和你一起留在牧场，学习赶羊。' : '至于以后会去谁家，你现在一点也不关心，鼻子正忙着把这锅汤圆的味道记下来。'
+  const versions: Record<HomeKey, [string, string]> = {
+    city: [
+      '你出生在市中心一栋老公寓里。这些天你的世界只有冰箱低低的嗡鸣、妈妈的味道，和楼下一声长一声短的车笛。直到今天，窗帘缝里漏进来一条亮亮的缝。你眨了眨——原来妈妈不只是一股奶味，还有一条白白的围脖。',
+      `${litter}你盯着地板那一小条阳光，外面有人推着自行车经过，影子在墙上晃了一下。你把爪子往前挪了挪，想知道那道亮亮的东西会不会也有味道。${future}`,
+    ],
+    country: [
+      '你出生在乡村一间温暖的柴房里。干草味贴着鼻尖，远处有鸭子扑腾翅膀，鸡叫一声，屋里的小狗就跟着哼一声。直到今天，门缝里漏进来一条亮亮的缝。你眨了眨——原来妈妈不只是一股奶味，还有一条白白的围脖。',
+      `${litter}门槛外有鸡踱过去，稻壳在地上轻轻滚。你盯着那条亮缝，闻见缝外比干草更新鲜的泥土味，忽然很想把鼻尖也塞过去试试。${future}`,
+    ],
+    grassland: [
+      '你出生在草原牧场的一座小屋里。风从门边跑过，带来青草与羊群的气息，远处的叫声一阵高一阵低。直到今天，门帘边忽然漏进来一条亮亮的缝。你眨了眨——原来妈妈不只是一股奶味，还有一条白白的围脖。',
+      `${litter}风又把门帘吹起一点，外面的草浪亮了一片，又暗下去。你的耳朵跟着风转过去，爪子也往前挪了挪，想知道那一大片绿色到底藏了多少味道。${future}`,
+    ],
+  }
+  return versions[game.home]
+}
+
 export const STORY_EVENTS: StoryEvent[] = [
   {
     id: 'birth',
     age: 1,
-    kicker: '狗生第一章',
+    kicker: '成长第一章',
     icon: 'birth',
     collectionTitle: '世界先有了光',
     title: () => '世界先有了光',
-    paragraphs: (game) => [
-      `${{
-        city: '你出生在市中心一栋老公寓里，窗外有梧桐树，楼下车笛一声长一声短。',
-        country: '你出生在乡村一间温暖的柴房里，门缝漏进稻田的湿气，远处有鸭子扑腾翅膀。',
-        grassland: '你出生在草原牧场的一座小屋里，风从门边跑过，带来青草与羊群的气息。',
-      }[game.home]} 这些天你的世界一直只有味道和呼吸声，直到今天，眼皮忽然漏进来一条亮亮的缝。你眨了眨——原来妈妈不只是一股奶味，还有一条白白的围脖。`,
-      `同窝一共有${game.litterSize}只小狗，你排行第${game.birthOrder}，周围几团芝麻汤圆正哼哼唧唧地挤来挤去。你盯着这条亮缝看了好久，忽然很想知道：缝外面，还藏着多少东西？${game.litterTogether ? '这些同窝伙伴以后还会和你一起留在牧场，学习赶羊。' : '至于以后和谁生活在同一个屋檐下，那是另一段狗生安排。'}`,
-    ],
+    paragraphs: birthParagraphs,
     choices: () => [
       {
         id: 'snuggle', label: '先回头找妈妈', hint: '亮亮的明天再看，奶味今天就要', icon: 'heart',
@@ -198,7 +222,7 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'explore', label: '往亮处爬', hint: '挪半步，歇三秒，也是出门', icon: 'sparkles',
         effect: { wit: 5, courage: 7 },
-        result: '你朝着最亮的那块地方挪，挪半步，歇三秒，再挪半步。最后只挪出去一个脑袋的距离，还一头拱进了干草里。主人把你捡回来，笑着说：我们家的探险家，今天也出门了呢。',
+        result: '你朝着最亮的那块地方挪，挪半步，歇三秒，再挪半步。最后只挪出去一个脑袋的距离，还一头拱进了干草里。主人把你捡回来，摘掉你鼻尖上的草屑，又把你放回妈妈身边。你在路上已经睡着了。',
       },
     ],
   },
@@ -219,8 +243,8 @@ export const STORY_EVENTS: StoryEvent[] = [
         id: 'brave', label: '勇敢坐好', hint: '有主人在，好像没那么可怕', icon: 'shield',
         effect: { health: 12, bond: 8, courage: 5, mood: -2 },
         result: game.stats.courage < 40
-          ? '你努力坐好，针头落下时还是忍不住嘤嘤嘤地哼了一串。主人立刻把你抱紧，奉上肉干。虽然吓到了，但你完成得很棒。'
-          : '你乐呵呵地坐着，满脑子都是打完针后的肉干。医生夸你勇敢，你配合得无可挑剔，吃完还意犹未尽地舔了舔嘴。',
+          ? '你努力坐好，针头落下时还是忍不住嘤嘤嘤地哼了一串。医生收起针头，主人才把一直憋着的那口气吐出来。肉干袋撕了两次才撕开，第一块还掉在了地上。你吃完，主人摸了摸你的耳朵：刚才你害怕，我也紧张。回去咱们都慢一点。'
+          : '你乐呵呵地坐着，满脑子都是打完针后的肉干。主人的手本来还挡在你眼前，看见你一直盯口袋，才慢慢放下来。医生夸你勇敢，你只惦记着第二块肉干。',
       },
       {
         id: 'hide', label: '往怀里缩', hint: '看不见就等于不存在', icon: 'cloud',
@@ -243,18 +267,18 @@ export const STORY_EVENTS: StoryEvent[] = [
         ? '主人上班前，把你安顿进铺着软垫的围栏笼。里面有水、玩具和一条有家人味道的毛巾，可你还是想跟出门。'
         : '你白天被拴在门口阴凉处的安全绳上，能看见院落和来往的人。绳子长度刚好够到水盆与软垫，却够不到外面那条神秘小路。',
       game.litterTogether
-        ? '同窝伙伴们就在旁边的窝里，大家哼唧两声互相回应。原来以后一起学习牧羊的伙伴，也在学习等待主人。'
+        ? '同窝伙伴们就在旁边的窝里。你哼一声，旁边也哼一声。行吧，那就一起等。'
         : game.householdDogs > 1
           ? '家里的狗伙伴趴在不远处陪你。它们未必和你同窝，却已经知道怎样度过看不到主人的漫长白天。'
           : game.householdCats > 0
             ? '家里没有狗伙伴，不过猫伙伴正蹲在高处看你。它不太想讨论心事，但至少这间屋子里还有另一位毛茸茸的住客。'
-            : '家里没有其他宠物陪你分担心事，你把爪子搭在门边，认真思考怎样才算一只合格的小狗。',
+            : '家里没有其他宠物。你把爪子搭在门边，听着门锁，猜它什么时候会再响。',
     ],
     choices: () => [
       {
         id: 'settle', label: '安心等家人', hint: '啃啃玩具，再睡一觉', icon: 'moon',
         effect: { bond: 9, mood: 4, mischief: -3 },
-        result: '你抱着玩具啃了一会儿，不知不觉睡到四脚朝天。门一响，你立刻坐好。主人看见乖乖等待的你，心疼地抱了好久。',
+        result: '你抱着玩具啃了一会儿，不知不觉睡到四脚朝天。门一响，你立刻坐好。主人进门先把包放下，鞋也没换，蹲在围栏前看了你一会儿。你刚把爪子搭过去，主人就把额头抵了上来。那天主人没有马上做饭，先坐在地板上陪你把玩具啃完。',
       },
       {
         id: 'escape', label: '研究脱困办法', hint: '边牧的聪明可不会闲着', icon: 'key',
@@ -282,7 +306,7 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'toy', label: '改咬磨牙棒', hint: '忍住一小口，换来大肉干', icon: 'bone',
         effect: { wit: 6, bond: 8, mood: 4, mischief: -4 },
-        result: '你艰难地转移目标，把磨牙棒咬得咔嚓响。主人如释重负，郑重奖励你一块肉干。原来忍住也能换来快乐。',
+        result: '你艰难地转移目标，把磨牙棒咬得咔嚓响。主人如释重负，郑重奖励你一块肉干。你咬着磨牙棒想：这个也不错，就是少了点主人的味道。',
       },
       {
         id: 'fetch', label: '叼给主人', hint: '聪明小狗有自己的理解', icon: 'gift',
@@ -308,14 +332,14 @@ export const STORY_EVENTS: StoryEvent[] = [
         country: '你本来只是想撵着鸭子玩，鸭群却嘎嘎乱叫着散开。最后面的大鹅没有跑，它伸长脖子，静静看了你一眼。',
         grassland: '牧场边的菜篮无人看管，几颗嫩绿的菜叶探出头来。你左右看看，觉得这么鲜嫩的宝贝，应该由小狗亲自验收。',
       }[game.home],
-      '你的尾巴已经诚实地翘了起来。接下来的一秒钟，将决定今天会不会成为家人们反复提起的笑话。',
+      '你的尾巴已经翘了起来，爪子也准备好了。至于主人会不会笑到掏出手机，那是后话。',
     ],
     choices: (game) => {
       if (game.home === 'city') return [
         {
           id: 'chase', label: '追上去看看', hint: '牧羊犬的DNA动了', icon: 'wind',
           effect: { courage: 8, mischief: 9, mood: 5, health: -3 },
-          result: '你刚迈开腿就被牵引绳轻轻带回现实。主人认真上了一堂安全课，而你仍恋恋不舍：下次，下次一定追上。',
+          result: '你刚迈开腿就被牵引绳轻轻带回现实。主人蹲下来，把你两条前腿都检查了一遍，又把牵引绳收短。你仍恋恋不舍：下次，下次一定追上。',
         },
         {
           id: 'wait', label: '坐下等它通过', hint: '忍住冲动也是大本领', icon: 'shield',
@@ -327,12 +351,12 @@ export const STORY_EVENTS: StoryEvent[] = [
         {
           id: 'goose', label: '继续往前冲', hint: '小狗哪知道什么叫村霸', icon: 'wind',
           effect: { courage: 9, mischief: 7, health: -5, mood: -4 },
-          result: '大鹅张开翅膀，以迅雷不及掩耳之势叨了一下你的脑门。你嗷地跳回主人身后。从此路过鸭塘，你都会礼貌绕行。',
+          result: '大鹅翅膀一张，伸长脖子就叨了一下你的脑门。你嗷地跳回主人身后。从此路过鸭塘，你都会礼貌绕行。主人在草丛里捡到一根大鹅刚落下的羽毛，替你收好，算是这场村霸见面的纪念。',
         },
         {
           id: 'observe', label: '原地观察', hint: '先研究，再决定追不追', icon: 'eye',
           effect: { wit: 9, courage: 3, social: 3 },
-          result: '你在大鹅三步外坐下，认真研究它扁扁的嘴。大鹅见你识趣，昂首离开。你用一次冷静，保住了脑门和面子。',
+          result: '你在大鹅三步外坐下，认真研究它扁扁的嘴。大鹅见你识趣，昂首离开。脑门保住了，大鹅也觉得你挺懂规矩。',
         },
       ]
       return [
@@ -367,12 +391,12 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'done', label: '完成加强针', hint: '健康是出门撒野的底气', icon: 'shield',
         effect: { health: 14, bond: 7, courage: 5 },
-        result: '这一次你只抖了一下耳朵。随着加强针完成，幼年免疫计划顺利毕业。你把医生的表扬照单全收，把针头彻底忘在脑后。',
+        result: '这一次你只抖了一下耳朵。主人已经不像上次那样紧张，针还没拿出来，肉干就先掰好了。医生收针，你吃肉干，主人低头把疫苗卡上的日期看了一遍，又看了一遍。确认没记错，才带你回家。',
       },
       {
         id: 'treat', label: '用肉干交换勇气', hint: '有小零食什么都好商量', icon: 'gift',
         effect: { health: 14, mood: 8, wit: 4 },
-        result: '你盯着肉干，勉强允许医生操作。针打完，肉干也刚好吃完。你舔舔嘴，觉得这是一场公平合理、值得推广的交易。',
+        result: '你盯着肉干，勉强允许医生操作。主人把肉干掰成三小段，让你看得见，又吃不着急。针打完，最后一段刚好进嘴。你舔嘴时，主人已经收好疫苗卡，蹲下来给你扣牵引绳。',
       },
     ],
   },
@@ -393,7 +417,7 @@ export const STORY_EVENTS: StoryEvent[] = [
         country: '主人给你系好牵引绳，沿着田埂慢慢走。刚下过雨的泥土有几十种味道，鸭塘另一边，一只小黄狗正在看你。',
         grassland: '你和主人来到牧场外围的缓坡，长绳另一头稳稳握在家人手里。风掠过耳尖，一只牧羊犬伙伴从草浪中跑来。',
       }[game.home],
-      '你既想保持名犬的端庄，又想立刻冲过去认识整个世界。尾巴在空中画了一个着急的圈。',
+      '你一半想乖乖跟在主人身边，一半想立刻冲过去认识整个世界。尾巴在空中画了一个着急的圈。',
     ],
     choices: (game) => [
       {
@@ -405,7 +429,7 @@ export const STORY_EVENTS: StoryEvent[] = [
         id: 'friend', label: game.home === 'city' ? '去认识好朋狗' : '跑去打个招呼', hint: '碰一碰鼻子，就是朋友了', icon: 'paw',
         effect: { social: 14, mood: 9, courage: 4 }, friends: 1,
         result: game.home === 'city'
-          ? '你和一只比格犬碰了碰鼻子，立刻约好一起追落叶。分别时你们还依依不舍，主人之间也交换了下次见面的时间。'
+          ? '你和一只比格犬碰了碰鼻子，立刻约好一起追落叶。新朋友把最喜欢的一节树枝推给你，你则把最响的嗷呜送给了它。分别时你们还依依不舍，主人之间也交换了下次见面的时间。'
           : '你们先谨慎地闻了闻，再同时扑进草丛。新朋友把最好玩的树枝让给你，你把最响的嗷呜送给了它。',
       },
       {
@@ -491,7 +515,7 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'learn', label: '认真学习等待', hint: '冲动的牧羊犬也能很稳重', icon: 'star',
         effect: { wit: 11, bond: 9, mischief: -6 },
-        result: '飞盘就在眼前，你却一直等到听见“去吧”才冲出去。主人惊喜得声音都高了一度。你忽然明白，信任也是一种默契。',
+        result: '飞盘就在眼前，你却一直等到听见“去吧”才冲出去。主人那声口令激动得破了音，飞盘也扔歪了。你把飞盘捡回来，重新放进主人手里：下一盘，我等我的，你也扔准点。',
       },
       {
         id: 'frisbee', label: '直接表演接飞盘', hint: '规则稍后再说，先看我飞', icon: 'disc',
@@ -514,12 +538,12 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'family', label: '先抱抱家人', hint: '所有奇遇，都想带回家分享', icon: 'heart',
         effect: { bond: 10, mood: 7 },
-        result: '你把脑袋塞进主人怀里，尾巴慢慢摇着。那些打针、等待、撒野和被原谅的瞬间，最后都变成了此刻安心的重量。',
+        result: '你把脑袋塞进主人怀里，尾巴慢慢摇着。主人还像小时候那样，一只手圈住你，先摸两下耳朵，再喂一口肉干。你也像小时候一样往主人臂弯里钻，只是现在大半个身子都留在了外面。',
       },
       {
-        id: 'play', label: '再去痛玩一场', hint: '一岁也只是快乐狗生的开头', icon: 'sun',
+        id: 'play', label: '再去痛玩一场', hint: '一岁也要接着玩', icon: 'sun',
         effect: { mood: 12, courage: 5, social: 5 },
-        result: '你叼起飞盘冲向门外，白围脖在风里一跳一跳。一岁的答案还很远，但今天的阳光、草地和欢呼都是真的。',
+        result: '你叼起飞盘冲向门外，白围脖在风里一跳一跳。主人在后面喊你慢一点，你没慢。生日嘛，跑快一点也不过分。',
       },
     ],
   },
@@ -529,8 +553,8 @@ function gameOnlyEscapeText() {
   return '你研究了门扣和绳结，成功把脑袋探出去，却被肩膀卡住。主人回来解救时，你还一脸镇定，仿佛这一切都在计划之中。'
 }
 
-const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS]
-export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...ALL_RANDOM_EVENTS]
+const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS]
+export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...ALL_RANDOM_EVENTS]
 const RANDOM_EVENTS_PER_LIFE = 5
 
 export type EventIdentity = Pick<GameState, 'home' | 'sex' | 'coat' | 'litterTogether' | 'householdDogs' | 'householdCats' | 'birthOrder' | 'litterSize'>
@@ -557,7 +581,7 @@ export function matchesEventCondition(condition: EventCondition | undefined, gam
 export function buildDeck(
   identity: EventIdentity,
   randomEvents: StoryEvent[] = ALL_RANDOM_EVENTS,
-  coreEvents: StoryEvent[] = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS],
+  coreEvents: StoryEvent[] = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS],
   randomCount = RANDOM_EVENTS_PER_LIFE,
 ) {
   const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity))
@@ -626,21 +650,28 @@ function randomInt(min: number, max: number) {
   return min + Math.floor(Math.random() * (max - min + 1))
 }
 
-function drawNameOptions(home: HomeKey) {
-  const pool = [...NAME_POOLS[home]]
+function drawNameOptions(home: HomeKey, coat: CoatKey) {
+  const pool = [...new Set(NAME_POOLS[home])]
+  const coatPool = COAT_NAME_POOLS[coat].filter((name) => !pool.includes(name))
   const options: string[] = []
+  if (coatPool.length > 0 && Math.random() < COAT_NAME_CHANCE) {
+    options.push(coatPool.splice(Math.floor(Math.random() * coatPool.length), 1)[0])
+  }
   while (options.length < 3 && pool.length > 0) {
     options.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
+  }
+  for (let index = options.length - 1; index > 0; index -= 1) {
+    const target = Math.floor(Math.random() * (index + 1))
+    const current = options[index]
+    options[index] = options[target]
+    options[target] = current
   }
   return options
 }
 
 function randomCoat(): CoatKey {
-  const roll = Math.random()
-  if (roll < 0.5) return 'black-white'
-  if (roll < 0.72) return 'red-white'
-  if (roll < 0.9) return 'blue-merle'
-  return 'golden'
+  const coats: CoatKey[] = ['black-white', 'red-white', 'blue-merle', 'golden']
+  return coats[Math.floor(Math.random() * coats.length)]
 }
 
 export function createNewGame(): GameState {
@@ -659,7 +690,7 @@ export function createNewGame(): GameState {
   const sex: SexKey = Math.random() < 0.5 ? 'male' : 'female'
   const coat = randomCoat()
   const birthOrder = randomInt(1, litterSize)
-  const nameOptions = drawNameOptions(home)
+  const nameOptions = drawNameOptions(home, coat)
   const deck = buildDeck({ home, sex, coat, litterTogether, householdDogs, householdCats, birthOrder, litterSize })
   return {
     version: 3,
@@ -688,7 +719,7 @@ export function createNewGame(): GameState {
 
 export function rerollNameOptions(game: GameState): GameState {
   if (game.phase !== 'naming') return game
-  const nameOptions = drawNameOptions(game.home)
+  const nameOptions = drawNameOptions(game.home, game.coat)
   return { ...game, nameOptions, name: nameOptions[0] }
 }
 
@@ -747,6 +778,7 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
   }
   const result = typeof choice.result === 'function' ? choice.result(game) : choice.result
   const friends = game.friends + (choice.friends ?? 0)
+  const keepsake = choice.keepsake ?? keepsakeForChoice(event.id, choice.id)
   const lastPersonality = formedPersonality({ ...game, stats, friends }, event.id, choice.id)
 
   return {
@@ -754,7 +786,7 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
     phase: 'result',
     stats,
     friends,
-    keepsakes: choice.keepsake ? [...new Set([...game.keepsakes, choice.keepsake])] : game.keepsakes,
+    keepsakes: keepsake ? [...new Set([...game.keepsakes, keepsake])] : game.keepsakes,
     personalityTags: lastPersonality ? [...game.personalityTags, lastPersonality] : game.personalityTags,
     history: [...game.history, {
       eventId: event.id,
@@ -762,13 +794,13 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
       title: event.title(game),
       choice: choice.label,
       result,
-      keepsake: choice.keepsake,
+      keepsake,
     }],
     lastChoice: choice.label,
     lastResult: result,
     lastDelta: actualDelta,
     lastFriendsDelta: choice.friends ?? 0,
-    lastKeepsake: choice.keepsake,
+    lastKeepsake: keepsake,
     lastPersonality,
   }
 }
@@ -798,7 +830,7 @@ export function growthGoalsFor(game: GameState): GrowthGoal[] {
     {
       id: 'vaccines',
       title: '按时完成免疫',
-      description: '完成两针预防针，健健康康地出门探索。',
+      description: '打完两针，疫苗卡收好，出门闻世界才更踏实。',
       value: Math.min(vaccinations, 2),
       target: 2,
       complete: vaccinations >= 2,
@@ -806,7 +838,7 @@ export function growthGoalsFor(game: GameState): GrowthGoal[] {
     {
       id: 'friend',
       title: '认识第一位好朋狗',
-      description: '在远足或奇遇里，主动认识一位新朋友。',
+      description: '和一只陌生小狗碰过鼻子，下次见面就有老朋友了。',
       value: Math.min(game.friends, 1),
       target: 1,
       complete: game.friends >= 1,
@@ -814,7 +846,7 @@ export function growthGoalsFor(game: GameState): GrowthGoal[] {
     {
       id: 'keepsake',
       title: '收藏一件成长纪念',
-      description: '有些随机剧情会留下值得珍藏的小物件。',
+      description: '把乳牙、绒毛或一路遇见的小宝贝，留一件进回忆盒。',
       value: Math.min(game.keepsakes.length, 1),
       target: 1,
       complete: game.keepsakes.length >= 1,
@@ -822,7 +854,7 @@ export function growthGoalsFor(game: GameState): GrowthGoal[] {
     {
       id: 'adult',
       title: '走完成长终章',
-      description: '走完幼年与成年新章，获得专属狗生称号。',
+      description: '从第一次睁眼走到两岁，回头看看都记住了什么。',
       value: game.phase === 'ending' ? 1 : 0,
       target: 1,
       complete: game.phase === 'ending',
@@ -831,13 +863,13 @@ export function growthGoalsFor(game: GameState): GrowthGoal[] {
 }
 
 const ENDING_META: Record<StatKey, { title: string; text: string }> = {
-  health: { title: '元气小卫士', text: '你好好吃饭、按时免疫，把每一天都过得健康又有力量。' },
-  bond: { title: '人间小暖炉', text: '你最厉害的魔法，是让每个家人都觉得被需要。' },
-  wit: { title: '智多星边博士', text: '没有什么门扣、指令和小心思，能逃过你的眼睛。' },
-  mischief: { title: '快乐显眼包', text: '你留下的每一桩小麻烦，最后都成了全家的快乐回忆。' },
-  social: { title: '汪汪外交官', text: '世界很大，而你已经准备好认识每一个朋友。' },
-  courage: { title: '无畏小探险家', text: '你奔向过风，也奔向过所有新鲜又未知的事情。' },
-  mood: { title: '快乐小狗冠军', text: '你用一路的选择证明，快乐本身就是了不起的本领。' },
+  health: { title: '元气小卫士', text: '两针预防针按时打完，饭盆也总舔得干干净净。你现在跑起来，四条腿都有使不完的劲。' },
+  bond: { title: '人间小暖炉', text: '主人开门后会先蹲下来，难过时也会把额头靠过来。你早就在主人的日常里占了一个固定的位置。' },
+  wit: { title: '智多星边博士', text: '门扣、口令、肉干袋放在哪儿，你全知道。主人到现在也没弄明白，哪扇门是你先学会的。' },
+  mischief: { title: '快乐显眼包', text: '拖鞋的洞、藏起来的肉干、满身的草籽，后来都成了主人讲不腻的故事。' },
+  social: { title: '汪汪外交官', text: '从第一只碰鼻子的好朋狗开始，你认识的每一张脸，都想再去见一次。' },
+  courage: { title: '无畏小探险家', text: '你追过风，也闻过那些一开始有点可怕的东西。下次遇见新味道，你还是会先探出鼻子。' },
+  mood: { title: '快乐小狗冠军', text: '肉干袋、飞盘、门口的脚步声，都能让你的尾巴立刻开工。' },
 }
 
 const PERSONALITY_ENDINGS: Record<PersonalityKey, StatKey> = {
@@ -851,7 +883,11 @@ const PERSONALITY_ENDINGS: Record<PersonalityKey, StatKey> = {
   happy: 'mood',
 }
 
-export function endingFor(game: GameState) {
+export function endingFor(game: GameState, archivedTitle?: string) {
+  if (archivedTitle) {
+    const archived = Object.values(ENDING_META).find((ending) => ending.title === archivedTitle)
+    if (archived) return { title: archived.title, text: archived.text }
+  }
   const personalityCandidates = [...new Set(game.personalityTags.map((tag) => PERSONALITY_ENDINGS[tag]))]
   const keys = Object.keys(ENDING_META) as StatKey[]
   let candidates = personalityCandidates

@@ -165,6 +165,7 @@
 46. **`merle-misread` · coat: blue-merle · age 6**：路人问主人"这狗是不是蹭脏了没洗干净"，主人第无数次解释：这叫蓝陨。你甩甩云石板一样的背毛，很是得意。选项：配合展示（social/mood）／趁机讨肉干（wit/mood）。
 47. **`red-nose` · coat: red-white · age 5**：你的鼻子是巧克力色的，主人说和你同名不是没有道理。晒太阳时鼻子颜色会变浅，主人认真记录。选项：抬头给人看鼻子（social/bond）／只关心肉干（mood/foodie 倾向）。
 48. **`golden-sun` · coat: golden · age 6**：阳光把你的背毛照成浅浅的金色，路人问你是不是每天睡在阳光里。你到水碗边照了照，决定先展示，再谈出场费。选项：坐好展示金光（social/mood）／趁机讨块肉干（wit/mood）。
+49A. **`golden-corgi` · coat: golden · age 4**：还没长开的金色奶狗被楼下奶奶认成柯基，主人温和解释，小狗却决定展示自己的工作本领。选项：歪头接受新外号（social/mood）／展示小狗本领（wit/courage）。与 golden-sun 软关联。
 49. **`panda-bw` · coat: black-white · age 4**：黑白配色的你被小孩叫"熊猫狗"，白围脖是全家公认最好摸的地方。选项：端坐接受抚摸（social/bond）／甩围脖展示（mood/courage）。
 
 ## 六、排行彩蛋（并入 birth/litter-rank-milk 的分支，或独立低权重事件）

@@ -1,5 +1,6 @@
 import { ALL_EVENTS, endingFor, PERSONALITY_KEYS } from './dog-story'
 import type { GameState, HomeKey, PersonalityKey } from './dog-story'
+import { KEEPSAKES } from './dog-keepsakes'
 
 export const LEGACY_STORAGE_KEY = 'border-collie-legacy-v1'
 const MAX_ENDING_RECORDS = 12
@@ -19,10 +20,11 @@ export interface LegacyState {
   unlocked: string[]
   endings: EndingRecord[]
   personalities: PersonalityKey[]
+  keepsakes: string[]
 }
 
 export function createEmptyLegacy(): LegacyState {
-  return { version: 1, unlocked: [], endings: [], personalities: [] }
+  return { version: 1, unlocked: [], endings: [], personalities: [], keepsakes: [] }
 }
 
 export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): LegacyState {
@@ -33,6 +35,7 @@ export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): Legac
   ])].filter((id) => ALL_EVENTS.some((event) => event.id === id))
 
   const personalities = [...new Set([...legacy.personalities, ...game.personalityTags])]
+  const keepsakes = [...new Set([...legacy.keepsakes, ...game.keepsakes])]
 
   let endings = legacy.endings
   if (game.phase === 'ending') {
@@ -51,8 +54,8 @@ export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): Legac
     }
   }
 
-  if (unlocked.length === legacy.unlocked.length && personalities.length === legacy.personalities.length && endings === legacy.endings) return legacy
-  return { ...legacy, unlocked, endings, personalities }
+  if (unlocked.length === legacy.unlocked.length && personalities.length === legacy.personalities.length && keepsakes.length === legacy.keepsakes.length && endings === legacy.endings) return legacy
+  return { ...legacy, unlocked, endings, personalities, keepsakes }
 }
 
 export function parseLegacy(raw: string | null): LegacyState {
@@ -69,7 +72,10 @@ export function parseLegacy(raw: string | null): LegacyState {
     const personalities = Array.isArray(value.personalities)
       ? [...new Set(value.personalities.filter((tag): tag is PersonalityKey => PERSONALITY_KEYS.includes(tag as PersonalityKey)))]
       : []
-    return { version: 1, unlocked, endings, personalities }
+    const keepsakes = Array.isArray(value.keepsakes)
+      ? [...new Set(value.keepsakes.filter((id) => KEEPSAKES.some((keepsake) => keepsake.id === id)))]
+      : []
+    return { version: 1, unlocked, endings, personalities, keepsakes }
   } catch {
     return createEmptyLegacy()
   }

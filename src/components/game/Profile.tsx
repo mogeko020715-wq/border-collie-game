@@ -1,12 +1,15 @@
-import { Award, Baby, Gift, Heart, Map, PawPrint, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { Award, Baby, ChevronDown, ChevronUp, Gift, Heart, Map, PawPrint, Sparkles } from 'lucide-react'
 import BorderColliePortrait from '../BorderColliePortrait'
 import {
   COAT_META, currentEvent, HOME_META, householdDescription, PERSONALITY_META,
-  SEX_META, STAT_META,
+  SEX_META, STAT_META, ageLabel,
 } from '../../game/dog-story'
-import type { GameState, StatKey } from '../../game/dog-story'
+import type { GameState, PersonalityKey, StatKey } from '../../game/dog-story'
 import type { LegacyState } from '../../game/dog-progress'
-import { HOME_ICONS } from './game-meta'
+import { KEEPSAKES } from '../../game/dog-keepsakes'
+import { personalitySummaryFor, statNarrativeFor } from '../../game/dog-feedback'
+import { HOME_ICONS, ICONS } from './game-meta'
 import { formatLifeDate } from './format'
 
 interface ProfileProps {
@@ -14,15 +17,48 @@ interface ProfileProps {
   legacy: LegacyState
 }
 
+const STAT_PERSONALITIES: Partial<Record<StatKey, PersonalityKey>> = {
+  health: 'happy',
+  mood: 'foodie',
+  bond: 'attached',
+  wit: 'smart',
+  courage: 'brave',
+  mischief: 'playful',
+  social: 'social',
+}
+
 export default function Profile({ game, legacy }: ProfileProps) {
+  const [showAllStats, setShowAllStats] = useState(false)
   const HomeIcon = HOME_ICONS[game.home]
+  const personalitySummary = personalitySummaryFor(game)
+  const statKeys = (Object.keys(STAT_META) as StatKey[]).sort((left, right) => {
+    const valueDifference = game.stats[right] - game.stats[left]
+    if (valueDifference !== 0) return valueDifference
+    const leftPersonality = STAT_PERSONALITIES[left]
+    const rightPersonality = STAT_PERSONALITIES[right]
+    return Number(Boolean(rightPersonality && game.personalityTags.includes(rightPersonality))) - Number(Boolean(leftPersonality && game.personalityTags.includes(leftPersonality)))
+  })
+  const visibleStats = showAllStats ? statKeys : statKeys.slice(0, 3)
 
   return (
     <section className="subpage profile-page">
       <div className="profile-hero">
         <BorderColliePortrait name={game.name} coat={game.coat} large />
         <h2>{game.name}</h2>
-        <span>边境牧羊犬 · {game.phase === 'ending' ? '一岁半' : `${currentEvent(game).age}月龄`}</span>
+        <span>边境牧羊犬 · {ageLabel(currentEvent(game).age)}</span>
+      </div>
+      <div className="profile-personality-summary">
+        <span><Sparkles size={14} />{personalitySummary.title}</span>
+        <p>{personalitySummary.description}</p>
+        <div className="profile-personality-tags">
+          {game.personalityTags.length === 0 ? (
+            <small>到了 6 月龄、1 岁和成年节点，主人会慢慢认出你的小怪癖。</small>
+          ) : (
+            <div className="personality-chips">
+              {game.personalityTags.map((tag) => <span key={tag}><Sparkles size={13} />{PERSONALITY_META[tag].title}</span>)}
+            </div>
+          )}
+        </div>
       </div>
       <div className="profile-facts">
         <div><HomeIcon size={18} /><span>出生在</span><strong>{HOME_META[game.home].short}</strong></div>
@@ -32,35 +68,35 @@ export default function Profile({ game, legacy }: ProfileProps) {
         <div><Map size={18} /><span>家乡印象</span><strong>{HOME_META[game.home].description}</strong></div>
       </div>
       {game.keepsakes.length === 0 ? (
-        <p className="profile-keepsake-empty"><Gift size={14} />珍贵回忆物会在成长中慢慢收藏</p>
+        <p className="profile-keepsake-empty"><Gift size={14} />乳牙、绒毛和别的小宝贝，遇见了就会放进这里</p>
       ) : (
         <>
           <div className="profile-section-title"><span>珍贵回忆物</span><small>{game.keepsakes.length} 件已收藏</small></div>
           <div className="profile-keepsakes">
-            {game.keepsakes.map((keepsake) => <span key={keepsake}><Gift size={14} />{keepsake}</span>)}
+            {game.keepsakes.map((keepsake) => {
+              const definition = KEEPSAKES.find((item) => item.id === keepsake)
+              const Icon = ICONS[definition?.icon ?? ''] ?? Gift
+              return <span key={keepsake} title={definition?.description}><Icon size={14} />{keepsake}</span>
+            })}
           </div>
         </>
       )}
-      <div className="profile-section-title"><span>本世性格标签</span><small>{game.personalityTags.length} 枚已收集</small></div>
-      {game.personalityTags.length === 0 ? (
-        <p className="personality-empty">在 6 月龄、1 岁和成年节点，会形成并收藏性格标签。</p>
-      ) : (
-        <div className="personality-chips">
-          {game.personalityTags.map((tag) => <span key={tag}><Sparkles size={13} />{PERSONALITY_META[tag].title}</span>)}
-        </div>
-      )}
-      <div className="profile-section-title"><span>狗生天赋</span><small>由你的每一次选择塑造</small></div>
+      <div className="profile-section-title"><span>小狗本事</span><small>一路选出来的拿手事</small></div>
       <div className="profile-stats">
-        {(Object.keys(STAT_META) as StatKey[]).map((key) => (
+        {visibleStats.map((key) => (
           <div className="profile-stat" key={key}>
             <div><span>{STAT_META[key].label}</span><strong>{game.stats[key]}</strong></div>
             <div className="profile-stat-track"><span style={{ width: `${game.stats[key]}%`, backgroundColor: STAT_META[key].color }} /></div>
+            <p className="profile-stat-note">{statNarrativeFor(key, game.stats[key])}</p>
           </div>
         ))}
       </div>
-      <div className="profile-section-title"><span>往世回响</span><small>{legacy.endings.length} 段成年回忆</small></div>
+      <button className="profile-stats-toggle" onClick={() => setShowAllStats((visible) => !visible)} aria-expanded={showAllStats}>
+        {showAllStats ? <><ChevronUp size={14} />收起次要本事</> : <><ChevronDown size={14} />查看全部 {statKeys.length} 项本事</>}
+      </button>
+      <div className="profile-section-title"><span>以前的小狗</span><small>{legacy.endings.length} 只走完成年</small></div>
       {legacy.endings.length === 0 ? (
-        <div className="life-archive-empty"><Award size={21} /><p>走完这一世，成年称号会保存在这里。</p></div>
+        <div className="life-archive-empty"><Award size={21} /><p>这只小狗长大后，名字和成年称号会留在这里。</p></div>
       ) : (
         <div className="life-archive">
           {legacy.endings.map((record) => {

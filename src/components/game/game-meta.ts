@@ -1,8 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 import {
-  Baby, Bone, BookOpen, Building2, Cake, Check, Cloud, Compass, Disc3,
-  Droplets, Ear, Eye, Fish, Footprints, Gift, Heart, House, KeyRound, Leaf,
-  Link2, Moon, Mountain, PawPrint, ScrollText, Shield, Snowflake,
+  Award, Baby, Bone, BookOpen, Building2, Cake, Camera, Check, Cloud, Compass, Disc3,
+  Droplets, Ear, Eye, Feather, Fish, Footprints, Gift, Heart, House, KeyRound, Leaf,
+  Link2, Moon, Mountain, Palette, PawPrint, ScrollText, Shield, Snowflake,
   Sparkles, Star, Sun, Syringe, Trees, UserRound, Volume2, Wind,
 } from 'lucide-react'
 import type { HomeKey } from '../../game/dog-story'
@@ -23,7 +23,8 @@ export const ICONS: Record<string, LucideIcon> = {
   shield: Shield, cloud: Cloud, moon: Moon, key: KeyRound, bone: Bone,
   gift: Gift, wind: Wind, eye: Eye, leaf: Leaf, link: Link2, paw: PawPrint,
   water: Droplets, snow: Snowflake, fish: Fish, ear: Ear, star: Star,
-  disc: Disc3, sun: Sun, check: Check,
+  disc: Disc3, sun: Sun, check: Check, award: Award, camera: Camera,
+  feather: Feather, palette: Palette,
 }
 
 export const HOME_ICONS: Record<HomeKey, LucideIcon> = {

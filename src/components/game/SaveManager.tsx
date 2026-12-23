@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import type { ChangeEvent } from 'react'
 import { Download, FolderOpen, HardDrive, Save, Trash2, Upload } from 'lucide-react'
-import { currentEvent, HOME_META } from '../../game/dog-story'
+import { currentEvent, HOME_META, ageLabel } from '../../game/dog-story'
 import { SAVE_SLOT_IDS } from '../../game/dog-saves'
 import type { SaveBundle, SaveSlotId, SaveSlots } from '../../game/dog-saves'
 import { formatSaveTime } from './format'
@@ -22,7 +22,7 @@ export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, o
   return (
     <section className="save-manager" aria-label="存档与备份">
       <div className="profile-section-title"><span>存档与备份</span><small>手动保存 · 更新后恢复</small></div>
-      <p className="save-manager-intro">自动存档与当前网址绑定。更新前可存到槽位；需要换浏览器或预览地址时，请使用文件备份。</p>
+      <p className="save-manager-intro">自动存档跟着当前网址走。更新前可以把当前进度存进槽位；换浏览器或预览地址，就带上备份文件。</p>
       <div className="save-slot-list">
         {SAVE_SLOT_IDS.map((slotId, index) => {
           const bundle = slots[slotId]
@@ -34,11 +34,11 @@ export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, o
               </div>
               {bundle ? (
                 <div className="save-slot-summary">
-                  <strong>{bundle.game.name} · {bundle.game.phase === 'ending' ? '成年结局' : `${currentEvent(bundle.game).age}月龄`}</strong>
-                  <span>{HOME_META[bundle.game.home].short} · {bundle.game.history.length} 段故事 · {bundle.legacy.endings.length} 段往世回忆</span>
+                  <strong>{bundle.game.name} · {bundle.game.phase === 'ending' ? '成年结局' : ageLabel(currentEvent(bundle.game).age)}</strong>
+                  <span>{HOME_META[bundle.game.home].short} · {bundle.game.history.length} 段故事 · {bundle.legacy.endings.length} 个成年结局</span>
                 </div>
               ) : (
-                <p className="save-slot-empty">空存档位，可保存当前完整进度。</p>
+                <p className="save-slot-empty">这里还空着，可以把当前进度放进来。</p>
               )}
               <div className="save-slot-actions">
                 <button className="save-action primary" onClick={() => onSave(slotId)}><Save size={14} />{bundle ? '覆盖存档' : '保存当前'}</button>

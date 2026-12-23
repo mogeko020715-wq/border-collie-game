@@ -1,24 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import {
-  Award, Check, ChevronRight, Dices, Heart, MapPin, PawPrint, RotateCcw,
-  Settings, Sparkles,
+  Award, ChevronRight, Dices, Heart, MapPin, PawPrint, RotateCcw, Settings,
 } from 'lucide-react'
 import BorderColliePortrait from '../components/BorderColliePortrait'
+import CelebrationDialog from '../components/game/CelebrationDialog'
 import Collection from '../components/game/Collection'
+import EndingCard from '../components/game/EndingCard'
 import GameDialog from '../components/game/GameDialog'
+import GrowthTrail from '../components/game/GrowthTrail'
 import Journal from '../components/game/Journal'
 import NamingCard from '../components/game/NamingCard'
 import Profile from '../components/game/Profile'
+import ResultCard from '../components/game/ResultCard'
 import SaveManager from '../components/game/SaveManager'
 import { HOME_ICONS, ICONS, NAV_ITEMS, VITAL_ICONS } from '../components/game/game-meta'
 import type { JournalSection } from '../components/game/Journal'
+import type { CelebrationType } from '../components/game/ResultCard'
 import type { Tab } from '../components/game/game-meta'
 import {
-  confirmName, continueStory, createNewGame, currentEvent, endingFor, growthGoalsFor,
-  HOME_META, makeChoice, parseSavedGame, PERSONALITY_META, rerollNameOptions,
-  STAT_META,
+  confirmName, continueStory, createNewGame, currentEvent, growthGoalsFor,
+  HOME_META, makeChoice, parseSavedGame, rerollNameOptions, STAT_META, ageLabel,
 } from '../game/dog-story'
+import { companionNoteFor } from '../game/dog-feedback'
 import type { GameState, StatKey } from '../game/dog-story'
 import { LEGACY_STORAGE_KEY, mergeGameIntoLegacy, parseLegacy } from '../game/dog-progress'
 import type { LegacyState } from '../game/dog-progress'
@@ -28,52 +32,65 @@ import type { SaveBundle, SaveSlotId, SaveSlots } from '../game/dog-saves'
 import './DogGame.css'
 
 const STORAGE_KEY = 'border-collie-life-v3'
+const PREVIOUS_STORAGE_KEYS = ['border-collie-life-v2']
 
 function initialGame() {
-  return parseSavedGame(readStorage(STORAGE_KEY)) ?? createNewGame()
+  const current = parseSavedGame(readStorage(STORAGE_KEY))
+  if (current) return current
+  for (const key of PREVIOUS_STORAGE_KEYS) {
+    const migrated = parseSavedGame(readStorage(key))
+    if (migrated) return migrated
+  }
+  return createNewGame()
 }
 
 function initialLegacy() {
   return parseLegacy(readStorage(LEGACY_STORAGE_KEY))
 }
 
+function initialSession() {
+  const game = initialGame()
+  const legacy = mergeGameIntoLegacy(initialLegacy(), game)
+  const gameSaved = writeStorage(STORAGE_KEY, JSON.stringify(game))
+  const legacySaved = writeStorage(LEGACY_STORAGE_KEY, JSON.stringify(legacy))
+  return { game, legacy, autoSaveFailed: !gameSaved || !legacySaved }
+}
+
 export default function DogGame() {
-  const [game, setGame] = useState<GameState>(initialGame)
-  const [legacy, setLegacy] = useState<LegacyState>(() => mergeGameIntoLegacy(initialLegacy(), game))
+  const [initial] = useState(initialSession)
+  const [game, setGame] = useState<GameState>(initial.game)
+  const [legacy, setLegacy] = useState<LegacyState>(initial.legacy)
   const [saveSlots, setSaveSlots] = useState<SaveSlots>(loadSaveSlots)
+  const [autoSaveFailed, setAutoSaveFailed] = useState(initial.autoSaveFailed)
   const [saveNotice, setSaveNotice] = useState('')
   const [tab, setTab] = useState<Tab>('life')
   const [journalSection, setJournalSection] = useState<JournalSection>('memories')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
-  const [personalityOpen, setPersonalityOpen] = useState(false)
+  const [celebration, setCelebration] = useState<CelebrationType | null>(null)
   const mainRef = useRef<HTMLElement>(null)
   const event = currentEvent(game)
   const HomeIcon = HOME_ICONS[game.home]
   const EventIcon = ICONS[event.icon] ?? PawPrint
   const growthGoals = growthGoalsFor(game)
   const completedGoals = growthGoals.filter((goal) => goal.complete).length
-  const companionNote = game.stats.bond < 40
-    ? '小尾巴正在学着信任你'
-    : game.stats.mood >= 75
-      ? '今天也想和你贴贴'
-      : '有你在，就很安心'
-
-  useEffect(() => {
-    writeStorage(STORAGE_KEY, JSON.stringify(game))
-  }, [game])
-
-  useEffect(() => {
-    writeStorage(LEGACY_STORAGE_KEY, JSON.stringify(legacy))
-  }, [legacy])
+  const companionNote = companionNoteFor(game)
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }, [game.eventIndex, game.phase, tab, journalSection])
 
+  const persistSession = (nextGame: GameState, nextLegacy: LegacyState) => {
+    const gameSaved = writeStorage(STORAGE_KEY, JSON.stringify(nextGame))
+    const legacySaved = writeStorage(LEGACY_STORAGE_KEY, JSON.stringify(nextLegacy))
+    setAutoSaveFailed(!gameSaved || !legacySaved)
+  }
+
   const commitGame = (nextGame: GameState) => {
+    const nextLegacy = mergeGameIntoLegacy(legacy, nextGame)
     setGame(nextGame)
-    setLegacy((previous) => mergeGameIntoLegacy(previous, nextGame))
+    setLegacy(nextLegacy)
+    persistSession(nextGame, nextLegacy)
   }
 
   const restart = () => {
@@ -82,7 +99,7 @@ export default function DogGame() {
     setJournalSection('memories')
     setSettingsOpen(false)
     setResetOpen(false)
-    setPersonalityOpen(false)
+    setCelebration(null)
   }
 
   const storeSlots = (nextSlots: SaveSlots, notice: string) => {
@@ -98,7 +115,7 @@ export default function DogGame() {
   const saveToSlot = (slotId: SaveSlotId) => {
     if (saveSlots[slotId] && !window.confirm('这个存档位已有内容，确定用当前进度覆盖吗？')) return
     const nextSlots = { ...saveSlots, [slotId]: createSaveBundle(game, legacy) }
-    storeSlots(nextSlots, '当前狗生与跨周目数据已保存。')
+    storeSlots(nextSlots, '当前进度和图鉴都存好了。')
   }
 
   const restoreSave = (bundle: SaveBundle) => {
@@ -110,11 +127,12 @@ export default function DogGame() {
     if (!window.confirm(`确定读取${restored.game.name}的存档吗？当前进度会被该存档替换。`)) return
     setGame(restored.game)
     setLegacy(restored.legacy)
+    persistSession(restored.game, restored.legacy)
     setTab('life')
     setJournalSection('memories')
     setSettingsOpen(false)
-    setPersonalityOpen(false)
-    setSaveNotice('存档读取成功。')
+    setCelebration(null)
+    setSaveNotice('存档读取成功，回到了保存时的那一天。')
   }
 
   const deleteSlot = (slotId: SaveSlotId) => {
@@ -164,7 +182,7 @@ export default function DogGame() {
 
   return (
     <div className="dog-game">
-      <div className="dog-game-shell" inert={settingsOpen || resetOpen || personalityOpen ? true : undefined}>
+      <div className="dog-game-shell" data-phase={game.phase} inert={settingsOpen || resetOpen || celebration !== null ? true : undefined}>
         <header className="dog-game-header">
           <div className="dog-topbar">
             <div className="dog-brand">
@@ -174,13 +192,20 @@ export default function DogGame() {
               <span className="dog-brand-subtitle">边牧成长手记</span>
             </div>
             {game.phase === 'naming' ? (
-              <span className="dog-new-life">新狗生</span>
+              <span className="dog-new-life">新的小狗</span>
             ) : (
-              <button className="icon-button" onClick={() => setSettingsOpen(true)} aria-label="打开狗生设置" title="狗生设置">
+              <button className="icon-button" onClick={() => setSettingsOpen(true)} aria-label="打开游戏设置" title="游戏设置">
                 <Settings size={18} />
               </button>
             )}
           </div>
+
+          {autoSaveFailed && (
+            <div className="storage-warning" role="alert">
+              <span>自动保存不可用，刷新可能丢失进度。</span>
+              <button onClick={() => setSettingsOpen(true)}>打开存档与备份</button>
+            </div>
+          )}
 
           {game.phase !== 'naming' && (tab === 'life' ? (
             <div className="dog-life-header">
@@ -198,7 +223,7 @@ export default function DogGame() {
                   <p className="dog-mood-note"><Heart size={11} fill="currentColor" />{companionNote}</p>
                 </div>
                 <div className="dog-age-stamp">
-                  <strong>{game.phase === 'ending' ? '1岁半' : `${event.age}月龄`}</strong>
+                  <strong>{ageLabel(event.age)}</strong>
                   <span>{game.phase === 'ending' ? '新章' : event.age < 3 ? '奶狗期' : event.age < 6 ? '幼犬期' : event.age < 10 ? '青春期' : '长大啦'}</span>
                 </div>
               </div>
@@ -228,7 +253,7 @@ export default function DogGame() {
           ) : (
             <div className="dog-compact-summary">
               <span><PawPrint size={13} />{game.name} · 边境牧羊犬</span>
-              <strong>{game.phase === 'ending' ? '1岁半' : `${event.age}月龄`}</strong>
+              <strong>{ageLabel(event.age)}</strong>
             </div>
           ))}
         </header>
@@ -247,37 +272,20 @@ export default function DogGame() {
             <article className="story-card" key={event.id}>
               <PawPrint className="story-watermark" aria-hidden="true" />
               <div className="story-chapter"><span />{event.kicker}<span /></div>
+              <GrowthTrail game={game} />
               <div className="story-event-mark"><EventIcon size={22} strokeWidth={1.5} /></div>
               <h2>{event.title(game)}</h2>
               <div className="story-meta"><HomeIcon size={13} />{HOME_META[game.home].short}<i />第 {game.eventIndex + 1} / {game.deck.length} 段</div>
               <div className="story-copy">
                 {event.paragraphs(game).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <div className="story-footnote"><PawPrint size={13} /> 每个选择，都会长成{game.name}独一无二的小狗性格</div>
+              <div className="story-footnote"><PawPrint size={13} /> 今天这件小事，也会记进{game.name}的成长册</div>
             </article>
           )}
 
-          {tab === 'life' && game.phase === 'result' && (
-            <article className="result-card" key={`${event.id}-result`}>
-              <div className="result-seal"><Check size={23} /></div>
-              <div className="story-chapter"><span />你的选择 · {game.lastChoice}<span /></div>
-              <h2>故事有了小小的转折</h2>
-              <p className="result-text">{game.lastResult}</p>
-              <div className="stat-changes" aria-label="本次属性变化">
-                {(Object.entries(game.lastDelta ?? {}) as [StatKey, number][]).filter(([, value]) => value !== 0).map(([key, value]) => (
-                  <span className={value > 0 ? 'positive' : 'negative'} key={key}>
-                    {STAT_META[key].label} {value > 0 ? '+' : ''}{value}
-                  </span>
-                ))}
-                {(game.lastFriendsDelta ?? 0) > 0 && <span className="positive">好朋狗 +{game.lastFriendsDelta}</span>}
-                {game.lastKeepsake && <span className="positive">收藏回忆物 · {game.lastKeepsake}</span>}
-                {game.lastPersonality && <span className="positive">性格形成 · {PERSONALITY_META[game.lastPersonality].title}</span>}
-              </div>
-              <p className="result-note">已记入成长册</p>
-            </article>
-          )}
+          {tab === 'life' && game.phase === 'result' && <ResultCard game={game} onCelebrate={setCelebration} />}
 
-          {tab === 'life' && game.phase === 'ending' && <Ending game={game} onRestart={() => setResetOpen(true)} />}
+          {tab === 'life' && game.phase === 'ending' && <EndingCard game={game} legacy={legacy} onRestart={() => setResetOpen(true)} onOpenJournal={() => selectTab('journal')} />}
           {tab === 'journal' && <Journal game={game} section={journalSection} onSectionChange={setJournalSection} />}
           {tab === 'collection' && <Collection game={game} legacy={legacy} />}
           {tab === 'profile' && <Profile game={game} legacy={legacy} />}
@@ -296,7 +304,6 @@ export default function DogGame() {
                   <button className="choice-button" key={choice.id} onClick={() => {
                     const nextGame = makeChoice(game, choice.id)
                     commitGame(nextGame)
-                    if (nextGame.lastPersonality) setPersonalityOpen(true)
                   }}>
                     <span className="choice-icon"><ChoiceIcon size={19} strokeWidth={1.6} /></span>
                     <span className="choice-copy"><strong>{choice.label}</strong><small>{choice.hint}</small></span>
@@ -311,7 +318,7 @@ export default function DogGame() {
         {tab === 'life' && game.phase === 'result' && (
           <section className="continue-panel">
             <button className="continue-button" onClick={() => commitGame(continueStory(game))}>
-              {game.eventIndex === game.deck.length - 1 ? '查看成年结局' : '继续下一段狗生'}
+              {game.eventIndex === game.deck.length - 1 ? '查看成年结局' : '继续下一段故事'}
               <ChevronRight size={18} />
             </button>
           </section>
@@ -332,9 +339,9 @@ export default function DogGame() {
 
       {settingsOpen && (
         <GameDialog
-          title="狗生设置"
+          title="游戏设置"
           titleId="settings-title"
-          description="管理当前狗生的存档、备份与新旅程。"
+          description="存好当前进度，也可以换只小狗重新开始。"
           icon={<Settings size={26} />}
           className="settings-modal"
           onClose={() => setSettingsOpen(false)}
@@ -348,13 +355,13 @@ export default function DogGame() {
             onExport={exportSave}
             onImport={importSave}
           />
-          <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />换一种狗生</button>
+          <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />换一只小狗</button>
         </GameDialog>
       )}
 
       {resetOpen && (
         <GameDialog
-          title="要换一种狗生吗？"
+          title="要换一只小狗吗？"
           titleId="restart-title"
           description="出生地、性别、毛色、同窝排行和主人家宠物结构会重新随机。当前成长册将清空，但图鉴、性格标签和成年称号会保留。"
           icon={<Dices size={28} />}
@@ -363,46 +370,12 @@ export default function DogGame() {
           <div className="modal-possibilities"><span>三种出生地</span><span>独宠 / 多宠家庭</span><span>随机性别毛色</span></div>
           <div className="modal-actions">
             <button className="secondary-button" onClick={() => setResetOpen(false)}>继续这辈子</button>
-            <button className="primary-button" onClick={restart}>随机出生</button>
+            <button className="primary-button" onClick={restart}>随机换一只</button>
           </div>
         </GameDialog>
       )}
 
-      {personalityOpen && game.lastPersonality && (
-        <div className="dog-modal-backdrop personality-backdrop">
-          <section className="dog-modal personality-modal" role="dialog" aria-modal="true" aria-labelledby="personality-title">
-            <span className="personality-modal-icon"><Sparkles size={27} /></span>
-            <p className="personality-forming">性格形成节点 · 新标签收藏</p>
-            <h2 id="personality-title">{PERSONALITY_META[game.lastPersonality].title}</h2>
-            <p>{PERSONALITY_META[game.lastPersonality].description}</p>
-            <p className="personality-owner">这就是{game.name}正在长成的小狗性格。</p>
-            <button className="continue-button" onClick={() => setPersonalityOpen(false)}><Check size={17} />收下这枚性格标签</button>
-          </section>
-        </div>
-      )}
+      {celebration && <CelebrationDialog type={celebration} game={game} onClose={() => setCelebration(null)} />}
     </div>
-  )
-}
-
-function Ending({ game, onRestart }: { game: GameState; onRestart: () => void }) {
-  const ending = endingFor(game)
-  const goals = growthGoalsFor(game)
-  const completedGoals = goals.filter((goal) => goal.complete).length
-  return (
-    <article className="ending-card">
-      <BorderColliePortrait name={game.name} coat={game.coat} large />
-      <div className="ending-eyebrow"><span />幼年狗生 · 成年新章<span /></div>
-      <p className="ending-label">{game.name}获得了狗生称号</p>
-      <h2>{ending.title}</h2>
-      <p className="ending-description">{ending.text}</p>
-      <p className="ending-plan"><Award size={14} />成长小目标完成 {completedGoals}/{goals.length}</p>
-      <div className="ending-summary">
-        <div><strong>{game.history.length}</strong><span>段成长故事</span></div>
-        <div><strong>{game.friends}</strong><span>位好朋狗</span></div>
-        <div><strong>{game.stats.mood}</strong><span>快乐指数</span></div>
-      </div>
-      <blockquote>“从第一声嘤嘤，到长成有主意的大狗，幸好每一步都有人陪我走过。”</blockquote>
-      <button className="continue-button" onClick={onRestart}><RotateCcw size={17} />随机再过一世</button>
-    </article>
   )
 }
