@@ -129,4 +129,58 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
       },
     ],
   },
+  {
+    id: 'adult-home-rearranged', age: 52, kicker: '四岁后的新变化', icon: 'home', pool: 'core', season: '全年', tags: ['成年', '家庭变化', '适应'], softLinks: ['home-arrival'],
+    title: () => '家里的味道，换了个位置',
+    paragraphs: () => [
+      '今天主人挪了桌子，又换了一张更软的地毯。你的窝从墙角挪到了离窗户更近的地方，水碗也换到了地毯边。那些熟悉的味道没有不见，只是换了一个地方。',
+      '你站在门口闻了一会儿。桌子腿还是原来的，主人的毛巾也在，只是你现在要绕另一条路去吃饭。你决定先检查一下这条新路线。',
+    ],
+    choices: () => [
+      {
+        id: 'explore', label: '先闻一圈新路线', hint: '从窝到水碗，都要记住', icon: 'eye', effect: { wit: 7, courage: 5 },
+        result: '你从窝边闻到水碗，再绕回主人脚边。主人没有催，只把挡路的椅子往里收了一点。第三次走过去时，你已经不用低头找了。',
+      },
+      {
+        id: 'move', label: '把玩具搬过去', hint: '玩具到了，这里就是新窝', icon: 'gift', effect: { mood: 7, bond: 6 },
+        result: '你把小黄鸭和漏食球陆续叼进新窝，再趴到它们中间。主人把最后一件东西摆好，又替你把毯子边角铺平。',
+      },
+    ],
+  },
+  {
+    id: 'adult-old-friend', age: 56, kicker: '熟悉的伙伴', icon: 'paw', pool: 'core', season: '全年', tags: ['成年', '伙伴', '重逢'], softLinks: ['outing', 'bed-negotiation'],
+    title: () => '这个味道，我记得',
+    paragraphs: (game) => [
+      `${{ city: '公园', country: '田埂', grassland: '草场边' }[game.home]}有一股风把熟悉的味道送过来。你抬头时，那只曾经一起追过球的小狗也停下了。它先竖起耳朵，你也一样。`,
+      '你们隔着几步看了一会儿，谁也没有立刻冲过去。主人松开一点牵引绳，让你自己决定要不要过去。你把鼻子往前伸了伸，那个味道还是熟的。',
+    ],
+    choices: () => [
+      {
+        id: 'greet', label: '上前碰碰鼻子', hint: '先问个好，再决定玩什么', icon: 'heart', effect: { social: 8, mood: 6 },
+        result: '你们轻轻碰了碰鼻子，又同时摇了摇尾巴。没有小时候那样扑成一团，只一起低头闻了同一根树枝。主人们站在旁边，把这段时间留给了你们。',
+      },
+      {
+        id: 'walk', label: '并肩走一小段', hint: '不用闹，一起走也很好', icon: 'walk', effect: { bond: 7, social: 5, mood: 5 },
+        result: '你们并排走过熟悉的小路，步子一开始不一样，慢慢就合上了。分别时你回头看了一眼，那只小狗也正好回头。',
+      },
+    ],
+  },
+  {
+    id: 'adult-shared-years', age: 60, kicker: '五岁共同生活', icon: 'gift', pool: 'core', season: '全年', tags: ['成年', '旧物', '陪伴'], softLinks: ['teething-keepsake', 'adult-two-years'],
+    title: () => '那些旧东西，主人还收着',
+    paragraphs: (game) => [
+      `周末，主人把柜子里的旧盒子拿出来整理。${game.keepsakes.length > 0 ? `里面有一件你熟悉的东西：${game.keepsakes[0]}，还收得好好的。` : '里面没有特意留下的物件，只有几张照片和一条洗得干净的旧毛巾。'}你凑过去闻了闻，主人把盒子放低了一点。`,
+      '桌边还放着你现在最喜欢的玩具。旧的收在盒子里，新的还在脚边。你看了一会儿，决定把今天也喜欢的东西拿给主人看看。',
+    ],
+    choices: () => [
+      {
+        id: 'show', label: '把现在的玩具叼来', hint: '旧的收好，新的也给你看', icon: 'gift', effect: { mood: 8, bond: 7 },
+        result: '你把现在最爱的玩具放到盒子旁边，又抬头看主人。主人没有把它收进去，只把玩具推回你脚边，让你接着玩。',
+      },
+      {
+        id: 'stay', label: '陪主人慢慢整理', hint: '我不急，主人也不用急', icon: 'heart', effect: { bond: 9, wit: 4 },
+        result: '你趴在主人旁边，等他把东西一件件放回去。盒子合上以后，主人把照片收好，又顺手把你的水碗添满了。',
+      },
+    ],
+  },
 ]
