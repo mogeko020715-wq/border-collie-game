@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, Dices, Gift, LockKeyhole, Sparkles } from 'lucide-react'
 import {
-  ALL_EVENTS, COAT_META, HOME_META, PERSONALITY_KEYS, PERSONALITY_META, SEX_META, ageLabel,
+  COAT_META, EDITION_EVENTS, HOME_META, PERSONALITY_KEYS, PERSONALITY_META, SEX_META, ageLabel,
 } from '../../game/dog-story'
 import type { GameState, HomeKey, StoryEvent } from '../../game/dog-story'
 import type { LegacyState } from '../../game/dog-progress'
@@ -37,7 +37,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
     { id: 'random', label: '随机奇遇' },
     { id: 'unlocked', label: '已解锁' },
   ]
-  const filteredEvents = ALL_EVENTS.filter((event) => {
+  const filteredEvents = EDITION_EVENTS.filter((event) => {
     if (filter === 'unlocked' && !unlocked.has(event.id)) return false
     if (filter === 'core' && (event.pool ?? 'core') !== 'core') return false
     if (filter === 'random' && event.pool !== 'random') return false
@@ -59,18 +59,18 @@ export default function Collection({ game, legacy }: CollectionProps) {
     <section className="subpage collection-page">
       <div className="subpage-heading">
         <div><span>遇见过的小狗故事，都在这儿</span><h2>成长奇遇图鉴</h2></div>
-        <span className="subpage-count">{unlocked.size}/{ALL_EVENTS.length}</span>
+        <span className="subpage-count">{unlocked.size}/{EDITION_EVENTS.length}</span>
       </div>
       <div className="collection-main-tabs" role="group" aria-label="收藏类型">
-        <button className={section === 'events' ? 'active' : ''} onClick={() => selectSection('events')} aria-pressed={section === 'events'}>奇遇 <span>{unlocked.size}/{ALL_EVENTS.length}</span></button>
+        <button className={section === 'events' ? 'active' : ''} onClick={() => selectSection('events')} aria-pressed={section === 'events'}>奇遇 <span>{unlocked.size}/{EDITION_EVENTS.length}</span></button>
         <button className={section === 'personalities' ? 'active' : ''} onClick={() => selectSection('personalities')} aria-pressed={section === 'personalities'}>性格 <span>{legacy.personalities.length}/{PERSONALITY_KEYS.length}</span></button>
         <button className={section === 'keepsakes' ? 'active' : ''} onClick={() => selectSection('keepsakes')} aria-pressed={section === 'keepsakes'}>回忆盒 <span>{unlockedKeepsakes.size}/{KEEPSAKES.length}</span></button>
       </div>
 
       {section === 'events' && (
         <>
-          <div className="collection-progress" role="progressbar" aria-label="图鉴解锁进度" aria-valuemin={0} aria-valuemax={ALL_EVENTS.length} aria-valuenow={unlocked.size}>
-            <span style={{ width: `${unlocked.size / ALL_EVENTS.length * 100}%` }} />
+          <div className="collection-progress" role="progressbar" aria-label="图鉴解锁进度" aria-valuemin={0} aria-valuemax={EDITION_EVENTS.length} aria-valuenow={unlocked.size}>
+            <span style={{ width: `${unlocked.size / EDITION_EVENTS.length * 100}%` }} />
           </div>
           <div className="collection-filters" role="group" aria-label="筛选图鉴">
             {filters.map((item) => (
@@ -167,7 +167,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
               {KEEPSAKES.map((keepsake) => {
                 const isUnlocked = unlockedKeepsakes.has(keepsake.id)
                 const Icon = ICONS[keepsake.icon] ?? Gift
-                const source = ALL_EVENTS.find((event) => event.id === keepsake.eventId)
+                const source = EDITION_EVENTS.find((event) => event.id === keepsake.eventId)
                 return (
                   <article className={`keepsake-card ${isUnlocked ? 'unlocked' : 'locked'}`} key={keepsake.id}>
                     <span className="keepsake-card-icon">{isUnlocked ? <Icon size={21} /> : <LockKeyhole size={17} />}</span>
@@ -188,6 +188,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
 }
 
 function lockedEventHint(event: StoryEvent) {
+  if (event.chainOnly) return '连续剧情 · 随前章出现'
   if (event.condition?.homes) return `${event.condition.homes.map((home) => HOME_META[home].short).join('、')}限定`
   if (event.season && event.season !== '全年') return `${event.season}限定 · 继续生活即可遇见`
   if (event.pool === 'random') return '随机奇遇 · 继续生活即可遇见'
@@ -195,6 +196,7 @@ function lockedEventHint(event: StoryEvent) {
 }
 
 function lockedEventDescription(event: StoryEvent) {
+  if (event.chainOnly) return '随前章解锁，继续这段故事'
   const condition = event.condition
   const requirements: string[] = []
   if (condition?.homes) requirements.push(`${condition.homes.map((home) => HOME_META[home].short).join('、')}限定`)

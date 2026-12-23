@@ -1,8 +1,9 @@
 import { PawPrint } from 'lucide-react'
 import { currentEvent, ageLabel } from '../../game/dog-story'
 import type { GameState } from '../../game/dog-story'
+import { EDITION, EDITION_RULES } from '../../game/edition'
 
-const MILESTONES = [1, 2, 6, 12, 18, 24]
+const MILESTONES = EDITION_RULES[EDITION].milestones
 
 export default function GrowthTrail({ game }: { game: GameState }) {
   const age = currentEvent(game).age

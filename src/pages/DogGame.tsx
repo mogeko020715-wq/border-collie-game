@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import {
-  Award, ChevronRight, Dices, Heart, MapPin, PawPrint, RotateCcw, Settings,
+  Award, ChevronRight, Dices, MapPin, PawPrint, RotateCcw, Settings,
 } from 'lucide-react'
 import BorderColliePortrait from '../components/BorderColliePortrait'
 import CelebrationDialog from '../components/game/CelebrationDialog'
@@ -11,6 +11,7 @@ import GameDialog from '../components/game/GameDialog'
 import GrowthTrail from '../components/game/GrowthTrail'
 import Journal from '../components/game/Journal'
 import NamingCard from '../components/game/NamingCard'
+import OpeningCard from '../components/game/OpeningCard'
 import Profile from '../components/game/Profile'
 import ResultCard from '../components/game/ResultCard'
 import SaveManager from '../components/game/SaveManager'
@@ -22,7 +23,6 @@ import {
   confirmName, continueStory, createNewGame, currentEvent, growthGoalsFor,
   HOME_META, makeChoice, parseSavedGame, rerollNameOptions, STAT_META, ageLabel,
 } from '../game/dog-story'
-import { companionNoteFor } from '../game/dog-feedback'
 import { IS_DEMO } from '../game/edition'
 import type { GameState, HomeKey, StatKey } from '../game/dog-story'
 import { LEGACY_STORAGE_KEY, mergeGameIntoLegacy, parseLegacy } from '../game/dog-progress'
@@ -80,7 +80,6 @@ export default function DogGame() {
   const EventIcon = ICONS[event.icon] ?? PawPrint
   const growthGoals = growthGoalsFor(game)
   const completedGoals = growthGoals.filter((goal) => goal.complete).length
-  const companionNote = companionNoteFor(game)
 
   useEffect(() => subscribeToStorageErrors(setAutoSaveFailed), [])
 
@@ -238,7 +237,7 @@ export default function DogGame() {
               <span className="dog-brand-divider" />
               <span className="dog-brand-subtitle">{IS_DEMO ? '免费体验版 · 精选剧情' : '边牧成长手记'}</span>
             </div>
-            {game.phase === 'naming' && <span className="dog-new-life">新的故事</span>}
+            {(game.phase === 'naming' || game.phase === 'intro') && <span className="dog-new-life">新的故事</span>}
           </div>
 
           {autoSaveFailed && (
@@ -248,7 +247,7 @@ export default function DogGame() {
             </div>
           )}
 
-          {game.phase !== 'naming' && (tab === 'life' ? (
+          {game.phase !== 'naming' && game.phase !== 'intro' && (tab === 'life' ? (
             <div className="dog-life-header">
               <div className="dog-profile-summary">
                 <div className="dog-portrait-wrap">
@@ -261,7 +260,6 @@ export default function DogGame() {
                     <span className="dog-breed-badge">边境牧羊犬</span>
                   </div>
                   <p className="dog-home"><MapPin size={13} />{HOME_META[game.home].label}</p>
-                  <p className="dog-mood-note"><Heart size={11} fill="currentColor" />{companionNote}</p>
                 </div>
                 <div className="dog-age-stamp">
                   <strong>{ageLabel(event.age)}</strong>
@@ -309,6 +307,7 @@ export default function DogGame() {
               onConfirm={(name) => commitGame(confirmName(game, name))}
             />
           )}
+          {tab === 'life' && game.phase === 'intro' && <OpeningCard game={game} onContinue={() => commitGame(continueStory(game))} />}
           {tab === 'life' && game.phase === 'story' && (
             <article className="story-card" key={event.id}>
               <PawPrint className="story-watermark" aria-hidden="true" />
@@ -320,7 +319,7 @@ export default function DogGame() {
               <div className="story-copy">
                 {event.paragraphs(game).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              <div className="story-footnote"><PawPrint size={13} /> 今天这件小事，也会记进{game.name}的成长册</div>
+              {IS_DEMO && <div className="story-footnote"><PawPrint size={13} /> 今天这件小事，也会记进{game.name}的成长册</div>}
             </article>
           )}
 
@@ -365,7 +364,7 @@ export default function DogGame() {
           </section>
         )}
 
-        {game.phase !== 'naming' && (
+        {game.phase !== 'naming' && game.phase !== 'intro' && (
           <nav className="dog-bottom-nav" aria-label="游戏功能">
             {NAV_ITEMS.map((item) => (
               <button className={tab === item.id ? 'active' : ''} key={item.id} onClick={() => selectTab(item.id)} aria-current={tab === item.id ? 'page' : undefined}>

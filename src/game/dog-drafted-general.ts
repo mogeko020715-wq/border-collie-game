@@ -110,20 +110,20 @@ export const DRAFTED_GENERAL_EVENTS: StoryEvent[] = [
     ],
   },
   {
-    id: 'light-spot', age: 6, kicker: '小狗的执念', icon: 'sparkles', pool: 'random', season: '全年', weight: 3, tags: ['幼年', '追光', '引导'],
+    id: 'light-spot', age: 6, kicker: '小狗的执念', icon: 'sparkles', pool: 'random', season: '全年', weight: 3, tags: ['幼年', '追光', '引导'], followUpId: 'light-ball-followup',
     title: () => '墙上有一块光，归我抓',
     paragraphs: () => [
-      '主人的手表在墙上一晃，一块亮亮的小东西跳到了墙角。你扑过去，它跳走；你再扑，它上墙了；你坐下不动，它也坐下不动。你们对视了一分钟，你确定：它在挑衅。',
-      '你不知不觉盯了一下午，连肉干袋响都慢了一拍才回头。主人叫了你两声，你只抖了抖耳朵。主人走过来，顺着你的眼睛看见墙上的光，又看看桌上的手表。手表被收起来，漏食球滚到了你脚边。',
+      '主人的手表在墙上一晃，一块亮亮的小东西跳到了墙角。你坐下不动，它也停下不动。',
+      '你扑过去，它跳走；你再扑，它上了墙。肉干袋响了一下，你慢了一拍才回头。',
     ],
     choices: () => [
       {
-        id: 'stop', label: '跟光斑说再见', hint: '新工作有饭吃，旧的不要了', icon: 'gift', effect: { wit: 8, bond: 6 },
-        result: '你抱着漏食球又推又滚，肉干一粒一粒掉出来，忙得团团转。墙上的光斑什么时候不见的，你根本没注意。主人把手表收进抽屉，又把你的水碗往这边挪近了一点。你忙完抱着球睡着了，主人经过时放轻了脚步。',
+        id: 'stop', label: '坐好盯住', hint: '我不动，它也别想跑', icon: 'eye', effect: { wit: 6, courage: 3 },
+        result: '你坐着不动，光斑也停在墙角。你们对视了好一会儿。主人顺着你的目光看过去，又看了看自己的手表。',
       },
       {
-        id: 'again', label: '再追最后一次', hint: '最后一局，必须分出胜负', icon: 'wind', effect: { mood: 8, mischief: 5 },
-        result: '你趁主人转身，朝墙角猛扑过去——扑了个空，光斑已经没了。你在墙上闻了又闻，只闻到墙。主人把手表扣好，才将球滚到你脚边。你顺势接住，假装自己本来就要玩球。嗯，最后一局，算平手。',
+        id: 'again', label: '再扑一次', hint: '这次一定能按住', icon: 'wind', effect: { mood: 7, mischief: 5, courage: 3 },
+        result: '你扑到墙角，光斑又跳上鞋柜。你坐下来，眼睛还跟着它。主人叫了你一声，你只抖了抖耳朵。',
       },
     ],
   },

@@ -5,11 +5,13 @@ import { DRAFTED_HOUSEHOLD_EVENTS } from './dog-drafted-household'
 import { DRAFTED_ADULT_EVENTS } from './dog-drafted-adult'
 import { keepsakeForChoice } from './dog-keepsakes'
 import { INBOX_ADULT_EVENTS, INBOX_RANDOM_EVENTS } from './dog-inbox-events'
-import { DEMO_RANDOM_EVENT_IDS, IS_DEMO } from './edition'
+import { SHORT_CORE_EVENTS, SHORT_RANDOM_EVENTS } from './dog-short-stories'
+import { MATURE_CORE_EVENTS } from './dog-mature-years'
+import { DEMO_RANDOM_EVENT_IDS, EDITION_RULES, IS_DEMO } from './edition'
 
 export type HomeKey = 'city' | 'country' | 'grassland'
 export type StatKey = 'health' | 'mood' | 'bond' | 'wit' | 'courage' | 'mischief' | 'social'
-export type GamePhase = 'naming' | 'story' | 'result' | 'ending'
+export type GamePhase = 'naming' | 'intro' | 'story' | 'result' | 'ending'
 export type SexKey = 'male' | 'female'
 export type CoatKey = 'black-white' | 'red-white' | 'blue-merle' | 'golden'
 export type PersonalityKey = 'careful' | 'foodie' | 'smart' | 'playful' | 'attached' | 'social' | 'brave' | 'happy'
@@ -53,6 +55,8 @@ export interface StoryEvent {
   condition?: EventCondition
   mutexGroup?: string
   softLinks?: string[]
+  followUpId?: string
+  chainOnly?: boolean
   title: (game: GameState) => string
   paragraphs: (game: GameState) => string[]
   choices: (game: GameState) => StoryChoice[]
@@ -185,7 +189,7 @@ export function householdDescription(game: GameState) {
   return parts.length > 0 ? parts.join('、') : '主人家里唯一的宠物'
 }
 
-function birthParagraphs(game: GameState): [string, string] {
+function demoBirthParagraphs(game: GameState): [string, string] {
   const litter = `同窝一共有${game.litterSize}只小狗，你排行第${game.birthOrder}，周围几团芝麻汤圆正哼哼唧唧地挤来挤去。`
   const future = game.litterTogether ? '这些同窝伙伴以后还会和你一起留在牧场，学习赶羊。' : '至于以后会去谁家，你现在一点也不关心，鼻子正忙着把这锅汤圆的味道记下来。'
   const versions: Record<HomeKey, [string, string]> = {
@@ -200,6 +204,25 @@ function birthParagraphs(game: GameState): [string, string] {
     grassland: [
       '你出生在草原牧场的一座小屋里。风从门边跑过，带来青草与羊群的气息，远处的叫声一阵高一阵低。直到今天，门帘边忽然漏进来一条亮亮的缝。你眨了眨——原来妈妈不只是一股奶味，还有一条白白的围脖。',
       `${litter}风又把门帘吹起一点，外面的草浪亮了一片，又暗下去。你的耳朵跟着风转过去，爪子也往前挪了挪，想知道那一大片绿色到底藏了多少味道。${future}`,
+    ],
+  }
+  return versions[game.home]
+}
+
+function birthParagraphs(game: GameState): [string, string] {
+  if (IS_DEMO) return demoBirthParagraphs(game)
+  const versions: Record<HomeKey, [string, string]> = {
+    city: [
+      '老公寓里，冰箱低低地响，楼下有长短不一的车笛。今天，窗帘缝漏进一条亮光。你眨了眨眼，第一次看清妈妈的白围脖。',
+      '地板上那一小条阳光轻轻晃了晃。你把爪子往前挪：这道亮亮的东西，也会有味道吗？',
+    ],
+    country: [
+      '柴房里都是干草味，远处鸭子扑腾着翅膀。今天，门缝漏进一条亮光。你眨了眨眼，第一次看清妈妈的白围脖。',
+      '门槛外有鸡踱过，稻壳在地上滚。你盯着亮缝，想把鼻尖也塞过去试试。',
+    ],
+    grassland: [
+      '风从门边跑过，带来青草和羊群的味道。今天，门帘边漏进一条亮光。你眨了眨眼，第一次看清妈妈的白围脖。',
+      '风又吹起门帘，外面的草浪亮了一片。你的耳朵跟过去，爪子也往前挪了挪。',
     ],
   }
   return versions[game.home]
@@ -554,15 +577,18 @@ function gameOnlyEscapeText() {
   return '你研究了门扣和绳结，成功把脑袋探出去，却被肩膀卡住。主人回来解救时，你还一脸镇定，仿佛这一切都在计划之中。'
 }
 
-const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS]
-export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...ALL_RANDOM_EVENTS]
+const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS, ...SHORT_RANDOM_EVENTS]
+export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...SHORT_CORE_EVENTS, ...MATURE_CORE_EVENTS, ...ALL_RANDOM_EVENTS]
+export const EDITION_EVENTS = IS_DEMO ? ALL_EVENTS.filter((event) => event.age <= EDITION_RULES.demo.maxAge && !SHORT_CORE_EVENTS.includes(event) && !SHORT_RANDOM_EVENTS.includes(event)) : ALL_EVENTS
 const RANDOM_EVENTS_PER_LIFE = 6
 const REQUIRED_CHILDHOOD_IDS = new Set(['birth', 'vaccine', 'vaccine-boost', 'outing', 'training', 'birthday'])
 const REQUIRED_LIFE_EVENTS = [
+  ...SHORT_CORE_EVENTS,
   ...STORY_EVENTS.filter((event) => REQUIRED_CHILDHOOD_IDS.has(event.id)),
   ...ADULT_EVENTS,
   ...DRAFTED_ADULT_EVENTS,
   ...INBOX_ADULT_EVENTS,
+  ...(IS_DEMO ? [] : MATURE_CORE_EVENTS),
 ]
 const CHILDHOOD_ROTATION_EVENTS = STORY_EVENTS.filter((event) => !REQUIRED_CHILDHOOD_IDS.has(event.id))
 
@@ -614,7 +640,7 @@ export function buildDeck(
   randomCount = RANDOM_EVENTS_PER_LIFE,
   seenEventIds: ReadonlySet<string> = new Set(),
 ) {
-  const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity))
+  const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity) && (!IS_DEMO || !SHORT_CORE_EVENTS.some((fullEvent) => fullEvent.id === event.id)))
   const coreIds = new Set(core.map((event) => event.id))
   const rotationPool = CHILDHOOD_ROTATION_EVENTS.filter((event) => matchesEventCondition(event.condition, identity) && !coreIds.has(event.id))
   const rotation: StoryEvent[] = []
@@ -626,7 +652,7 @@ export function buildDeck(
   const opening = [...core, ...rotation]
   const openingIds = new Set(opening.map((event) => event.id))
   const usedMutexGroups = new Set(opening.map((event) => event.mutexGroup).filter((group): group is string => Boolean(group)))
-  const pool = randomEvents.filter((event) => matchesEventCondition(event.condition, identity) && !openingIds.has(event.id) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
+  const pool = randomEvents.filter((event) => !event.chainOnly && matchesEventCondition(event.condition, identity) && !openingIds.has(event.id) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
   const drawn: StoryEvent[] = []
 
   const drawFrom = (candidates: StoryEvent[]) => {
@@ -639,6 +665,10 @@ export function buildDeck(
       for (let candidate = pool.length - 1; candidate >= 0; candidate--) {
         if (pool[candidate].mutexGroup === selected.mutexGroup) pool.splice(candidate, 1)
       }
+    }
+    if (selected.followUpId) {
+      const followUp = randomEvents.find((event) => event.id === selected.followUpId && event.chainOnly && matchesEventCondition(event.condition, identity))
+      if (followUp && !openingIds.has(followUp.id) && !drawn.some((event) => event.id === followUp.id)) drawn.push(followUp)
     }
   }
 
@@ -656,9 +686,13 @@ export function buildDeck(
   }
   while (drawn.length < randomCount && pool.length > 0) drawFrom(pool)
 
-  return [...opening, ...drawn]
+  const deck = [...opening, ...drawn]
     .sort((left, right) => left.age - right.age)
     .map((event) => event.id)
+  if (IS_DEMO && deck.some((id) => (ALL_EVENTS.find((event) => event.id === id)?.age ?? 0) > EDITION_RULES.demo.maxAge)) {
+    throw new Error('体验版只能使用两岁以内剧情')
+  }
+  return deck
 }
 
 export function validateStoryEvents(events: StoryEvent[] = ALL_EVENTS) {
@@ -668,11 +702,18 @@ export function validateStoryEvents(events: StoryEvent[] = ALL_EVENTS) {
     if (!/^[a-z][a-z0-9-]*$/.test(event.id)) errors.push(`${event.id || '未知事件'}：ID 格式不正确`)
     if (ids.has(event.id)) errors.push(`${event.id}：事件 ID 重复`)
     ids.add(event.id)
-    if (!Number.isInteger(event.age) || event.age < 0 || event.age > 24) errors.push(`${event.id}：age 应在 0—24 月龄`)
+    if (!Number.isInteger(event.age) || event.age < 0 || event.age > EDITION_RULES.full.maxAge) errors.push(`${event.id}：age 应在 0—72 月龄`)
     if (event.weight !== undefined && (!Number.isFinite(event.weight) || event.weight <= 0)) errors.push(`${event.id}：weight 必须大于 0`)
     if (event.mutexGroup !== undefined && !event.mutexGroup.trim()) errors.push(`${event.id}：互斥组不能为空`)
   }
   for (const event of events) {
+    if (event.followUpId) {
+      if (event.followUpId === event.id) errors.push(`${event.id}：后续章不能关联自身`)
+      const followUp = events.find((candidate) => candidate.id === event.followUpId)
+      if (!followUp) errors.push(`${event.id}：关联了不存在的后续章 ${event.followUpId}`)
+      else if (!followUp.chainOnly) errors.push(`${event.id}：后续章 ${followUp.id} 必须标记为仅随前章出现`)
+      else if (followUp.age < event.age) errors.push(`${event.id}：后续章不能早于前章`)
+    }
     for (const linkedId of event.softLinks ?? []) {
       if (linkedId === event.id) errors.push(`${event.id}：不能关联自身`)
       else if (!ids.has(linkedId)) errors.push(`${event.id}：关联了不存在的 ${linkedId}`)
@@ -777,7 +818,7 @@ export function confirmName(game: GameState, rawName: string): GameState {
   const name = rawName.trim().replace(/\s+/g, ' ')
   const length = Array.from(name).length
   if (length < 1 || length > 12) return game
-  return { ...game, name, phase: 'story' }
+  return { ...game, name, phase: 'intro' }
 }
 
 export function currentEvent(game: GameState) {
@@ -861,6 +902,7 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
 }
 
 export function continueStory(game: GameState): GameState {
+  if (game.phase === 'intro') return { ...game, phase: 'story' }
   if (game.phase !== 'result') return game
   if (game.eventIndex === game.deck.length - 1) return { ...game, phase: 'ending' }
   const eventIndex = game.eventIndex + 1
@@ -1009,7 +1051,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
     if (typeof value.litterTogether !== 'boolean' || (value.litterTogether && (value.home !== 'grassland' || value.householdDogs !== value.litterSize))) return null
     if (!Array.isArray(value.nameOptions) || value.nameOptions.length !== 3 || new Set(value.nameOptions).size !== 3 || !value.nameOptions.every((name) => typeof name === 'string' && name.trim())) return null
     if (!Array.isArray(value.personalityTags) || !value.personalityTags.every((tag) => PERSONALITY_KEYS.includes(tag))) return null
-    if (!['naming', 'story', 'result', 'ending'].includes(value.phase ?? '')) return null
+    if (!['naming', 'intro', 'story', 'result', 'ending'].includes(value.phase ?? '')) return null
     if (!Array.isArray(value.deck) || value.deck.length < 2 || new Set(value.deck).size !== value.deck.length) return null
     if (!value.deck.every((id) => typeof id === 'string' && ALL_EVENTS.some((event) => event.id === id))) return null
     if (!Number.isInteger(value.eventIndex) || (value.eventIndex ?? -1) < 0 || (value.eventIndex ?? Infinity) >= value.deck.length) return null

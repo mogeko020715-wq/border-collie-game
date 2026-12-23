@@ -1,5 +1,23 @@
+export type Edition = 'demo' | 'full'
+
 export const IS_DEMO = typeof document !== 'undefined' && document.documentElement.dataset.edition === 'demo'
+export const EDITION: Edition = IS_DEMO ? 'demo' : 'full'
 export const STORAGE_SUFFIX = IS_DEMO ? '-demo' : ''
+
+export const EDITION_RULES = {
+  demo: {
+    label: '免费体验版',
+    maxAge: 24,
+    frozen: true,
+    milestones: [1, 2, 6, 12, 18, 24],
+  },
+  full: {
+    label: '完整版',
+    maxAge: 72,
+    frozen: false,
+    milestones: [1, 2, 6, 12, 18, 24, 36, 48, 72],
+  },
+} as const
 
 export const DEMO_RANDOM_EVENT_IDS = [
   'morning-call', 'name-response', 'potty-training', 'meat-dry-tricks',

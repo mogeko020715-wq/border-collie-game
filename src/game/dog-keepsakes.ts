@@ -1,3 +1,5 @@
+import { IS_DEMO } from './edition'
+
 export type KeepsakeCategory = '成长' | '伙伴' | '家乡' | '工作' | '毛色'
 
 export interface KeepsakeDefinition {
@@ -14,7 +16,7 @@ export const KEEPSAKES: KeepsakeDefinition[] = [
   { id: '一小袋春天的绒毛', eventId: 'spring-shed', choiceId: 'comb', icon: 'cloud', category: '成长', description: '第一次认真配合梳毛，留下了一小袋软乎乎的春天。' },
   { id: '一撮初春的羊毛', eventId: 'lamb-spring', icon: 'cloud', category: '家乡', description: '产羔季的工作纪念，来自第一次安静守护小羊的下午。' },
   { id: '第一只小黄鸭', eventId: 'first-duck-toy', icon: 'gift', category: '成长', description: '第一只属于小狗的玩具，抱进窝里过，也和主人拔过河。' },
-  { id: '第一只漏食球', eventId: 'light-spot', icon: 'disc', category: '成长', description: '把追光的下午换成有饭吃的工作，抱着它睡着过。' },
+  { id: '第一只漏食球', eventId: IS_DEMO ? 'light-spot' : 'light-ball-followup', icon: 'disc', category: '成长', description: IS_DEMO ? '把追光的下午换成有饭吃的工作，抱着它睡着过。' : '追过墙上的光斑以后，换成了能推出肉干的新游戏。' },
   { id: '前辈让出来的小黄鸭', eventId: 'bed-negotiation', choiceId: 'trade', icon: 'gift', category: '伙伴', description: '一场关于软垫和太阳地的谈判，最后变成了共同玩具。' },
   { id: '好朋狗送的树枝', eventId: 'outing', choiceId: 'friend', icon: 'leaf', category: '伙伴', description: '第一位朋友分享的玩具，两端都留着快乐的牙印。' },
   { id: '一根大鹅的羽毛', eventId: 'mischief', choiceId: 'goose', icon: 'feather', category: '家乡', description: '从村霸身边平安撤退后，主人捡起的一枚乡村纪念。' },

@@ -3,6 +3,7 @@ import BorderColliePortrait from '../BorderColliePortrait'
 import { PERSONALITY_META, STAT_META } from '../../game/dog-story'
 import type { GameState, StatKey } from '../../game/dog-story'
 import { resultReactionFor } from '../../game/dog-feedback'
+import { IS_DEMO } from '../../game/edition'
 
 export type CelebrationType = 'personality' | 'keepsake'
 
@@ -36,7 +37,7 @@ export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
               <div>
                 <span>性格形成</span>
                 <strong>{PERSONALITY_META[game.lastPersonality].title}</strong>
-                <p>{PERSONALITY_META[game.lastPersonality].description}</p>
+                {IS_DEMO && <p>{PERSONALITY_META[game.lastPersonality].description}</p>}
                 <span className="result-reward-action">看看标签<ChevronRight size={13} /></span>
               </div>
             </button>
