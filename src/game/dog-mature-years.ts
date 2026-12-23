@@ -183,4 +183,58 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
       },
     ],
   },
+  {
+    id: 'adult-guide-younger', age: 64, kicker: '可靠的大狗', icon: 'paw', pool: 'core', season: '全年', tags: ['成年', '伙伴', '引导'], softLinks: ['adult-old-friend', 'sheepdog-mentor'],
+    title: () => '那只小狗，也在看我怎么做',
+    paragraphs: () => [
+      '邻居带回来一只年轻小狗。它对门口的每一步都很好奇，爪子总比别人快半拍。你坐在旁边看了一会儿，忽然发现它正在学你：你坐下，它也坐下；你回头，它也回头。',
+      '主人把牵引绳放松一点，让那只小狗自己决定靠近多少。你趴低一点，把鼻尖留在它能够到的地方。',
+    ],
+    choices: () => [
+      {
+        id: 'show', label: '慢慢做给它看', hint: '先坐下，再等一等', icon: 'check', effect: { wit: 8, social: 6 },
+        result: '你慢慢坐下，又慢慢站起，那只小狗跟着做了一遍。主人把两块肉干分别放在你们面前，你先低头吃自己的，没有去抢旁边那一份。',
+      },
+      {
+        id: 'wait', label: '等它自己靠近', hint: '不催它，熟悉需要一点时间', icon: 'heart', effect: { bond: 7, mood: 5, social: 4 },
+        result: '你趴在原地，没有追着闻。那只小狗绕了半圈，最后主动把鼻子伸过来。你们碰了一下鼻尖，主人这才带你们一起往前走。',
+      },
+    ],
+  },
+  {
+    id: 'adult-longtime-magic', age: 68, kicker: '长期生活默契', icon: 'heart', pool: 'core', season: '全年', tags: ['成年', '主人', '默契'], softLinks: ['adult-daily-rhythm', 'leash-adult'],
+    title: () => '主人一个眼神，我就知道了',
+    paragraphs: () => [
+      '主人先看了一眼牵引绳，又回头看你，什么也没说。你已经从软垫上站起来，抖了抖毛。你知道这不是立刻冲出门的意思，还要等主人把水杯装好。',
+      '这些小事练了许多年。主人找钥匙时，你会等；主人坐下来时，你也会先看看他的脸。今天你们没有急着赶时间。',
+    ],
+    choices: () => [
+      {
+        id: 'walk', label: '叼绳子陪主人出门', hint: '水杯装好，我们就可以走了', icon: 'link', effect: { mood: 8, bond: 8 },
+        result: '你把牵引绳叼到主人脚边，等他装好水杯。门打开以后，你先走下台阶，又回头等了一步。主人跟上来，绳子松松地垂在你们之间。',
+      },
+      {
+        id: 'rest', label: '陪主人先坐一会儿', hint: '今天不赶时间，坐好再走', icon: 'moon', effect: { bond: 9, health: 5 },
+        result: '你走到主人旁边趴下，把下巴放在前爪上。主人坐了一会儿，才起身拿牵引绳。你们出门的时间晚了一点，风还等在门口。',
+      },
+    ],
+  },
+  {
+    id: 'adult-six-years', age: 72, kicker: '六岁纪念', icon: 'birthday', pool: 'core', season: '全年', tags: ['成年', '六岁', '纪念'], softLinks: ['adult-two-years', 'adult-shared-years'],
+    title: () => '六岁的我，还是主人的小狗',
+    paragraphs: (game) => [
+      `今天是你的六岁生日。主人把旧盒子放到你鼻子旁边，${game.keepsakes.length > 0 ? `里面有${game.keepsakes.at(-1)}，还有几张这些年的照片。` : '里面没有特意留下的物件，只有几张这些年的照片。'}你闻了一下，又抬头看主人。`,
+      '主人叫了你的名字，声音和许多年前一样。桌上有给你的肉干，门外的风也在等你。你没有急着选，只先走过去，把脑袋放进主人手心。',
+    ],
+    choices: () => [
+      {
+        id: 'photos', label: '陪主人看旧照片', hint: '每一张里，都有我们', icon: 'heart', effect: { bond: 10, mood: 8 },
+        result: '你趴在主人身边，看他一张张翻过去。看到那张耳朵一高一低的，主人把屏幕转过来给你看。你闻了闻屏幕，又闻了闻主人的手，今天的肉干还完整地留在碗里。',
+      },
+      {
+        id: 'walk', label: '一起出门走走', hint: '生日也要去闻闻今天', icon: 'walk', effect: { mood: 10, courage: 5, bond: 5 },
+        result: '你和主人一起走到熟悉的小路上。你仍然会在前面快两步，再回头等一等。回家时，主人把生日肉干放进你的饭盆，你先喝了一口水，再慢慢吃完。',
+      },
+    ],
+  },
 ]
