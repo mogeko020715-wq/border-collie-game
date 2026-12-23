@@ -1,4 +1,5 @@
 import type { StoryEvent } from './dog-story'
+import { IS_DEMO } from './edition'
 
 export const DRAFTED_GENERAL_EVENTS: StoryEvent[] = [
   {
@@ -42,7 +43,9 @@ export const DRAFTED_GENERAL_EVENTS: StoryEvent[] = [
     title: () => '那个塑料袋，今天有问题',
     paragraphs: () => [
       '墙角的塑料袋你明明见过一百次，今天却怎么看怎么可疑：它窸窸窣窣，还会自己鼓起来。你夹紧尾巴，绕了一个大大的弯，决定以后都走门的另一边。',
-      '主人原本已经伸手要抱你走，看你一直盯着袋子，又把手收了回来。主人没有靠得更近，只在你旁边坐下，把肉干放在三步外：不急，先坐一会儿。',
+      IS_DEMO
+        ? '主人原本已经伸手要抱你走，看你一直盯着袋子，又把手收了回来。主人没有靠得更近，只在你旁边坐下，把肉干放在三步外：不急，先坐一会儿。'
+        : '主人原本已经伸手要抱你走，看你一直盯着袋子，又把手收了回来。主人没有靠得更近，在你旁边坐下，把肉干放在三步外：不急，先坐一会儿。',
     ],
     choices: () => [
       {
@@ -123,7 +126,7 @@ export const DRAFTED_GENERAL_EVENTS: StoryEvent[] = [
       },
       {
         id: 'again', label: '再扑一次', hint: '这次一定能按住', icon: 'wind', effect: { mood: 7, mischief: 5, courage: 3 },
-        result: '你扑到墙角，光斑又跳上鞋柜。你坐下来，眼睛还跟着它。主人叫了你一声，你只抖了抖耳朵。',
+        result: '你扑到墙角，光斑又跳上鞋柜。你坐下来，眼睛还跟着它。主人叫了你一声，你抖了抖耳朵，脑袋却没转过来。',
       },
     ],
   },

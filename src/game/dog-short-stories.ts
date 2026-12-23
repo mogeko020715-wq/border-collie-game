@@ -11,17 +11,17 @@ export const SHORT_CORE_EVENTS: StoryEvent[] = [
       game.litterTogether
         ? '同窝伙伴在旁边挤成一团。你哼一声，旁边也有人哼一声。'
         : game.householdDogs > 1
-          ? '狗伙伴趴在不远处看你，没有靠近，只把尾巴轻轻放在地上。'
+          ? '狗伙伴趴在不远处看你，没有靠近，尾巴轻轻贴在地上。'
           : game.householdCats > 0
-            ? '猫伙伴蹲在柜子顶上看你。你汪一声，它只动了动耳朵。'
+            ? '猫伙伴蹲在柜子顶上看你。你汪一声，它的耳朵转向你，又慢慢转回去。'
             : '家里没有别的宠物。主人把你的水碗放好，又坐在窝边陪你。',
     ],
     choices: () => [
       {
         id: 'settle', label: '在新窝趴好', hint: '先听听这里的晚上', icon: 'moon', effect: { bond: 6, mood: 5 },
         result: (game) => game.litterTogether
-          ? '你往伙伴中间挤了挤，找到一个暖和的位置。外面的羊叫了一声，你只抖抖耳朵，又睡着了。'
-          : '你把毛巾压到下巴底下，慢慢不抖了。主人没有再逗你，只把窝边的灯调暗了一点。',
+          ? '你往伙伴中间挤了挤，找到一个暖和的位置。外面的羊叫了一声，你抖抖耳朵，眼睛又合上了。'
+          : '你把毛巾压到下巴底下，慢慢不抖了。主人没再逗你，看完你趴稳，便把窝边的灯调暗了。',
       },
       {
         id: 'explore', label: '先闻一圈新窝', hint: '每个角落都要检查', icon: 'eye', effect: { wit: 6, courage: 4 },
@@ -38,13 +38,13 @@ export const SHORT_RANDOM_EVENTS: StoryEvent[] = [
     id: 'light-ball-followup', age: 7, kicker: '追光后的新游戏', icon: 'disc', pool: 'random', season: '全年', weight: 1, tags: ['幼年', '漏食球', '引导'], chainOnly: true, softLinks: ['light-spot'],
     title: () => '这个球，会掉肉干',
     paragraphs: () => [
-      '第二天，主人没戴那块会反光的手表，只把一个圆球放到你面前。球滚一下，肉干就掉出一粒。',
+      '第二天，主人摘掉了会反光的手表，把一个圆球放到你面前。球滚一下，肉干就掉出一粒。',
       '你先看墙角，又低头闻球。那边已经空了，这边的香味倒很实在。',
     ],
     choices: () => [
       {
         id: 'play', label: '推球找肉干', hint: '推一下，就有一口', icon: 'disc', effect: { wit: 8, bond: 6 },
-        result: '你用鼻尖把球推过地板，肉干一路掉下来。吃完最后一粒，你把球抱进窝里。主人经过时，只把水碗往你这边挪近了一点。',
+        result: '你用鼻尖把球推过地板，肉干一路掉下来。吃完最后一粒，你把球抱进窝里。主人经过时停了一下，把水碗放到你爪子旁边。',
       },
       {
         id: 'check', label: '检查完墙角再玩', hint: '先确认那边真的空了', icon: 'eye', effect: { wit: 6, mood: 6, bond: 3 },

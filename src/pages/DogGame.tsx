@@ -285,7 +285,7 @@ export default function DogGame() {
               <button className="growth-plan" onClick={() => { setJournalSection('goals'); setTab('journal') }}>
                 <span className="growth-plan-title"><Award size={15} />成长小目标</span>
                 <span>成长目标 <b>{completedGoals}/{growthGoals.length}</b></span>
-                <span>预防针 <b>{growthGoals[0].value}/2</b></span>
+                <span>{IS_DEMO ? '预防针' : growthGoals[0].title} <b>{growthGoals[0].value}/{IS_DEMO ? 2 : growthGoals[0].target}</b></span>
                 <ChevronRight size={15} />
               </button>
             </div>
@@ -312,7 +312,6 @@ export default function DogGame() {
             <article className="story-card" key={event.id}>
               <PawPrint className="story-watermark" aria-hidden="true" />
               <div className="story-chapter"><span />{event.kicker}<span /></div>
-              <GrowthTrail game={game} />
               <div className="story-event-mark"><EventIcon size={22} strokeWidth={1.5} /></div>
               <h2>{event.title(game)}</h2>
               <div className="story-meta"><HomeIcon size={13} />{HOME_META[game.home].short}<i />第 {game.eventIndex + 1} / {game.deck.length} 段</div>
@@ -335,7 +334,7 @@ export default function DogGame() {
           <section className="choices-panel" aria-label="剧情选择">
             <div className="choices-heading">
               <h2>{game.name}，接下来怎么做？</h2>
-              <span><i /> 选一个回应</span>
+              <GrowthTrail game={game} />
             </div>
             <div className="choice-grid">
               {event.choices(game).map((choice) => {
@@ -414,8 +413,8 @@ export default function DogGame() {
         >
           {legacy.endings.length > 0 && (
             <div className="home-preference">
-              <span>下一世出生地</span>
-              <div role="group" aria-label="选择下一世出生地">
+              <span>下次出生地</span>
+              <div role="group" aria-label="选择下次出生地">
                 <button className={nextHome === 'random' ? 'selected' : ''} onClick={() => setNextHome('random')} aria-pressed={nextHome === 'random'}>随机</button>
                 {(['city', 'country', 'grassland'] as HomeKey[]).map((home) => {
                   const Icon = HOME_ICONS[home]

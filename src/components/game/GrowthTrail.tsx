@@ -7,19 +7,17 @@ const MILESTONES = EDITION_RULES[EDITION].milestones
 
 export default function GrowthTrail({ game }: { game: GameState }) {
   const age = currentEvent(game).age
-  const currentMilestone = MILESTONES.find((milestone) => milestone >= age) ?? MILESTONES[MILESTONES.length - 1]
+  const nextMilestone = MILESTONES.find((milestone) => milestone > age)
+  const previousMilestone = [...MILESTONES].reverse().find((milestone) => milestone <= age) ?? MILESTONES[0]
+  const progress = nextMilestone
+    ? Math.min(100, Math.max(0, (age - previousMilestone) / (nextMilestone - previousMilestone) * 100))
+    : 100
+
   return (
-    <div className="growth-trail" role="img" aria-label={`成长进度：当前 ${ageLabel(age)}，第 ${game.eventIndex + 1} 段，共 ${game.deck.length} 段`}>
-      {MILESTONES.map((milestone, index) => {
-        const status = milestone < age ? 'complete' : milestone === currentMilestone ? 'current' : 'upcoming'
-        return (
-          <div className={`growth-trail-step ${status}`} key={milestone} aria-hidden="true">
-            <span><PawPrint size={10} strokeWidth={status === 'current' ? 2.4 : 1.8} /></span>
-            <small>{ageLabel(milestone)}</small>
-            {index < MILESTONES.length - 1 && <i />}
-          </div>
-        )
-      })}
+    <div className="growth-trail" role="img" aria-label={`当前 ${ageLabel(age)}${nextMilestone ? `，下一成长节点 ${ageLabel(nextMilestone)}` : '，持续成长'}`}>
+      <span className="growth-trail-current"><PawPrint size={11} strokeWidth={2} />{ageLabel(age)}</span>
+      <span className="growth-trail-line" aria-hidden="true"><i style={{ width: `${progress}%` }} /></span>
+      <small className="growth-trail-next">{nextMilestone ? `下一节点 ${ageLabel(nextMilestone)}` : '持续成长'}</small>
     </div>
   )
 }

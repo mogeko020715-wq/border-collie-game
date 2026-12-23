@@ -1,6 +1,8 @@
 import { Award, Check, Gift, PawPrint, ScrollText, Syringe } from 'lucide-react'
-import { growthGoalsFor, ageLabel } from '../../game/dog-story'
+import { growthGoalsFor, currentEvent, ageLabel } from '../../game/dog-story'
 import type { GameState, HistoryEntry } from '../../game/dog-story'
+import { growthStageForAge } from '../../game/dog-growth'
+import { IS_DEMO } from '../../game/edition'
 
 export type JournalSection = 'memories' | 'goals'
 
@@ -19,6 +21,8 @@ const MEMORY_GROUPS: { id: string; label: string; matches: (entry: HistoryEntry)
 export default function Journal({ game, section, onSectionChange }: JournalProps) {
   const goals = growthGoalsFor(game)
   const completedGoals = goals.filter((goal) => goal.complete).length
+  const stage = IS_DEMO ? null : growthStageForAge(currentEvent(game).age)
+  const memoryGroups = IS_DEMO ? MEMORY_GROUPS : [...MEMORY_GROUPS].reverse()
 
   return (
     <section className="subpage journal-page">
@@ -34,7 +38,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
       {section === 'goals' ? (
         <section className="growth-goals" aria-label="成长小目标">
           <div className="growth-goals-heading">
-            <span><Award size={16} />成长小目标</span>
+            <span><Award size={16} />{stage ? `${stage.label} · 成长小目标` : '成长小目标'}</span>
             <strong>已完成 {completedGoals}/{goals.length}</strong>
           </div>
           <div className="growth-goal-list">
@@ -49,13 +53,20 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
               )
             })}
           </div>
+          {stage && game.achievements.includes(stage.achievement.id) && (
+            <article className="stage-achievement">
+              <span><Award size={20} /></span>
+              <div><strong>{stage.achievement.title}</strong><p>{stage.achievement.description} 获得纪念：{stage.achievement.keepsake}。</p></div>
+            </article>
+          )}
         </section>
       ) : game.history.length === 0 ? (
         <div className="empty-state"><ScrollText size={32} /><h3>第一页还没踩上爪印</h3><p>回到生活，先挑一件小事去做吧。</p></div>
       ) : (
         <div className="journal-groups">
-          {MEMORY_GROUPS.map((group) => {
+          {memoryGroups.map((group) => {
             const entries = game.history.filter(group.matches)
+            if (!IS_DEMO) entries.reverse()
             if (entries.length === 0) return null
             return (
               <section className="journal-group" key={group.id} aria-label={group.label}>

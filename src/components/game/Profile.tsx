@@ -9,6 +9,8 @@ import type { GameState, PersonalityKey, StatKey } from '../../game/dog-story'
 import type { LegacyState } from '../../game/dog-progress'
 import { KEEPSAKES } from '../../game/dog-keepsakes'
 import { personalitySummaryFor, statNarrativeFor } from '../../game/dog-feedback'
+import { achievementForId } from '../../game/dog-growth'
+import { IS_DEMO } from '../../game/edition'
 import { HOME_ICONS, ICONS } from './game-meta'
 import { formatLifeDate } from './format'
 
@@ -67,6 +69,17 @@ export default function Profile({ game, legacy }: ProfileProps) {
         <div><PawPrint size={18} /><span>主人家</span><strong>{householdDescription(game)}</strong></div>
         <div><Map size={18} /><span>家乡印象</span><strong>{HOME_META[game.home].description}</strong></div>
       </div>
+      {!IS_DEMO && game.achievements.length > 0 && (
+        <>
+          <div className="profile-section-title"><span>阶段成就</span><small>{game.achievements.length} 枚已获得</small></div>
+          <div className="personality-chips achievement-chips">
+            {game.achievements.map((id) => {
+              const achievement = achievementForId(id)
+              return achievement ? <span key={id}><Award size={13} />{achievement.title}</span> : null
+            })}
+          </div>
+        </>
+      )}
       {game.keepsakes.length === 0 ? (
         <p className="profile-keepsake-empty"><Gift size={14} />乳牙、绒毛和别的小宝贝，遇见了就会放进这里</p>
       ) : (

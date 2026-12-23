@@ -1,4 +1,5 @@
 import type { StoryEvent } from './dog-story'
+import { IS_DEMO } from './edition'
 
 export const DRAFTED_REGION_EVENTS: StoryEvent[] = [
   {
@@ -87,7 +88,7 @@ export const DRAFTED_REGION_EVENTS: StoryEvent[] = [
       },
       {
         id: 'peek', label: '从窗帘缝偷看', hint: '就露一只眼睛', icon: 'eye', effect: { courage: 7, wit: 4 },
-        result: '你扒着窗帘缝，露出一只眼睛。花开一朵，你缩一下；再开一朵，你只抖了抖耳朵。看完整整一朵最大的，你回头冲主人摇了摇尾巴：看见了，挺亮的，就是太吵。主人把你抱回窝：好，今年我们也算一起看过花了。',
+        result: '你扒着窗帘缝，露出一只眼睛。花开一朵，你缩一下；再开一朵，你抖了抖耳朵，没有缩回去。看完整整一朵最大的，你回头冲主人摇了摇尾巴：看见了，挺亮的，就是太吵。主人把你抱回窝：好，今年我们也算一起看过花了。',
       },
     ],
   },
@@ -100,8 +101,10 @@ export const DRAFTED_REGION_EVENTS: StoryEvent[] = [
     ],
     choices: () => [
       {
-        id: 'edge', label: '只踩边边', hint: '就蘸四下，盖章不算滚', icon: 'paw', effect: { mood: 7, mischief: 3 },
-        result: '你最终还是没忍住，但只踩了泥坑的边边，四只爪子各蘸一下，像盖了四枚章。主人回头看见一串泥脚印，从院角一直盖到水盆边。你主动把爪子伸过去：洗吧。主人一边洗一边笑：你还知道只踩边边啊。',
+        id: 'edge', label: IS_DEMO ? '只踩边边' : '在边边蘸四下', hint: '就蘸四下，盖章不算滚', icon: 'paw', effect: { mood: 7, mischief: 3 },
+        result: IS_DEMO
+          ? '你最终还是没忍住，但只踩了泥坑的边边，四只爪子各蘸一下，像盖了四枚章。主人回头看见一串泥脚印，从院角一直盖到水盆边。你主动把爪子伸过去：洗吧。主人一边洗一边笑：你还知道只踩边边啊。'
+          : '你还是没忍住，在泥坑边边各蘸了一下，四只爪子像盖了四枚章。主人回头看见一串泥脚印，从院角一直盖到水盆边。你主动把爪子伸过去：洗吧。主人一边洗一边笑：你还知道绕开中间啊。',
       },
       {
         id: 'roll', label: '痛痛快快滚一滚', hint: '滚泥三分钟，快乐一整天', icon: 'wind', effect: { mood: 10, mischief: 8 },

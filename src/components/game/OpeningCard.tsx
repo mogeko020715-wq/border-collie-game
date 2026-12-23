@@ -42,7 +42,7 @@ export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
       )}
 
       <button className="continue-button opening-continue opening-step" style={{ animationDelay: `${560 + companions.length * 140}ms` }} onClick={onContinue}>
-        一起开始狗生<ChevronRight size={18} />
+        一起开始成长<ChevronRight size={18} />
       </button>
     </section>
   )

@@ -1,7 +1,7 @@
 # 《小狗在人间》结构与视觉优化执行文档
 
 > 状态：第一批、手机剧情阅读插队优化、第二批及个性化结局纪念页已完成，第三至四批待执行
-> 截图档案：`docs/batch-01-visual-review.md`、`docs/mobile-reading-review.md`、`docs/batch-02-visual-review.md`、`docs/celebration-review.md`、`docs/ending-review.md`、`docs/expanded-layout-review.md`
+> 截图档案：`docs/batch-01-visual-review.md`、`docs/mobile-reading-review.md`、`docs/batch-02-visual-review.md`、`docs/celebration-review.md`、`docs/ending-review.md`、`docs/expanded-layout-review.md`、`docs/opening-simplification-review.md`
 > 适用项目：`border-collie-game`
 > 目标：在不继续堆叠玩法和属性的前提下，先整理信息架构，再补足宠物表情、剧情场景与成长反馈，让现有系统真正呈现为“一只具体的小狗”。
 > 执行原则：小范围修改、优先复用现有数据与 SVG、每批完成后独立验收；除明确说明外，不修改 `GameState`、存档版本和存储键。
@@ -573,7 +573,7 @@ src/
 - [x] P0-5 结果页顺序与奖励内联化。
 - [x] P1-1 `companionNoteFor` 第一批文案。
 - [x] P1-3 档案性格总结。
-- [x] P1-2 成长步道。
+- [x] P1-2 成长步道，后续按方案 C 移至选择区标题并精简为当前／下一节点。
 
 **本批完成定义**：玩家能明显感觉小狗在回应当前事件，而不是只看到数值变化。
 
@@ -586,6 +586,7 @@ src/
 - 纪念物与性格共用 `CelebrationDialog` 和 `GameDialog`，支持焦点循环、Escape、焦点恢复与背景隔离。
 - 档案页接入性格摘要，空状态与已形成性格均有对应文案。
 - 浏览器已推进到 6 月龄和一岁，验证“智多星”“黏人小暖炉”及档案一致性；另用临时存档验证乳牙弹窗，随后恢复原进度并清理临时文件。
+- 后续简化：头像旁高频内心戏和完整版事件尾注已移除，结果页具体反应保留；命名后新增渐进式家人介绍，详见 `docs/opening-simplification-review.md`。
 - `npm run check`、`npm run lint`、`npm run build` 全部通过。
 - 截图与评审记录：`docs/batch-02-visual-review.md`、`docs/screenshots/batch-02/`、`docs/celebration-review.md`、`docs/screenshots/celebrations/`。
 

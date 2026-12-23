@@ -7,6 +7,7 @@ import { keepsakeForChoice } from './dog-keepsakes'
 import { INBOX_ADULT_EVENTS, INBOX_RANDOM_EVENTS } from './dog-inbox-events'
 import { SHORT_CORE_EVENTS, SHORT_RANDOM_EVENTS } from './dog-short-stories'
 import { MATURE_CORE_EVENTS } from './dog-mature-years'
+import { achievementForId, growthStageForAge } from './dog-growth'
 import { DEMO_RANDOM_EVENT_IDS, EDITION_RULES, IS_DEMO } from './edition'
 
 export type HomeKey = 'city' | 'country' | 'grassland'
@@ -91,6 +92,7 @@ export interface GameState {
   deck: string[]
   keepsakes: string[]
   personalityTags: PersonalityKey[]
+  achievements: string[]
   unlocked: string[]
   history: HistoryEntry[]
   lastChoice?: string
@@ -99,10 +101,11 @@ export interface GameState {
   lastFriendsDelta?: number
   lastKeepsake?: string
   lastPersonality?: PersonalityKey
+  lastAchievement?: string
 }
 
 export interface GrowthGoal {
-  id: 'vaccines' | 'friend' | 'keepsake' | 'adult'
+  id: string
   title: string
   description: string
   value: number
@@ -246,7 +249,9 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'explore', label: '往亮处爬', hint: '挪半步，歇三秒，也是出门', icon: 'sparkles',
         effect: { wit: 5, courage: 7 },
-        result: '你朝着最亮的那块地方挪，挪半步，歇三秒，再挪半步。最后只挪出去一个脑袋的距离，还一头拱进了干草里。主人把你捡回来，摘掉你鼻尖上的草屑，又把你放回妈妈身边。你在路上已经睡着了。',
+        result: IS_DEMO
+          ? '你朝着最亮的那块地方挪，挪半步，歇三秒，再挪半步。最后只挪出去一个脑袋的距离，还一头拱进了干草里。主人把你捡回来，摘掉你鼻尖上的草屑，又把你放回妈妈身边。你在路上已经睡着了。'
+          : '你朝着最亮的那块地方挪，挪半步，歇三秒，再挪半步。最后挪出去一个脑袋的距离，还一头拱进了干草里。主人把你捡回来，摘掉你鼻尖上的草屑，又把你放回妈妈身边。你在路上已经睡着了。',
       },
     ],
   },
@@ -268,7 +273,9 @@ export const STORY_EVENTS: StoryEvent[] = [
         effect: { health: 12, bond: 8, courage: 5, mood: -2 },
         result: game.stats.courage < 40
           ? '你努力坐好，针头落下时还是忍不住嘤嘤嘤地哼了一串。医生收起针头，主人才把一直憋着的那口气吐出来。肉干袋撕了两次才撕开，第一块还掉在了地上。你吃完，主人摸了摸你的耳朵：刚才你害怕，我也紧张。回去咱们都慢一点。'
-          : '你乐呵呵地坐着，满脑子都是打完针后的肉干。主人的手本来还挡在你眼前，看见你一直盯口袋，才慢慢放下来。医生夸你勇敢，你只惦记着第二块肉干。',
+          : IS_DEMO
+            ? '你乐呵呵地坐着，满脑子都是打完针后的肉干。主人的手本来还挡在你眼前，看见你一直盯口袋，才慢慢放下来。医生夸你勇敢，你只惦记着第二块肉干。'
+            : '你乐呵呵地坐着，满脑子都是打完针后的肉干。主人的手本来还挡在你眼前，看见你一直盯口袋，才慢慢放下来。医生夸你勇敢，你的眼睛已经去找第二块肉干了。',
       },
       {
         id: 'hide', label: '往怀里缩', hint: '看不见就等于不存在', icon: 'cloud',
@@ -415,7 +422,9 @@ export const STORY_EVENTS: StoryEvent[] = [
       {
         id: 'done', label: '完成加强针', hint: '健康是出门撒野的底气', icon: 'shield',
         effect: { health: 14, bond: 7, courage: 5 },
-        result: '这一次你只抖了一下耳朵。主人已经不像上次那样紧张，针还没拿出来，肉干就先掰好了。医生收针，你吃肉干，主人低头把疫苗卡上的日期看了一遍，又看了一遍。确认没记错，才带你回家。',
+        result: IS_DEMO
+          ? '这一次你只抖了一下耳朵。主人已经不像上次那样紧张，针还没拿出来，肉干就先掰好了。医生收针，你吃肉干，主人低头把疫苗卡上的日期看了一遍，又看了一遍。确认没记错，才带你回家。'
+          : '这一次，你的耳朵轻轻动了一下。主人已经不像上次那样紧张，针还没拿出来，肉干就先掰好了。医生收针，你吃肉干，主人低头把疫苗卡上的日期看了一遍，又看了一遍。确认没记错，才带你回家。',
       },
       {
         id: 'treat', label: '用肉干交换勇气', hint: '有小零食什么都好商量', icon: 'gift',
@@ -802,6 +811,7 @@ export function createNewGame(options: { seenEventIds?: string[]; preferredHome?
     deck,
     keepsakes: [],
     personalityTags: [],
+    achievements: [],
     unlocked: [deck[0]],
     history: [],
   }
@@ -877,13 +887,14 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
   const keepsake = choice.keepsake ?? keepsakeForChoice(event.id, choice.id)
   const lastPersonality = formedPersonality({ ...game, stats, friends }, event.id, choice.id)
 
-  return {
+  const nextGame: GameState = {
     ...game,
     phase: 'result',
     stats,
     friends,
     keepsakes: keepsake ? [...new Set([...game.keepsakes, keepsake])] : game.keepsakes,
     personalityTags: lastPersonality ? [...game.personalityTags, lastPersonality] : game.personalityTags,
+    achievements: game.achievements,
     history: [...game.history, {
       eventId: event.id,
       age: event.age,
@@ -898,6 +909,19 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
     lastFriendsDelta: choice.friends ?? 0,
     lastKeepsake: keepsake,
     lastPersonality,
+    lastAchievement: undefined,
+  }
+  if (IS_DEMO) return nextGame
+
+  const achievement = growthStageForAge(event.age).achievement
+  const goals = growthGoalsFor(nextGame)
+  if (nextGame.achievements.includes(achievement.id) || !goals.every((goal) => goal.complete)) return nextGame
+  return {
+    ...nextGame,
+    achievements: [...nextGame.achievements, achievement.id],
+    keepsakes: [...new Set([...nextGame.keepsakes, achievement.keepsake])],
+    lastKeepsake: keepsake ?? achievement.keepsake,
+    lastAchievement: achievement.id,
   }
 }
 
@@ -918,44 +942,48 @@ export function continueStory(game: GameState): GameState {
     lastFriendsDelta: undefined,
     lastKeepsake: undefined,
     lastPersonality: undefined,
+    lastAchievement: undefined,
   }
 }
 
 export function growthGoalsFor(game: GameState): GrowthGoal[] {
   const vaccinations = game.history.filter((entry) => entry.eventId.includes('vaccine')).length
+  if (IS_DEMO) return [
+    { id: 'vaccines', title: '按时完成免疫', description: '打完两针，疫苗卡收好，出门闻世界才更踏实。', value: Math.min(vaccinations, 2), target: 2, complete: vaccinations >= 2 },
+    { id: 'friend', title: '认识第一位好朋狗', description: '和一只陌生小狗碰过鼻子，下次见面就有老朋友了。', value: Math.min(game.friends, 1), target: 1, complete: game.friends >= 1 },
+    { id: 'keepsake', title: '收藏一件成长纪念', description: '把乳牙、绒毛或一路遇见的小宝贝，留一件进回忆盒。', value: Math.min(game.keepsakes.length, 1), target: 1, complete: game.keepsakes.length >= 1 },
+    { id: 'adult', title: '走完成长终章', description: '从第一次睁眼走到两岁，回头看看都记住了什么。', value: game.phase === 'ending' ? 1 : 0, target: 1, complete: game.phase === 'ending' },
+  ]
+
+  const goal = (id: string, title: string, description: string, value: number, target = 1): GrowthGoal => ({
+    id, title, description, value: Math.min(value, target), target, complete: value >= target,
+  })
+  const eventGoal = (eventId: string, title: string, description: string) => goal(eventId, title, description, game.history.some((entry) => entry.eventId === eventId) ? 1 : 0)
+  const stageId = growthStageForAge(currentEvent(game).age).id
+  if (stageId === 'puppy') return [
+    goal('vaccines', '按时完成免疫', '打完两针，疫苗卡收好，出门闻世界才更踏实。', vaccinations, 2),
+    goal('early-stories', '完成三次幼年选择', '用自己的方式，认真处理三件小时候的小事。', game.history.filter((entry) => entry.age <= 6).length, 3),
+    goal('first-personality', '形成第一枚性格标签', '到 6 月龄，看看主人最先认出了哪种小习惯。', game.personalityTags.length),
+  ]
+  if (stageId === 'first-year') return [
+    goal('friend', '认识第一位好朋狗', '和一只陌生小狗碰过鼻子，下次见面就有老朋友了。', game.friends),
+    goal('keepsake', '收藏一件成长纪念', '把乳牙、绒毛或一路遇见的小宝贝，留一件进回忆盒。', game.keepsakes.length),
+    eventGoal('birthday', '迎来一岁生日', '把这一年的小事收好，再和主人过一次生日。'),
+  ]
+  if (stageId === 'young-adult') return [
+    eventGoal('leash-adult', '完成成年随行', '和主人找到相同的步频，牵引绳不再打架。'),
+    eventGoal('bath-adult', '完成成年洗澡记', '不喜欢吹风机也没关系，家里总有熟悉的毛巾。'),
+    eventGoal('adult-two-years', '迎来两岁纪念', '翻一翻旧盒子，看看哪些小事被主人收好了。'),
+  ]
+  if (stageId === 'responsibility') return [
+    eventGoal('adult-independent-day', '学会安排独处时间', '主人忙的时候，自己也能把一天安排好。'),
+    eventGoal('adult-region-duty', '完成一次地区责任', '在熟悉的家乡，把学过的事情稳稳做好。'),
+    eventGoal('adult-weather-duty', '完成一次天气值班', '在风雨到来以前，和主人一起收好外面的东西。'),
+  ]
   return [
-    {
-      id: 'vaccines',
-      title: '按时完成免疫',
-      description: '打完两针，疫苗卡收好，出门闻世界才更踏实。',
-      value: Math.min(vaccinations, 2),
-      target: 2,
-      complete: vaccinations >= 2,
-    },
-    {
-      id: 'friend',
-      title: '认识第一位好朋狗',
-      description: '和一只陌生小狗碰过鼻子，下次见面就有老朋友了。',
-      value: Math.min(game.friends, 1),
-      target: 1,
-      complete: game.friends >= 1,
-    },
-    {
-      id: 'keepsake',
-      title: '收藏一件成长纪念',
-      description: '把乳牙、绒毛或一路遇见的小宝贝，留一件进回忆盒。',
-      value: Math.min(game.keepsakes.length, 1),
-      target: 1,
-      complete: game.keepsakes.length >= 1,
-    },
-    {
-      id: 'adult',
-      title: '走完成长终章',
-      description: '从第一次睁眼走到两岁，回头看看都记住了什么。',
-      value: game.phase === 'ending' ? 1 : 0,
-      target: 1,
-      complete: game.phase === 'ending',
-    },
+    eventGoal('adult-old-friend', '与熟悉的伙伴重逢', '不用着急扑过去，先闻一闻那个还记得的味道。'),
+    eventGoal('adult-guide-younger', '引导一位年轻伙伴', '把自己学过的事情，慢慢做给另一只小狗看。'),
+    eventGoal('adult-six-years', '完成六岁纪念', '旧物收好，今天的故事也好好留在成长册里。'),
   ]
 }
 
@@ -1051,6 +1079,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
     if (typeof value.litterTogether !== 'boolean' || (value.litterTogether && (value.home !== 'grassland' || value.householdDogs !== value.litterSize))) return null
     if (!Array.isArray(value.nameOptions) || value.nameOptions.length !== 3 || new Set(value.nameOptions).size !== 3 || !value.nameOptions.every((name) => typeof name === 'string' && name.trim())) return null
     if (!Array.isArray(value.personalityTags) || !value.personalityTags.every((tag) => PERSONALITY_KEYS.includes(tag))) return null
+    if (value.achievements !== undefined && (!Array.isArray(value.achievements) || !value.achievements.every((id) => typeof id === 'string' && achievementForId(id)))) return null
     if (!['naming', 'intro', 'story', 'result', 'ending'].includes(value.phase ?? '')) return null
     if (!Array.isArray(value.deck) || value.deck.length < 2 || new Set(value.deck).size !== value.deck.length) return null
     if (!value.deck.every((id) => typeof id === 'string' && ALL_EVENTS.some((event) => event.id === id))) return null
@@ -1096,6 +1125,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
       deck: [...value.deck],
       keepsakes: [...new Set(value.keepsakes)],
       personalityTags: [...new Set(value.personalityTags)],
+      achievements: value.achievements ? [...new Set(value.achievements)] : [],
       unlocked: [...new Set(value.unlocked.filter((id) => ALL_EVENTS.some((event) => event.id === id)))],
       history: value.history,
       lastChoice: typeof value.lastChoice === 'string' ? value.lastChoice : undefined,
@@ -1104,6 +1134,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
       lastFriendsDelta: typeof value.lastFriendsDelta === 'number' && Number.isFinite(value.lastFriendsDelta) ? value.lastFriendsDelta : 0,
       lastKeepsake: typeof value.lastKeepsake === 'string' ? value.lastKeepsake : undefined,
       lastPersonality: value.lastPersonality && PERSONALITY_KEYS.includes(value.lastPersonality) ? value.lastPersonality : undefined,
+      lastAchievement: typeof value.lastAchievement === 'string' && achievementForId(value.lastAchievement) ? value.lastAchievement : undefined,
     }
   } catch {
     return null
