@@ -1,0 +1,24 @@
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  background: #e9e5d9;
+}
+
+body {
+  min-width: 320px;
+}
+
+button {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
