@@ -4,6 +4,7 @@ import { Download, FolderOpen, HardDrive, Save, Trash2, Upload } from 'lucide-re
 import { currentEvent, HOME_META, ageLabel } from '../../game/dog-story'
 import { SAVE_SLOT_IDS } from '../../game/dog-saves'
 import { isMiniToolRuntime } from '../../game/dog-storage'
+import { EDITION } from '../../game/edition'
 import type { SaveBundle, SaveSlotId, SaveSlots } from '../../game/dog-saves'
 import { formatSaveTime } from './format'
 
@@ -38,14 +39,14 @@ export default function SaveManager({ slots, notice, onSave, onLoad, onDelete, o
               {bundle ? (
                 <div className="save-slot-summary">
                   <strong>{bundle.game.name} · {bundle.game.phase === 'ending' ? '成年结局' : ageLabel(currentEvent(bundle.game).age)}</strong>
-                  <span>{HOME_META[bundle.game.home].short} · {bundle.game.history.length} 段故事 · {bundle.legacy.endings.length} 个成年结局</span>
+                  <span>{bundle.edition === 'demo' ? '体验版 · ' : ''}{HOME_META[bundle.game.home].short} · {bundle.game.history.length} 段故事 · {bundle.legacy.endings.length} 个成年结局</span>
                 </div>
               ) : (
                 <p className="save-slot-empty">这里还空着，可以把当前进度放进来。</p>
               )}
               <div className="save-slot-actions">
                 <button className="save-action primary" onClick={() => onSave(slotId)}><Save size={14} />{bundle ? '覆盖存档' : '保存当前'}</button>
-                {bundle && <button className="save-action" onClick={() => onLoad(bundle)}><FolderOpen size={14} />读取</button>}
+                {bundle && <button className="save-action" onClick={() => onLoad(bundle)}><FolderOpen size={14} />{EDITION === 'full' && bundle.edition === 'demo' ? '继承并继续' : '读取'}</button>}
                 {bundle && <button className="save-delete" onClick={() => onDelete(slotId)} aria-label={`删除存档位 ${index + 1}`} title="删除存档"><Trash2 size={15} /></button>}
               </div>
             </article>

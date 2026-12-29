@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
 import { X } from 'lucide-react'
 
+const dialogStack: symbol[] = []
+
 interface GameDialogProps {
   title: string
   titleId: string
@@ -21,13 +23,17 @@ export default function GameDialog({ title, titleId, description, icon, classNam
   }, [onClose])
 
   useEffect(() => {
+    const dialogId = Symbol('game-dialog')
+    dialogStack.push(dialogId)
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])
       .filter((element) => element.offsetParent !== null)
     focusable[0]?.focus()
 
     const handleDialogKeys = (keyboardEvent: KeyboardEvent) => {
+      if (dialogStack[dialogStack.length - 1] !== dialogId) return
       if (keyboardEvent.key === 'Escape') {
+        keyboardEvent.preventDefault()
         onCloseRef.current()
         return
       }
@@ -46,7 +52,10 @@ export default function GameDialog({ title, titleId, description, icon, classNam
     window.addEventListener('keydown', handleDialogKeys)
     return () => {
       window.removeEventListener('keydown', handleDialogKeys)
-      previouslyFocused?.focus()
+      const wasTop = dialogStack[dialogStack.length - 1] === dialogId
+      const index = dialogStack.indexOf(dialogId)
+      if (index >= 0) dialogStack.splice(index, 1)
+      if (wasTop) previouslyFocused?.focus()
     }
   }, [])
 

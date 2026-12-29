@@ -1,3 +1,6 @@
+import { IS_DEMO } from './edition'
+import type { GameState } from './dog-story'
+
 export interface StageAchievement {
   id: string
   title: string
@@ -43,3 +46,15 @@ export function growthStageForAge(age: number) {
 export function achievementForId(id: string) {
   return GROWTH_STAGES.map((stage) => stage.achievement).find((achievement) => achievement.id === id)
 }
+
+export function displayAchievementIdsFor(game: GameState) {
+  if (!IS_DEMO) return game.achievements
+  const unlocked: string[] = []
+  const vaccinations = game.history.filter(entry => entry.eventId.includes('vaccine')).length
+  if (vaccinations >= 2 && game.history.filter(entry => entry.age <= 6).length >= 3 && game.personalityTags.length >= 1) unlocked.push('puppy-graduate')
+  if (game.friends >= 1 && game.keepsakes.length >= 1 && game.history.some(entry => entry.eventId === 'birthday')) unlocked.push('first-year-explorer')
+  if (game.phase === 'ending' && vaccinations >= 2 && game.friends >= 1 && game.keepsakes.length >= 1) unlocked.push('young-adult-graduate')
+  return unlocked
+}
+
+export const ACHIEVEMENT_KEEPSAKE_IDS = GROWTH_STAGES.map((stage) => stage.achievement.keepsake)

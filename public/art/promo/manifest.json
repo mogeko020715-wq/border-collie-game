@@ -1,0 +1,24 @@
+{
+  "width": 900,
+  "height": 1200,
+  "cards": [
+    {
+      "id": "cover",
+      "title": "主封面 · 把每一次相处，都收进成长里",
+      "svg": "cover.svg",
+      "png": "cover.png"
+    },
+    {
+      "id": "scenes",
+      "title": "场景互动 · 一起玩，才有家的感觉",
+      "svg": "scenes.svg",
+      "png": "scenes.png"
+    },
+    {
+      "id": "growth",
+      "title": "成长收藏 · 你变成什么样的小狗了？",
+      "svg": "growth.svg",
+      "png": "growth.png"
+    }
+  ]
+}

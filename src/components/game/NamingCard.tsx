@@ -3,6 +3,8 @@ import { Check, ChevronRight, Dices, PawPrint } from 'lucide-react'
 import BorderColliePortrait from '../BorderColliePortrait'
 import { COAT_META, HOME_META, householdDescription, SEX_META } from '../../game/dog-story'
 import type { GameState } from '../../game/dog-story'
+import { IS_DEMO } from '../../game/edition'
+import { DEVELOPMENT_INFO } from '../../game/development-info'
 import { HOME_ICONS } from './game-meta'
 
 interface NamingCardProps {
@@ -45,6 +47,12 @@ export default function NamingCard({ game, onSelect, onReroll, onConfirm }: Nami
         <input id="dog-custom-name" className="custom-name-input" value={customName} onChange={(changeEvent) => setCustomName(changeEvent.target.value)} maxLength={12} placeholder="输入 1—12 个字" autoComplete="off" />
         <button className="continue-button" type="submit" disabled={!game.name && !customName.trim()}>就叫{customName.trim() || game.name}，开始成长<ChevronRight size={17} /></button>
       </form>
+      {!IS_DEMO && (
+        <section className="full-version-preview" aria-label="当前开发版本与价格说明">
+          <span>{DEVELOPMENT_INFO.title}</span>
+          <p>{DEVELOPMENT_INFO.scope}</p>
+        </section>
+      )}
     </section>
   )
 }

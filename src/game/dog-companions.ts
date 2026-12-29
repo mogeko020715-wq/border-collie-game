@@ -47,7 +47,7 @@ function hashString(value: string) {
   return Math.abs(hash)
 }
 
-export function householdCompanionsFor(game: GameState): HouseholdCompanion[] {
+export function householdCompanionsFor(game: GameState, includeAllSpecies = false): HouseholdCompanion[] {
   const seed = hashString(game.lifeId ?? `${game.home}-${game.birthOrder}-${game.litterSize}-${game.householdDogs}-${game.householdCats}`)
   const companions: HouseholdCompanion[] = []
   const dogCount = game.litterTogether ? Math.min(game.litterSize - 1, 2) : Math.min(game.householdDogs - 1, 2)
@@ -63,7 +63,7 @@ export function householdCompanionsFor(game: GameState): HouseholdCompanion[] {
     })
   }
 
-  const catCount = Math.min(game.householdCats, 2 - companions.length)
+  const catCount = Math.min(game.householdCats, includeAllSpecies ? 2 : 2 - companions.length)
   for (let index = 0; index < catCount; index += 1) {
     const profile = CAT_PROFILES[(seed + index + 1) % CAT_PROFILES.length]
     companions.push({

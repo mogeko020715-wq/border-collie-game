@@ -1,0 +1,115 @@
+{
+  "overall": {
+    "label": "四路线集成验收通过 · 后续伙伴资料页",
+    "summary": "11 个 outcome、四路线真实页面、异常路径、减少动态效果、混合家庭和 Demo 隔离均通过。",
+    "nextStep": "按方案 A 做 scoped commit，随后干净检出验证、网页 Actions 检查和官方小程序验收。"
+  },
+  "metrics": [
+    { "value": "4", "label": "保底路线" },
+    { "value": "11", "label": "已验收 outcome" },
+    { "value": "1", "label": "官方验收待做" }
+  ],
+  "tasks": [
+    {
+      "owner": "框架机制属性",
+      "status": "done",
+      "statusLabel": "机制验收通过",
+      "title": "契约 v1.1 与机制回归",
+      "summary": "定向复验通过：重复提交返回原状态，非法 outcome 和伪造来源均被拒绝；机制侧允许剧情开工。",
+      "deliverables": [
+        "同／不同 outcome 重复提交均返回原状态",
+        "拒绝未映射来源选项与来源事件不匹配的偏好",
+        "非法 outcome 不触发原结算",
+        "契约与测试证据保持一致",
+        "页面提交锁与真实刷新随视觉样板另行验收"
+      ],
+      "blockers": ["页面提交锁、真实刷新和四方集成尚未验收"],
+      "links": [
+        { "label": "任务卡", "url": "../tasks/companion-framework.md" },
+        { "label": "活动契约", "url": "../tasks/companion-activity-contract.md" },
+        { "label": "当前结算", "url": "../../src/game/dog-activities.ts" }
+      ]
+    },
+    {
+      "owner": "剧情文本",
+      "status": "ready",
+      "status": "done",
+      "statusLabel": "源码回填通过 · 待实机",
+      "title": "四个完整文本包与中性原结果",
+      "summary": "11 个 outcome 已写入 dog-activity-text.ts，真实偏好回调、历史兜底和 Demo 隔离均通过，可进入结果页实机验收。",
+      "deliverables": [
+        "四个活动的开场、操作、即时反应、跳过与偏好",
+        "每个 outcome 对应的具体文本与偏好 ID",
+        "猫让太阳、前辈停球、主人连续 rua 的中性修改稿",
+        "原文／修改稿／原因／不变项／同步影响",
+        "后续事件读取真实偏好，无偏好保留原文"
+      ],
+      "blockers": [
+        "源码回填与实际页面显示尚未验收",
+        "ResultCard 单次反馈、减少动态效果和四方集成仍待完成"
+      ],
+      "links": [
+        { "label": "任务卡", "url": "../tasks/companion-story.md" },
+        { "label": "剧情池 SOP", "url": "../story-pool/SOP.md" }
+      ]
+    },
+    {
+      "owner": "排版视觉",
+      "status": "waiting",
+      "status": "done",
+      "statusLabel": "四路线视觉与实机通过",
+      "title": "四路线视觉交付与实图验收",
+      "summary": "四路线已接入真实活动与结果反馈，11 个 outcome、手机桌面、减少动态效果和混合家庭均通过。",
+      "deliverables": [
+        "四类活动的手机与桌面构图",
+        "拖拽按钮替代、退出与减少动态效果",
+        "结果页偏好与共同纪念",
+        "独宠主人卡片，不显示猫狗空位",
+        "狗拔河开始／操作中／结果实图"
+      ],
+      "blockers": ["伙伴资料页的真实偏好与共同纪念展示为后续任务"],
+      "links": [
+        { "label": "任务卡", "url": "../tasks/companion-visual.md" },
+        { "label": "视觉评审", "url": "../companion-activity-visual-review.md" }
+      ]
+    },
+    {
+      "owner": "总协调",
+      "status": "done",
+      "statusLabel": "集成验收通过",
+      "title": "四路线与 11 个 outcome 集成验收",
+      "summary": "真实页面、异常路径、动态效果、混合家庭、Demo 隔离和完整主线均通过；伙伴资料页另列后续。",
+      "deliverables": [
+        "11 个 outcome 均一次结算、一次反馈",
+        "快速双击、刷新、跳过与真实减少动态效果通过",
+        "猫狗混合家庭与 Demo 隔离通过",
+        "完整版与 Demo 各 50 个完整流程通过",
+        "四路线实图和集成评审已归档"
+      ],
+      "blockers": ["伙伴资料页真实偏好与共同纪念展示为后续任务"],
+      "links": [
+        { "label": "执行简报", "url": "../companion-activity-implementation-brief.md" },
+        { "label": "已确认决定", "url": "DECISIONS.md" }
+      ]
+    }
+  ],
+  "release": {
+    "owner": "总协调＋各负责人",
+    "status": "waiting",
+    "status": "ready",
+    "statusLabel": "范围已确认 · 可 scoped commit",
+    "title": "发布候选文件整理",
+    "summary": "用户已选择方案 A：技能与引用随集成快照保留，历史归档默认只留本地，下一步可整理提交。",
+    "deliverables": [
+      "按候选清单执行 scoped commit",
+      "在干净检出上运行 check、lint、build 和 package:minitool",
+      "推送后检查 GitHub Actions 与公网入口",
+      "小程序上传前完成官方模拟器与真机验收"
+    ],
+    "blockers": ["官方小程序模拟器与真机尚未重新验证"],
+    "links": [
+      { "label": "发布候选清单", "url": "../release-candidate-manifest.md" },
+      { "label": "交接记录", "url": "HANDOFFS.md" }
+    ]
+  }
+}

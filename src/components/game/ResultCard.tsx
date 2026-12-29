@@ -1,10 +1,13 @@
-import { Award, ChevronRight, Gift, Sparkles } from 'lucide-react'
+import { ChevronRight, Gift } from 'lucide-react'
 import BorderColliePortrait from '../BorderColliePortrait'
+import PersonalitySymbol from './PersonalitySymbol'
 import { PERSONALITY_META, STAT_META } from '../../game/dog-story'
 import type { GameState, StatKey } from '../../game/dog-story'
 import { resultReactionFor } from '../../game/dog-feedback'
 import { IS_DEMO } from '../../game/edition'
-import { achievementForId } from '../../game/dog-growth'
+import { achievementForId, GROWTH_STAGES } from '../../game/dog-growth'
+import AchievementBadge from './AchievementBadge'
+import CompanionActivityResult from './CompanionActivityResult'
 
 export type CelebrationType = 'personality' | 'keepsake'
 
@@ -15,6 +18,7 @@ interface ResultCardProps {
 
 export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
   const achievement = game.lastAchievement ? achievementForId(game.lastAchievement) : undefined
+  const achievementStage = achievement ? GROWTH_STAGES.find(stage => stage.achievement.id === achievement.id) : undefined
   return (
     <article className="result-card" key={`${game.deck[game.eventIndex]}-result`}>
       <div className="result-reaction">
@@ -24,12 +28,13 @@ export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
       <div className="story-chapter"><span />你的选择 · {game.lastChoice}<span /></div>
       <h2>{game.name}的这一天</h2>
       <p className="result-text">{game.lastResult}</p>
+      {!IS_DEMO && <CompanionActivityResult game={game} />}
 
       {(game.lastKeepsake || game.lastPersonality || achievement) && (
         <div className="result-rewards" aria-label="本次成长奖励">
-          {!IS_DEMO && achievement && (
+          {!IS_DEMO && achievement && achievementStage && (
             <div className="result-reward achievement">
-              <Award size={19} />
+              <AchievementBadge stage={achievementStage} className="result-achievement-badge" />
               <div><span>阶段成就</span><strong>{achievement.title}</strong><p>{achievement.description}</p></div>
             </div>
           )}
@@ -41,7 +46,7 @@ export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
           )}
           {game.lastPersonality && (
             <button type="button" className="result-reward personality" onClick={() => onCelebrate('personality')} aria-label={`查看性格标签：${PERSONALITY_META[game.lastPersonality].title}`}>
-              <Sparkles size={19} />
+              <PersonalitySymbol personality={game.lastPersonality} size={20} />
               <div>
                 <span>性格形成</span>
                 <strong>{PERSONALITY_META[game.lastPersonality].title}</strong>
@@ -61,7 +66,6 @@ export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
         ))}
         {(game.lastFriendsDelta ?? 0) > 0 && <span className="positive">好朋狗 +{game.lastFriendsDelta}</span>}
       </div>
-      <p className="result-note">已经写进成长册</p>
     </article>
   )
 }

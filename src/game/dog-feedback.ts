@@ -28,6 +28,7 @@ const RESULT_REACTIONS: Record<string, string> = {
   'meal-wait-adult': '桌下位置很合适，主人的脚就在旁边',
   'potty-praise': '真棒听见了，下一步可以安心去玩',
   'elbow-jacket': '袖口不紧了，手肘底下也软了',
+  'elbow-check': '两侧手肘都看完了，软尺也收好了',
   'toilet-buddy': '门开了，今天的陪班暂时结束',
   'owner-wrong-cue': '卡片翻对了，肉干也到手了',
   'late-night-companion': '键盘不响了，窝已经挪到床边',

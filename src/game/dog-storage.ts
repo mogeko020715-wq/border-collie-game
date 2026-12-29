@@ -13,6 +13,7 @@ interface MiniToolStorageApi {
   getStorage: (options: { key: string }) => Promise<MiniToolStorageResult>
   setStorage: (options: { key: string; data: string }) => Promise<MiniToolStorageResult>
   getLaunchOptions?: () => Promise<{ miniToolEnv?: MiniToolEnvironment }>
+  saveImageToPhotosAlbum?: (options: { filePath: string }) => Promise<{ errMsg?: string }>
 }
 
 declare global {
@@ -26,7 +27,7 @@ declare global {
 
 export const GAME_STORAGE_KEY = `border-collie-life-v3${STORAGE_SUFFIX}`
 export const PREVIOUS_GAME_STORAGE_KEYS = IS_DEMO ? [] : ['border-collie-life-v2']
-const MIGRATION_KEY = 'border-collie-storage-migration-v1'
+const MIGRATION_KEY = `border-collie-storage-migration-v1${STORAGE_SUFFIX}`
 const STORAGE_MIN_CLIENT_VERSION = 9460
 const ERROR_EVENT = 'border-collie-storage-error'
 const SUCCESS_EVENT = 'border-collie-storage-success'
@@ -34,6 +35,7 @@ const SUCCESS_EVENT = 'border-collie-storage-success'
 const cache = new Map<string, string>()
 const unreadableKeys = new Set<string>()
 const writeQueues = new Map<string, Promise<boolean>>()
+const failedKeys = new Set<string>()
 let storageClientVersion: number | null = null
 
 export function isMiniToolRuntime() {
@@ -162,9 +164,11 @@ export function writeStorage(key: string, value: string): boolean {
   const next = previous.catch(() => false).then(async () => {
     try {
       await writeMiniStorage(key, value)
+      failedKeys.delete(key)
       window.dispatchEvent(new CustomEvent(SUCCESS_EVENT, { detail: { key } }))
       return true
     } catch {
+      failedKeys.add(key)
       window.dispatchEvent(new CustomEvent(ERROR_EVENT, { detail: { key } }))
       return false
     }
@@ -187,8 +191,9 @@ export async function flushStorage() {
 }
 
 export function subscribeToStorageErrors(listener: (failed: boolean) => void) {
-  const handleError = () => listener(true)
-  const handleSuccess = () => listener(false)
+  const handleError = () => listener(failedKeys.size > 0)
+  const handleSuccess = () => listener(failedKeys.size > 0)
+  listener(failedKeys.size > 0)
   window.addEventListener(ERROR_EVENT, handleError)
   window.addEventListener(SUCCESS_EVENT, handleSuccess)
   return () => {

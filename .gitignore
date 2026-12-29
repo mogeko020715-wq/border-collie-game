@@ -1,4 +1,14 @@
 node_modules/
 dist/
+dist-minitool/
+docs/coordination/board-data.js
+docs/story-inbox-drafts.backup.json
 .DS_Store
 *.local
+.env
+.env.*
+!.env.example
+.tmp-*
+小狗在人间-minitool.zip
+小狗在人间-免费体验版-minitool.zip
+边牧游戏框架评估与未来功能规划.pdf

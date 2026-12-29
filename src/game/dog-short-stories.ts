@@ -35,6 +35,24 @@ export const SHORT_CORE_EVENTS: StoryEvent[] = [
 
 export const SHORT_RANDOM_EVENTS: StoryEvent[] = [
   {
+    id: 'elbow-check', age: 13, kicker: '护肘第一步', icon: 'shield', pool: 'random', season: '全年', weight: 3, tags: ['城市', '成长', '护肘'], condition: { homes: ['city'] }, followUpId: 'elbow-jacket',
+    title: () => '主人发现了我的手肘',
+    paragraphs: () => [
+      '今天主人托起你的前腿，发现手肘的毛薄了一点，还有一小块发红。你想把爪子抽回来，主人没有抓紧。',
+      '主人把手掌摊在旁边，等你再伸过去。软垫已经被挪到了你常趴的位置。',
+    ],
+    choices: () => [
+      {
+        id: 'allow', label: '让主人再看看', hint: '看完就能去拿肉干了', icon: 'heart', effect: { bond: 7, health: 5 },
+        result: '你把前爪放回主人手心。主人看完两侧手肘，又拿出软尺量了量，最后把肉干放在你鼻尖前面。',
+      },
+      {
+        id: 'sniff', label: '先闻闻主人的手', hint: '确认完再借你检查一下', icon: 'eye', effect: { wit: 5, courage: 3, bond: 3 },
+        result: '你把主人手心闻了个遍，才慢慢把爪子放上去。主人检查完，用软尺碰了碰你的前腿，你觉得这件新游戏有点啰嗦。',
+      },
+    ],
+  },
+  {
     id: 'light-ball-followup', age: 7, kicker: '追光后的新游戏', icon: 'disc', pool: 'random', season: '全年', weight: 1, tags: ['幼年', '漏食球', '引导'], chainOnly: true, softLinks: ['light-spot'],
     title: () => '这个球，会掉肉干',
     paragraphs: () => [

@@ -1,5 +1,7 @@
-import { Check, Gift, PawPrint, Sparkles } from 'lucide-react'
+import { Check, PawPrint } from 'lucide-react'
 import GameDialog from './GameDialog'
+import KeepsakeArt from './KeepsakeArt'
+import PersonalitySymbol from './PersonalitySymbol'
 import { PERSONALITY_META } from '../../game/dog-story'
 import { KEEPSAKES } from '../../game/dog-keepsakes'
 import type { GameState } from '../../game/dog-story'
@@ -27,10 +29,11 @@ export default function CelebrationDialog({ type, game, onClose }: CelebrationDi
       title={title}
       titleId={`celebration-${type}-title`}
       description={description}
-      icon={isPersonality ? <Sparkles size={29} /> : <Gift size={28} />}
+      icon={isPersonality ? <PersonalitySymbol personality={game.lastPersonality!} size={30} /> : undefined}
       className={`celebration-modal ${type}`}
       onClose={onClose}
     >
+      {!isPersonality && <div className="celebration-keepsake-art"><KeepsakeArt id={game.lastKeepsake!} animated /></div>}
       <p className="celebration-kicker">{isPersonality ? '主人发现了你的一个小习惯' : '今天收进回忆盒的小东西'}</p>
       <p className="celebration-note">
         {isPersonality

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小狗在人间 · 协作留言板</title>
+  <style>
+    :root { color-scheme: light; --paper:#f8f4e9; --card:#fffdf7; --ink:#30372f; --muted:#73766a; --line:#ded6c3; --green:#526b53; --soft:#e8eddf; --red:#a45242; --amber:#8a6835; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif; line-height:1.65; }
+    a { color:var(--green); }
+    .page { width:min(1120px,100%); margin:auto; padding:28px 22px 42px; }
+    .hero { padding:26px 28px; border:1px solid var(--line); border-radius:20px; background:linear-gradient(135deg,#fffdf7,#edf1e5); }
+    .eyebrow { margin:0 0 8px; color:var(--red); font-size:12px; letter-spacing:.12em; }
+    h1 { margin:0; font-family:'Songti SC','STSong',serif; font-size:30px; }
+    .summary { max-width:820px; margin:12px 0 0; color:var(--muted); }
+    .next { margin:14px 0 0; padding:12px 14px; border-left:3px solid var(--green); background:rgba(255,253,247,.72); }
+    .meta { margin:14px 0 0; color:var(--muted); font-size:12px; }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 0; }
+    .metric { padding:12px; border:1px solid var(--line); border-radius:12px; background:rgba(255,253,247,.75); text-align:center; }
+    .metric strong { display:block; font:28px Georgia,serif; }
+    .metric span { color:var(--muted); font-size:12px; }
+    .sequence { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0 28px; }
+    .sequence div { padding:12px 14px; border:1px dashed var(--line); border-radius:12px; background:rgba(255,253,247,.45); }
+    .sequence b { display:block; color:var(--green); font-size:12px; }
+    .sequence span { display:block; margin-top:3px; font-size:13px; }
+    h2 { margin:26px 0 12px; font-family:'Songti SC','STSong',serif; font-size:21px; }
+    .tasks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .task { display:flex; flex-direction:column; padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--card); box-shadow:0 8px 24px rgba(69,58,38,.04); }
+    .task-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .owner { color:var(--muted); font-size:12px; }
+    .badge { flex:none; padding:4px 8px; border-radius:999px; font-size:11px; }
+    .ready .badge { color:#3d6042; background:#e2eddE; }
+    .waiting .badge { color:#795c2e; background:#f5ead2; }
+    .blocked .badge { color:#8e4035; background:#f4dfd8; }
+    .done .badge { color:#fff; background:var(--green); }
+    .pending .badge { color:var(--muted); background:#eee9dc; }
+    h3 { margin:8px 0; font-family:'Songti SC','STSong',serif; font-size:20px; }
+    .task p { margin:0; color:var(--muted); font-size:13px; }
+    h4 { margin:16px 0 6px; font-size:12px; }
+    ul { margin:0; padding-left:19px; font-size:12.5px; }
+    li + li { margin-top:4px; }
+    .blockers { color:var(--red); }
+    .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:16px; }
+    .links a { padding:5px 8px; border:1px solid var(--line); border-radius:7px; font-size:12px; text-decoration:none; }
+    .links a:hover { background:var(--soft); }
+    .decision-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .decision { padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,253,247,.62); }
+    .decision strong { display:block; font-size:13px; }
+    .decision span { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+    .timeline { margin:0; padding:0; list-style:none; }
+    .handoff { position:relative; margin-left:8px; padding:0 0 18px 24px; border-left:1px solid var(--line); }
+    .handoff::before { content:''; position:absolute; top:7px; left:-5px; width:9px; height:9px; border-radius:50%; background:var(--green); }
+    .handoff:last-child { padding-bottom:0; border-left-color:transparent; }
+    .handoff strong { display:block; font-size:13px; }
+    .handoff p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    code { padding:2px 5px; border-radius:4px; background:var(--soft); }
+    .feedback-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; color:var(--muted); font-size:12px; }
+    .feedback-controls label { display:flex; align-items:center; gap:7px; }
+    .feedback-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .feedback-item { padding:15px 16px; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+    .feedback-meta { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px; }
+    .feedback-meta span { padding:2px 6px; border-radius:999px; color:var(--muted); background:var(--soft); font-size:10px; }
+    .feedback-item h3 { margin:5px 0 6px; font-size:16px; }
+    .feedback-item p { margin:0; white-space:pre-wrap; }
+    .feedback-item small { display:block; margin-top:9px; color:var(--muted); }
+    .feedback-empty { padding:18px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); text-align:center; }
+    .feedback-compose { margin-top:16px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,253,247,.55); }
+    .feedback-compose summary { color:var(--green); cursor:pointer; font-weight:600; }
+    .feedback-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+    .feedback-form label { display:grid; gap:5px; color:var(--muted); font-size:12px; }
+    .feedback-form .wide { grid-column:1 / -1; }
+    .feedback-form input,.feedback-form select,.feedback-form textarea,.feedback-controls select { width:100%; padding:8px 9px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:var(--card); font:inherit; }
+    .feedback-form textarea { min-height:90px; resize:vertical; }
+    .feedback-form button,.feedback-export { min-height:38px; padding:8px 12px; border:1px solid var(--green); border-radius:8px; color:#fff; background:var(--green); cursor:pointer; }
+    .feedback-export { color:var(--green); background:transparent; }
+    .feedback-note { color:var(--muted); font-size:12px; }
+    .feedback-task-link { display:inline-block; margin-top:9px; font-size:12px; }
+    @media (max-width:720px) {
+      .page { padding:16px 14px 30px; }
+      .hero { padding:20px; }
+      h1 { font-size:25px; }
+      .tasks,.decision-grid,.sequence,.feedback-grid,.feedback-form { grid-template-columns:1fr; }
+      .task-head { flex-direction:column; gap:6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">本地协调 · 不代表已发布</p>
+      <h1>小狗在人间 · 协作留言板</h1>
+      <p class="summary" id="summary"></p>
+      <p class="next" id="next-step"></p>
+      <p class="meta" id="updated-at"></p>
+      <div class="metrics" id="metrics"></div>
+    </header>
+
+    <section aria-labelledby="sequence-title">
+      <h2 id="sequence-title">当前执行顺序</h2>
+      <div class="sequence">
+        <div><b>01 · 先修契约</b><span>框架 v1.1 与剧情文本包并行</span></div>
+        <div><b>02 · 再做样板</b><span>视觉只先接 dog-tug 纵向流程</span></div>
+        <div><b>03 · 最后扩展</b><span>其他三活动与四方集成验收</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tasks-title">
+      <h2 id="tasks-title">三方任务与阻塞</h2>
+      <div class="tasks" id="tasks"></div>
+    </section>
+
+    <section aria-labelledby="decisions-title">
+      <h2 id="decisions-title">已确认决定</h2>
+      <div class="decision-grid" id="decisions"></div>
+      <p><a href="DECISIONS.md">查看完整决定记录</a></p>
+    </section>
+
+    <section aria-labelledby="feedback-title">
+      <h2 id="feedback-title">反馈收集墙</h2>
+      <div class="feedback-controls">
+        <label>来源筛选
+          <select id="feedback-source-filter">
+            <option value="all">全部来源</option>
+            <option value="external-test">外部测试</option>
+            <option value="user">本人</option>
+            <option value="agent">协作 agent</option>
+          </select>
+        </label>
+        <span id="feedback-count"></span>
+      </div>
+      <div class="feedback-grid" id="feedback-list"></div>
+      <details class="feedback-compose">
+        <summary>记录一条反馈或未来想法</summary>
+        <form class="feedback-form" id="feedback-form">
+          <label>来源
+            <select id="feedback-source" required>
+              <option value="user">本人</option>
+              <option value="external-test">外部测试</option>
+              <option value="agent">协作 agent</option>
+            </select>
+          </label>
+          <label>类型
+            <select id="feedback-type" required>
+              <option value="idea">新玩法想法</option>
+              <option value="bug">缺陷</option>
+              <option value="experience">体验反馈</option>
+              <option value="question">待讨论</option>
+            </select>
+          </label>
+          <label class="wide">相关范围
+            <input id="feedback-area" value="同住互动" maxlength="30">
+          </label>
+          <label class="wide">标题
+            <input id="feedback-title-input" required maxlength="80" placeholder="一句话说明问题或想法">
+          </label>
+          <label class="wide">详细内容
+            <textarea id="feedback-content" required maxlength="4000" placeholder="具体情况、复现步骤、期待结果或未来灵感"></textarea>
+          </label>
+          <button type="submit">保存到本机并下载 JSON</button>
+          <button type="button" class="feedback-export" id="feedback-export">导出本机全部反馈</button>
+        </form>
+      </details>
+      <p class="feedback-note">本机反馈保存在当前浏览器并支持导出。将下载的 JSON 放入 <code>docs/coordination/feedback/</code> 后会自动上墙。外部远程提交需要另行配置后端，本页不伪造在线收集。</p>
+    </section>
+
+    <section aria-labelledby="handoffs-title">
+      <h2 id="handoffs-title">交接留言</h2>
+      <ol class="timeline" id="handoffs"></ol>
+      <p><a href="HANDOFFS.md">查看完整留言板</a> · <a href="STATUS.md">查看文字版状态</a> · <a href="WORKING_AGREEMENT.md">查看协作公约</a> · <a href="SOP.md">查看反馈处理 SOP</a></p>
+    </section>
+
+    <footer>
+      三方编辑 <code>board-state.json</code>、Markdown 记录或 <code>feedback/*.json</code> 后，由构建脚本更新此页。状态可选：<code>ready</code> 可开工、<code>waiting</code> 等待依赖、<code>blocked</code> 阻塞、<code>done</code> 已验收、<code>pending</code> 未开始。离线静态页面，不读取外部数据。
+    </footer>
+  </main>
+  <script src="board-data.js"></script>
+  <script>
+    const data = window.COORDINATION_DATA
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag)
+      if (className) node.className = className
+      if (text !== undefined) node.textContent = text
+      return node
+    }
+    const list = (items, className) => {
+      const node = make('ul', className)
+      items.forEach(item => node.appendChild(make('li', '', item)))
+      return node
+    }
+    document.getElementById('summary').textContent = data.overall.summary
+    document.getElementById('next-step').textContent = `下一步：${data.overall.nextStep}`
+    document.getElementById('updated-at').textContent = `更新日期：${data.updatedAt} · 当前阶段：${data.overall.label}`
+    const metrics = document.getElementById('metrics')
+    data.metrics.forEach(item => {
+      const card = make('div', 'metric')
+      card.appendChild(make('strong', '', item.value))
+      card.appendChild(make('span', '', item.label))
+      metrics.appendChild(card)
+    })
+    const tasks = document.getElementById('tasks')
+    ;[...data.tasks, ...(data.release ? [data.release] : [])].forEach(item => {
+      const card = make('article', `task ${item.status}`)
+      const head = make('div', 'task-head')
+      head.appendChild(make('span', 'owner', item.owner))
+      head.appendChild(make('span', 'badge', item.statusLabel))
+      card.appendChild(head)
+      card.appendChild(make('h3', '', item.title))
+      card.appendChild(make('p', '', item.summary))
+      card.appendChild(make('h4', '', '交付内容'))
+      card.appendChild(list(item.deliverables))
+      card.appendChild(make('h4', '', '阻塞与提醒'))
+      card.appendChild(list(item.blockers, 'blockers'))
+      const links = make('div', 'links')
+      item.links.forEach(link => {
+        const anchor = make('a', '', link.label)
+        anchor.href = link.url
+        links.appendChild(anchor)
+      })
+      card.appendChild(links)
+      tasks.appendChild(card)
+    })
+    const decisions = document.getElementById('decisions')
+    data.decisions.forEach(item => {
+      const card = make('div', 'decision')
+      card.appendChild(make('strong', '', item.title))
+      card.appendChild(make('span', '', item.text))
+      decisions.appendChild(card)
+    })
+    const handoffs = document.getElementById('handoffs')
+    data.handoffs.forEach(item => {
+      const row = make('li', 'handoff')
+      row.appendChild(make('strong', '', `${item.from} → ${item.to}`))
+      row.appendChild(make('p', '', item.text))
+      handoffs.appendChild(row)
+    })
+
+    const sourceLabels = { 'external-test': '外部测试', user: '本人', agent: '协作 agent' }
+    const typeLabels = { bug: '缺陷', idea: '新玩法', experience: '体验', question: '待讨论' }
+    const statusLabels = { new: '新收到', triaged: '已分类', planned: '已纳入方案', done: '已处理' }
+    const localKey = 'coordination-local-feedback-v1'
+    const readLocalFeedback = () => {
+      try { return JSON.parse(localStorage.getItem(localKey) ?? '[]') } catch { return [] }
+    }
+    const saveLocalFeedback = (items) => localStorage.setItem(localKey, JSON.stringify(items))
+    const downloadJson = (value, filename) => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' }))
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = filename
+      document.body.appendChild(anchor)
+      anchor.click()
+      anchor.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 0)
+    }
+    const renderFeedback = () => {
+      const filter = document.getElementById('feedback-source-filter').value
+      const entries = [...data.feedback, ...readLocalFeedback()].filter(item => filter === 'all' || item.source === filter)
+      const container = document.getElementById('feedback-list')
+      container.textContent = ''
+      document.getElementById('feedback-count').textContent = `${entries.length} 条`
+      if (entries.length === 0) {
+        container.appendChild(make('div', 'feedback-empty', '这个来源下还没有反馈。'))
+        return
+      }
+      entries.forEach(item => {
+        const card = make('article', 'feedback-item')
+        const meta = make('div', 'feedback-meta')
+        meta.appendChild(make('span', '', sourceLabels[item.source] ?? item.source))
+        meta.appendChild(make('span', '', typeLabels[item.type] ?? item.type))
+        meta.appendChild(make('span', '', statusLabels[item.status] ?? item.status))
+        card.appendChild(meta)
+        card.appendChild(make('h3', '', item.title))
+        card.appendChild(make('p', '', item.content))
+        card.appendChild(make('small', '', `${item.relatedArea} · ${item.owner} · ${item.createdAt}`))
+        if (item.taskUrl) {
+          const taskLink = make('a', 'feedback-task-link', '查看优先级任务包 →')
+          taskLink.href = item.taskUrl
+          card.appendChild(taskLink)
+        }
+        container.appendChild(card)
+      })
+    }
+    document.getElementById('feedback-source-filter').addEventListener('change', renderFeedback)
+    document.getElementById('feedback-form').addEventListener('submit', event => {
+      event.preventDefault()
+      const item = {
+        id: `local-${Date.now()}`,
+        source: document.getElementById('feedback-source').value,
+        type: document.getElementById('feedback-type').value,
+        title: document.getElementById('feedback-title-input').value.trim(),
+        content: document.getElementById('feedback-content').value.trim(),
+        status: 'new',
+        owner: '待分配',
+        relatedArea: document.getElementById('feedback-area').value.trim() || '未分类',
+        createdAt: new Date().toISOString(),
+      }
+      if (!item.title || !item.content) return
+      const items = [...readLocalFeedback(), item]
+      saveLocalFeedback(items)
+      downloadJson(item, `${item.id}.json`)
+      event.target.reset()
+      document.getElementById('feedback-area').value = '同住互动'
+      renderFeedback()
+    })
+    document.getElementById('feedback-export').addEventListener('click', () => {
+      const items = readLocalFeedback()
+      if (items.length > 0) downloadJson(items, 'coordination-feedback.json')
+    })
+    renderFeedback()
+
+    setInterval(async () => {
+      try {
+        const response = await fetch(`board-data.js?check=${Date.now()}`, { cache: 'no-store' })
+        const text = await response.text()
+        const version = text.match(/"version": "([^"]+)"/)?.[1]
+        if (version && version !== data.version) location.reload()
+      } catch {
+        // 离线文件打开时，手动刷新即可。
+      }
+    }, 15000)
+  </script>
+</body>
+</html>

@@ -19,6 +19,27 @@ export const EDITION_RULES = {
   },
 } as const
 
+export const DEMO_REQUIRED_EVENT_IDS = [
+  'birth', 'vaccine', 'vaccine-boost', 'outing', 'birthday', 'bath-adult', 'adult-two-years',
+] as const
+
+export const DEMO_ROTATION_SLOTS = [
+  { minAge: 3, maxAge: 6, count: 1, eventIds: ['living', 'slipper', 'mischief'] },
+  { minAge: 7, maxAge: 12, count: 1, eventIds: ['summer', 'howl', 'training'] },
+  { minAge: 15, maxAge: 20, count: 2, eventIds: ['rain-adult', 'adult-recall-test', 'adult-official-herding', 'adult-calm-thunder', 'leash-adult'] },
+]
+
+export const DEMO_RANDOM_EVENTS_PER_LIFE = 9
+
+export const DEMO_FULL_ONLY_EVENT_IDS: ReadonlySet<string> = new Set([
+  'roast-duck-thief', 'bone-scare', 'meal-wait-adult',
+  'elbow-jacket', 'owner-wrong-cue', 'late-night-companion',
+])
+
+export const DEMO_FULL_ONLY_KEEPSAKE_IDS: ReadonlySet<string> = new Set([
+  '一撮初春的羊毛', '第一只漏食球',
+])
+
 export const DEMO_RANDOM_EVENT_IDS = [
   'morning-call', 'name-response', 'potty-training', 'meat-dry-tricks',
   'teething-keepsake', 'sibling-meal', 'rain-puppy', 'bath-puppy', 'autumn-seeds',

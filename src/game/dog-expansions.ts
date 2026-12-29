@@ -1,4 +1,6 @@
-import type { StoryEvent } from './dog-story'
+import { IS_DEMO } from './edition'
+import { ADULT_LIFE_CORE_EVENTS } from './dog-adult-life'
+import type { GameState, StoryEvent } from './dog-story'
 
 export const RANDOM_EVENTS: StoryEvent[] = [
   {
@@ -193,12 +195,42 @@ export const RANDOM_EVENTS: StoryEvent[] = [
   },
 ]
 
+function earlierChoiceFor(game: GameState, eventId: string) {
+  return game.history.find((entry) => entry.eventId === eventId)?.choice
+}
+
+function rainAdultOpening(game: GameState) {
+  if (IS_DEMO) return '又一场夏雨停了。你出了门，路过那些曾经无比吸引你的水坑，却主动收住脚，从旁边干燥的路面绕了过去。'
+  const earlierChoice = earlierChoiceFor(game, 'rain-puppy')
+  if (earlierChoice === '瞄准最大的水坑') return '又一场夏雨停了。你路过水坑，爪子还记得小时候四只一起踩下去的那一声。现在你只闻了闻，转身从旁边的干路绕了过去。'
+  if (earlierChoice === '邀请主人一起踩') return '又一场夏雨停了。你想起小时候踩一下水，还要回头邀主人一起。今天你选了旁边的干路，走了两步，又回头等主人一起绕过去。'
+  return '一场夏雨停了。你出了门，面前的水坑把天空装得满满的。你收住脚，从旁边干燥的路面绕了过去。'
+}
+
+function bathAdultSecondParagraph(game: GameState) {
+  if (IS_DEMO) return '洗到一半，你发现了旁边那块大毛巾和不远处安静的吹风机。你认得这块毛巾，也认得那个声音。接下来怎么办，你已经有主意了。'
+  const earlierChoice = earlierChoiceFor(game, 'bath-puppy')
+  if (earlierChoice === '对着风咬') return '旁边的大毛巾和吹风机都还是老样子。你认得小时候咬过的那个风口，也认得毛巾接住你的触感。接下来怎么办，你已经有主意了。'
+  if (earlierChoice === '躲进毛巾里') return '小时候你曾把脑袋埋进毛巾，只留下一个湿漉漉的屁股。今天的大毛巾摊在旁边，吹风机还没有响。接下来怎么办，你已经有主意了。'
+  return '洗到一半，你发现了旁边那块大毛巾和不远处安静的吹风机。毛巾有晒过的味道，风口还凉着。接下来怎么办，你自己拿主意。'
+}
+
+function bathAdultTowelResult(game: GameState) {
+  if (IS_DEMO || earlierChoiceFor(game, 'bath-puppy') === '对着风咬') return '你把自己裹成一只巨大的小狗卷饼，只露出鼻尖。主人这次没再拿吹风机追你，先把毛巾两个角掖好，再从背到尾巴一点点按干。你本来还准备反抗，后来舒服得差点睡着。'
+  return '你把自己裹成一只巨大的小狗卷饼，只露出鼻尖。主人放下吹风机，先把毛巾两个角掖好，再从背到尾巴一点点按干。你本来还绷着耳朵，后来舒服得差点睡着。'
+}
+
+function bathAdultWindResult(game: GameState) {
+  if (IS_DEMO || earlierChoiceFor(game, 'bath-puppy') === '对着风咬') return '吹风机刚响，你就熟练地对着风口咬了一口。主人这次没有把风口对着你追，先关小了一档，另一只手也撑好了毛巾。你再扑过去时，吹风机已经停了。主人用毛巾接住你，慢慢按干，你还在毛巾里找刚才那口风。'
+  return '吹风机刚响，你就试探着对风口咬了一口。主人先把风关小一档，另一只手撑好毛巾。你还想凑近闻闻，吹风机已经停了。主人用毛巾接住你，慢慢按干，你还在毛巾里找刚才那口风。'
+}
+
 export const ADULT_EVENTS: StoryEvent[] = [
   {
     id: 'rain-adult', age: 16, kicker: '成年后的雨季', icon: 'cloud', pool: 'core', season: '夏季', tags: ['成年', '雨季', '成长变化'],
     title: () => '长大后的我，会绕开水坑了',
-    paragraphs: () => [
-      '又一场夏雨停了。你出了门，路过那些曾经无比吸引你的水坑，却主动收住脚，从旁边干燥的路面绕了过去。',
+    paragraphs: (game) => [
+      rainAdultOpening(game),
       '走完这一段，你忽然停下，回头看主人，尾巴轻轻一摇：看见没，我绕过来了。',
     ],
     choices: () => [
@@ -223,19 +255,23 @@ export const ADULT_EVENTS: StoryEvent[] = [
         country: '长大后的你不再愿意去陌生地方洗澡，主人便在院子里摆好熟悉的木桶。你绕桶三圈，试图证明自己其实一点也不脏。',
         grassland: '长大后的洗澡依旧难得。主人在羊群旁备好温水，准备快速解决，你却学着羊的样子站定，假装自己也只是来围观。',
       }[game.home],
-      '洗到一半，你发现了旁边那块大毛巾和不远处安静的吹风机。你认得这块毛巾，也认得那个声音。接下来怎么办，你已经有主意了。',
+      bathAdultSecondParagraph(game),
     ],
-    choices: () => [
+    choices: (game) => [
       {
         id: 'towel', label: '主动躲进大毛巾', hint: '只要不出来，就不用吹干', icon: 'cloud',
         effect: { bond: 8, mood: 7, mischief: 3 },
-        result: '你把自己裹成一只巨大的小狗卷饼，只露出鼻尖。主人这次没再拿吹风机追你，先把毛巾两个角掖好，再从背到尾巴一点点按干。你本来还准备反抗，后来舒服得差点睡着。',
+        result: bathAdultTowelResult,
       },
       {
-        id: 'wind', label: '再咬一次吹风机', hint: '有些童年传统必须保留', icon: 'wind',
+        id: 'wind',
+        label: !IS_DEMO && earlierChoiceFor(game, 'bath-puppy') !== '对着风咬' ? '试着咬住吹风机' : '再咬一次吹风机',
+        hint: !IS_DEMO && earlierChoiceFor(game, 'bath-puppy') !== '对着风咬' ? '这阵风到底能不能咬住' : '有些童年传统必须保留',
+        icon: 'wind',
         effect: { mood: 11, mischief: 7, courage: 3 },
-        result: '吹风机刚响，你就熟练地对着风口咬了一口。主人这次没有把风口对着你追，先关小了一档，另一只手也撑好了毛巾。你再扑过去时，吹风机已经停了。主人用毛巾接住你，慢慢按干，你还在毛巾里找刚才那口风。',
+        result: bathAdultWindResult,
       },
     ],
   },
+  ...ADULT_LIFE_CORE_EVENTS,
 ]

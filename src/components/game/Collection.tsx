@@ -1,15 +1,20 @@
 import { useState } from 'react'
-import { BookOpen, Dices, Gift, LockKeyhole, Sparkles } from 'lucide-react'
+import { BookOpen, Dices, LockKeyhole, Sparkles } from 'lucide-react'
 import {
   COAT_META, EDITION_EVENTS, HOME_META, PERSONALITY_KEYS, PERSONALITY_META, SEX_META, ageLabel,
 } from '../../game/dog-story'
 import type { GameState, HomeKey, StoryEvent } from '../../game/dog-story'
 import type { LegacyState } from '../../game/dog-progress'
 import { KEEPSAKES } from '../../game/dog-keepsakes'
+import KeepsakePersonalityArt from './KeepsakePersonalityArt'
+import AchievementCollection from './AchievementCollection'
+import KeepsakeCollection from './KeepsakeCollection'
 import { ICONS } from './game-meta'
+import { DEMO_FULL_ONLY_EVENT_IDS, IS_DEMO } from '../../game/edition'
+import { displayAchievementIdsFor } from '../../game/dog-growth'
 
 type CollectionFilter = 'all' | 'core' | 'random' | 'unlocked'
-type CollectionSection = 'events' | 'personalities' | 'keepsakes'
+type CollectionSection = 'events' | 'personalities' | 'keepsakes' | 'achievements'
 type AgeFilter = 'all' | 'early' | 'first-year' | 'adult'
 type HomeFilter = 'all' | HomeKey
 
@@ -27,10 +32,10 @@ export default function Collection({ game, legacy }: CollectionProps) {
   const [homeFilter, setHomeFilter] = useState<HomeFilter>('all')
   const [visibleLimit, setVisibleLimit] = useState(EVENT_PAGE_SIZE)
   const [showAllPersonalities, setShowAllPersonalities] = useState(false)
-  const [showAllKeepsakes, setShowAllKeepsakes] = useState(false)
   const unlocked = new Set([...legacy.unlocked, ...game.unlocked])
   const unlockedKeepsakes = new Set([...legacy.keepsakes, ...game.keepsakes])
-  const collectedKeepsakes = KEEPSAKES.filter((keepsake) => unlockedKeepsakes.has(keepsake.id))
+  const collectedKeepsakeCount = unlockedKeepsakes.size
+  const achievementCount = displayAchievementIdsFor(game).length
   const filters: { id: CollectionFilter; label: string }[] = [
     { id: 'all', label: '全部' },
     { id: 'core', label: '成长主线' },
@@ -61,10 +66,11 @@ export default function Collection({ game, legacy }: CollectionProps) {
         <div><span>遇见过的小狗故事，都在这儿</span><h2>成长奇遇图鉴</h2></div>
         <span className="subpage-count">{unlocked.size}/{EDITION_EVENTS.length}</span>
       </div>
-      <div className="collection-main-tabs" role="group" aria-label="收藏类型">
+      <div className="collection-main-tabs has-achievements" role="group" aria-label="收藏类型">
         <button className={section === 'events' ? 'active' : ''} onClick={() => selectSection('events')} aria-pressed={section === 'events'}>奇遇 <span>{unlocked.size}/{EDITION_EVENTS.length}</span></button>
         <button className={section === 'personalities' ? 'active' : ''} onClick={() => selectSection('personalities')} aria-pressed={section === 'personalities'}>性格 <span>{legacy.personalities.length}/{PERSONALITY_KEYS.length}</span></button>
-        <button className={section === 'keepsakes' ? 'active' : ''} onClick={() => selectSection('keepsakes')} aria-pressed={section === 'keepsakes'}>回忆盒 <span>{unlockedKeepsakes.size}/{KEEPSAKES.length}</span></button>
+        <button className={section === 'keepsakes' ? 'active' : ''} onClick={() => selectSection('keepsakes')} aria-pressed={section === 'keepsakes'}>回忆盒 <span>{collectedKeepsakeCount}/{KEEPSAKES.length}</span></button>
+        <button className={section === 'achievements' ? 'active' : ''} onClick={() => selectSection('achievements')} aria-pressed={section === 'achievements'}>勋章 <span>{achievementCount}/{IS_DEMO ? 3 : 5}</span></button>
       </div>
 
       {section === 'events' && (
@@ -98,6 +104,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
           <div className="collection-grid">
             {visibleEvents.map((event) => {
               const isUnlocked = unlocked.has(event.id)
+              const fullOnly = IS_DEMO && DEMO_FULL_ONLY_EVENT_IDS.has(event.id)
               const Icon = ICONS[event.icon] ?? BookOpen
               const hint = lockedEventHint(event)
               const description = lockedEventDescription(event)
@@ -105,9 +112,9 @@ export default function Collection({ game, legacy }: CollectionProps) {
                 <article className={`collection-item ${isUnlocked ? 'unlocked' : 'locked'}`} key={event.id}>
                   <div className="collection-icon">{isUnlocked ? <Icon size={23} /> : <LockKeyhole size={19} />}</div>
                   <span>{ageLabel(event.age)} · {event.pool === 'random' ? '随机剧情' : '成长主线'}{event.season && event.season !== '全年' ? ` · ${event.season}` : ''}</span>
-                  <h3>{isUnlocked ? (event.collectionTitle ?? event.title(game)) : '尚未遇见'}</h3>
-                  <p>{isUnlocked ? event.kicker : hint}</p>
-                  {!isUnlocked && description !== hint && (
+                  <h3>{isUnlocked || fullOnly ? (event.collectionTitle ?? event.title(game)) : '尚未遇见'}</h3>
+                  <p>{isUnlocked ? event.kicker : fullOnly ? '完整版限定 · 解锁后遇见' : hint}</p>
+                  {!isUnlocked && !fullOnly && description !== hint && (
                     <details className="collection-clues"><summary>相遇线索</summary><p>{description}</p></details>
                   )}
                 </article>
@@ -130,51 +137,18 @@ export default function Collection({ game, legacy }: CollectionProps) {
           </div>
           {legacy.personalities.length === 0 ? (
             <p className="personality-collection-empty">还没贴上标签。等到 6 月龄、1 岁和成年节点，再来看看。</p>
-          ) : showAllPersonalities ? (
-            <div className="personality-collection-grid">
-              {PERSONALITY_KEYS.map((tag) => {
+          ) : (
+            <div className="personality-illustrated-grid">
+              {(showAllPersonalities ? PERSONALITY_KEYS : legacy.personalities).map((tag) => {
                 const isUnlocked = legacy.personalities.includes(tag)
-                return <div className={isUnlocked ? 'unlocked' : 'locked'} key={tag}>{isUnlocked ? <Sparkles size={13} /> : <LockKeyhole size={12} />}<span>{isUnlocked ? PERSONALITY_META[tag].title : '待形成'}</span></div>
-              })}
-            </div>
-          ) : (
-            <div className="personality-chips">
-              {legacy.personalities.map((tag) => <span key={tag}><Sparkles size={13} />{PERSONALITY_META[tag].title}</span>)}
-            </div>
-          )}
-        </section>
-      )}
-
-      {section === 'keepsakes' && (
-        <section className="keepsake-collection" aria-label="珍贵回忆物图鉴">
-          <div className="keepsake-collection-heading">
-            <span><Gift size={15} />珍贵回忆盒</span>
-            <div><strong>{unlockedKeepsakes.size}/{KEEPSAKES.length}</strong>
-              {unlockedKeepsakes.size > 0 && <button className="personality-toggle" onClick={() => setShowAllKeepsakes((visible) => !visible)} aria-expanded={showAllKeepsakes}>{showAllKeepsakes ? '收起' : '查看全部'}</button>}
-            </div>
-          </div>
-          {unlockedKeepsakes.size === 0 ? (
-            <p className="personality-collection-empty">盒子还空着。遇见值得纪念的小事后，再来看看。</p>
-          ) : !showAllKeepsakes ? (
-            <div className="personality-chips keepsake-chips">
-              {collectedKeepsakes.map((keepsake) => {
-                const Icon = ICONS[keepsake.icon] ?? Gift
-                return <span key={keepsake.id} title={keepsake.description}><Icon size={13} />{keepsake.id}</span>
-              })}
-            </div>
-          ) : (
-            <div className="keepsake-collection-grid">
-              {KEEPSAKES.map((keepsake) => {
-                const isUnlocked = unlockedKeepsakes.has(keepsake.id)
-                const Icon = ICONS[keepsake.icon] ?? Gift
-                const source = EDITION_EVENTS.find((event) => event.id === keepsake.eventId)
                 return (
-                  <article className={`keepsake-card ${isUnlocked ? 'unlocked' : 'locked'}`} key={keepsake.id}>
-                    <span className="keepsake-card-icon">{isUnlocked ? <Icon size={21} /> : <LockKeyhole size={17} />}</span>
-                    <div>
-                      <span>{keepsake.category} · {source?.collectionTitle ?? source?.title(game) ?? '成长奇遇'}</span>
-                      <h3>{isUnlocked ? keepsake.id : '尚未收藏'}</h3>
-                      <p>{isUnlocked ? keepsake.description : '还没遇上。回到生活里，也许哪天就会收进盒子。'}</p>
+                  <article className={`personality-collection-card ${isUnlocked ? 'unlocked' : 'locked'}`} key={tag}>
+                    <div className="personality-collection-art">
+                      {isUnlocked ? <KeepsakePersonalityArt name={game.name} coat={game.coat} personality={tag} /> : <LockKeyhole size={22} />}
+                    </div>
+                    <div className="personality-collection-caption">
+                      <h3>{isUnlocked ? PERSONALITY_META[tag].title : '待形成'}</h3>
+                      <p>{isUnlocked ? PERSONALITY_META[tag].description : '继续成长，遇见新的小习惯。'}</p>
                     </div>
                   </article>
                 )
@@ -183,12 +157,16 @@ export default function Collection({ game, legacy }: CollectionProps) {
           )}
         </section>
       )}
+
+      {section === 'keepsakes' && <KeepsakeCollection game={game} unlockedKeepsakes={unlockedKeepsakes} />}
+
+      {section === 'achievements' && <AchievementCollection game={game} />}
     </section>
   )
 }
 
 function lockedEventHint(event: StoryEvent) {
-  if (event.chainOnly) return '连续剧情 · 随前章出现'
+  if (event.chainOnly && !IS_DEMO) return '连续剧情 · 随前章出现'
   if (event.condition?.homes) return `${event.condition.homes.map((home) => HOME_META[home].short).join('、')}限定`
   if (event.season && event.season !== '全年') return `${event.season}限定 · 继续生活即可遇见`
   if (event.pool === 'random') return '随机奇遇 · 继续生活即可遇见'
@@ -196,7 +174,7 @@ function lockedEventHint(event: StoryEvent) {
 }
 
 function lockedEventDescription(event: StoryEvent) {
-  if (event.chainOnly) return '随前章解锁，继续这段故事'
+  if (event.chainOnly && !IS_DEMO) return '随前章解锁，继续这段故事'
   const condition = event.condition
   const requirements: string[] = []
   if (condition?.homes) requirements.push(`${condition.homes.map((home) => HOME_META[home].short).join('、')}限定`)

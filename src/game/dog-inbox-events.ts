@@ -1,4 +1,5 @@
 import type { StoryEvent } from './dog-story'
+import { IS_DEMO } from './edition'
 
 export const INBOX_ADULT_EVENTS: StoryEvent[] = [
   {
@@ -149,11 +150,14 @@ export const INBOX_RANDOM_EVENTS: StoryEvent[] = [
     ],
   },
   {
-    id: 'elbow-jacket', age: 13, kicker: '护肘新装备', icon: 'shield', pool: 'random', season: '全年', weight: 3, tags: ['城市', '成长', '护肘'], condition: { homes: ['city'] },
+    id: 'elbow-jacket', age: IS_DEMO ? 13 : 14, kicker: '护肘新装备', icon: 'shield', pool: 'random', season: '全年', weight: 3, tags: ['城市', '成长', '护肘'], condition: { homes: ['city'] }, chainOnly: true,
     title: () => '手肘底下，多了一层软',
-    paragraphs: () => [
+    paragraphs: () => IS_DEMO ? [
       '最近你长重了不少，趴在硬地板上时，手肘的毛有点磨薄，还有一小块发红。主人摸了摸那里，第二天带回来几件软软的护肘衣。',
       '你闻着新衣服，不太想把腿伸进去。主人没有追着套，先把衣服铺在你常趴的软垫上，又把袖口撑开，等你自己过来。',
+    ] : [
+      '主人按尺寸带回来几件软软的护肘衣。袖口一撑开，你就往后退了半步。',
+      '主人没有追着套，先把衣服铺在你常趴的软垫上，又把袖口撑开，等你自己过来。',
     ],
     choices: () => [
       {

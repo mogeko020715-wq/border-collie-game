@@ -1,7 +1,9 @@
-import { ALL_EVENTS, endingFor, PERSONALITY_KEYS } from './dog-story'
+import { EDITION_EVENTS, endingFor, PERSONALITY_KEYS } from './dog-story'
 import type { GameState, HomeKey, PersonalityKey } from './dog-story'
-import { KEEPSAKES } from './dog-keepsakes'
+import { KEEPSAKES, normalizeKeepsakeId } from './dog-keepsakes'
 import { STORAGE_SUFFIX } from './edition'
+import { mergeToyCollections, normalizeToyRecords } from './dog-toys'
+import type { ToyRecord } from './dog-toys'
 
 export const LEGACY_STORAGE_KEY = `border-collie-legacy-v1${STORAGE_SUFFIX}`
 const MAX_ENDING_RECORDS = 12
@@ -22,10 +24,11 @@ export interface LegacyState {
   endings: EndingRecord[]
   personalities: PersonalityKey[]
   keepsakes: string[]
+  toys: ToyRecord[]
 }
 
 export function createEmptyLegacy(): LegacyState {
-  return { version: 1, unlocked: [], endings: [], personalities: [], keepsakes: [] }
+  return { version: 1, unlocked: [], endings: [], personalities: [], keepsakes: [], toys: [] }
 }
 
 export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): LegacyState {
@@ -33,10 +36,11 @@ export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): Legac
     ...legacy.unlocked,
     ...game.unlocked,
     ...game.history.map((entry) => entry.eventId),
-  ])].filter((id) => ALL_EVENTS.some((event) => event.id === id))
+  ])].filter((id) => EDITION_EVENTS.some((event) => event.id === id))
 
   const personalities = [...new Set([...legacy.personalities, ...game.personalityTags])]
   const keepsakes = [...new Set([...legacy.keepsakes, ...game.keepsakes])]
+  const toys = mergeToyCollections(legacy.toys, game.toys)
 
   let endings = legacy.endings
   if (game.phase === 'ending') {
@@ -55,8 +59,9 @@ export function mergeGameIntoLegacy(legacy: LegacyState, game: GameState): Legac
     }
   }
 
-  if (unlocked.length === legacy.unlocked.length && personalities.length === legacy.personalities.length && keepsakes.length === legacy.keepsakes.length && endings === legacy.endings) return legacy
-  return { ...legacy, unlocked, endings, personalities, keepsakes }
+  const toysUnchanged = JSON.stringify(toys) === JSON.stringify(legacy.toys)
+  if (unlocked.length === legacy.unlocked.length && personalities.length === legacy.personalities.length && keepsakes.length === legacy.keepsakes.length && toysUnchanged && endings === legacy.endings) return legacy
+  return { ...legacy, unlocked, endings, personalities, keepsakes, toys }
 }
 
 export function parseLegacy(raw: string | null): LegacyState {
@@ -65,7 +70,7 @@ export function parseLegacy(raw: string | null): LegacyState {
     const value = JSON.parse(raw) as Partial<LegacyState>
     if (value.version !== 1) return createEmptyLegacy()
     const unlocked = Array.isArray(value.unlocked)
-      ? [...new Set(value.unlocked.filter((id): id is string => typeof id === 'string' && ALL_EVENTS.some((event) => event.id === id)))]
+      ? [...new Set(value.unlocked.filter((id): id is string => typeof id === 'string' && EDITION_EVENTS.some((event) => event.id === id)))]
       : []
     const endings = Array.isArray(value.endings)
       ? value.endings.filter(isEndingRecord).slice(0, MAX_ENDING_RECORDS)
@@ -74,9 +79,9 @@ export function parseLegacy(raw: string | null): LegacyState {
       ? [...new Set(value.personalities.filter((tag): tag is PersonalityKey => PERSONALITY_KEYS.includes(tag as PersonalityKey)))]
       : []
     const keepsakes = Array.isArray(value.keepsakes)
-      ? [...new Set(value.keepsakes.filter((id) => KEEPSAKES.some((keepsake) => keepsake.id === id)))]
+      ? [...new Set(value.keepsakes.map(normalizeKeepsakeId).filter((id) => KEEPSAKES.some((keepsake) => keepsake.id === id)))]
       : []
-    return { version: 1, unlocked, endings, personalities, keepsakes }
+    return { version: 1, unlocked, endings, personalities, keepsakes, toys: normalizeToyRecords(value.toys) }
   } catch {
     return createEmptyLegacy()
   }

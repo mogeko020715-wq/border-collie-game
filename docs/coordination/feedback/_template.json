@@ -1,0 +1,11 @@
+{
+  "id": "external-2026-001",
+  "source": "external-test",
+  "type": "bug",
+  "title": "一句话说明问题或想法",
+  "content": "请写具体情况、复现步骤、期待结果，或未来玩法灵感。不要填写账号、密钥或个人隐私。",
+  "status": "new",
+  "owner": "待分配",
+  "relatedArea": "同住互动",
+  "createdAt": "2026-12-27T00:00:00+08:00"
+}

@@ -2,6 +2,17 @@ import { endingFor, growthGoalsFor, HOME_META, PERSONALITY_META } from './dog-st
 import type { GameState, HistoryEntry, PersonalityKey } from './dog-story'
 import type { LegacyState } from './dog-progress'
 
+export const PERSONALITY_ACCENTS: Record<PersonalityKey, string> = {
+  careful: '#687b83',
+  foodie: '#b38a3c',
+  smart: '#4d6f68',
+  playful: '#a26748',
+  attached: '#a45242',
+  social: '#4f7d73',
+  brave: '#536f56',
+  happy: '#b38a3c',
+}
+
 const PERSONALITY_ADJECTIVES: Record<PersonalityKey, string> = {
   careful: '谨慎细心',
   foodie: '爱吃快乐',
@@ -23,6 +34,12 @@ const HOME_QUOTES = {
   city: '梧桐里的车笛还会响，街角公园的朋友也还记得你。',
   country: '稻田边还是那阵风，田埂尽头总有主人在等你。',
   grassland: '风还是一样大，你已经能沿着小路跑在前面，再回头等主人。',
+}
+
+const HOME_QUOTES_WITHOUT_FRIENDS = {
+  city: '梧桐里的车笛还会响，你已经认得回家的那扇门。',
+  country: '稻田边还是那阵风，田埂尽头的家总是暖的。',
+  grassland: '风还是一样大，你已经能沿着小路跑回家。',
 }
 
 const PERSONALITY_EVENTS = new Set(['vaccine-boost', 'birthday', 'bath-adult'])
@@ -47,6 +64,7 @@ export function endingPresentationFor(game: GameState, legacy: LegacyState) {
     ? `你${adjectives.slice(0, 2).join('、')}。${ending.text}`
     : ending.text
   const keepsake = game.keepsakes[game.keepsakes.length - 1]
+  const homeQuotes = game.friends > 0 ? HOME_QUOTES : HOME_QUOTES_WITHOUT_FRIENDS
 
   return {
     ending,
@@ -54,7 +72,7 @@ export function endingPresentationFor(game: GameState, legacy: LegacyState) {
     summary,
     keywords,
     moments: selectMoments(game.history),
-    quote: `${HOME_QUOTES[game.home]}${keepsake ? ` 盒子里还收着${keepsake}，打开时总要去闻一闻。` : ''}`,
+    quote: `${homeQuotes[game.home]}${keepsake ? ` 盒子里还收着${keepsake}，打开时总要去闻一闻。` : ''}`,
     nextTitle: nextGoal ? '下次想完成的小事' : '今天先好好收好',
     nextText: nextGoal ? nextGoalText(nextGoal.id) : '这次想完成的小事，都做完了。',
   }
@@ -75,6 +93,9 @@ function selectMoments(history: HistoryEntry[]): EndingMoment[] {
   }
 
   add(history[0], '起点')
+  const finalEntry = history[history.length - 1]
+  const finalKind = finalEntry?.eventId === 'adult-two-years' ? '两岁纪念' : finalEntry?.eventId === 'adult-six-years' ? '六岁纪念' : '新章'
+  add(finalEntry, finalKind)
   add(history.find((entry) => entry.keepsake), '收藏')
   add(history.find((entry) => entry.eventId === 'outing' && (entry.choice.includes('好朋狗') || entry.choice.includes('招呼'))), '友情')
   add(history.find((entry) => PERSONALITY_EVENTS.has(entry.eventId)), '性格')

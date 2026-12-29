@@ -1,4 +1,40 @@
-import type { StoryEvent } from './dog-story'
+import type { GameState, StoryEvent } from './dog-story'
+import { canChainSkills, hasSkill, learnedSkillsFor } from './dog-skills'
+import type { SkillId } from './dog-skills'
+import { hasActivityPreference } from './dog-activity-text'
+
+const SKILL_ACTIONS: Record<SkillId, string> = {
+  handshake: '先伸出爪子',
+  wait: '先坐下等口令',
+  fetch: '把玩具叼回主人手里',
+  frisbee: '等主人抛出玩具，再起身接住',
+  recall: '听见名字先回头',
+}
+
+const SKILL_IMITATIONS: Record<SkillId, string> = {
+  handshake: '年轻小狗看了一会儿，也把爪子搭上来',
+  wait: '年轻小狗也跟着坐好',
+  fetch: '年轻小狗追着玩具跑出去，又回头找你',
+  frisbee: '年轻小狗跟着追了一小段',
+  recall: '年轻小狗也竖起耳朵看向主人',
+}
+
+function sharedToyResult(game: GameState) {
+  if (hasSkill(game, 'fetch')) return '你把现在最爱的玩具叼到盒子旁边，又按以前学过的样子等主人推回来。主人没有把现在的玩具收进去，先陪你玩了一轮，才继续整理。'
+  if (hasSkill(game, 'frisbee')) return '你把现在最爱的玩具放到脚边，又抬头等主人再抛一次。主人没有把玩具收进盒子，先陪你完成一次接盘，才把盒子盖好。'
+  return '你把现在最爱的玩具放到盒子旁边，又抬头看主人。主人没有把现在的玩具收进去，又推回你脚边，让你接着玩。'
+}
+
+function guideYoungerResult(game: GameState) {
+  const skills = learnedSkillsFor(game)
+  if (skills.length === 0) return '你慢慢坐下，又慢慢站起，那只小狗跟着做了一遍。主人把两块肉干分别放在你们面前，你先低头吃自己的，没有去抢旁边那一份。'
+  if (canChainSkills(game)) {
+    const [first, second] = skills.slice(-2)
+    return `你${SKILL_ACTIONS[first.id]}，随后${SKILL_ACTIONS[second.id]}。${SKILL_IMITATIONS[second.id]}。主人把肉干分成两份，你们各自吃完自己那一份。`
+  }
+  const latest = skills[skills.length - 1]
+  return `你${SKILL_ACTIONS[latest.id]}。${SKILL_IMITATIONS[latest.id]}。主人把两块肉干分别放在你们面前，你先低头吃自己的，没有去抢旁边那一份。`
+}
 
 export const MATURE_CORE_EVENTS: StoryEvent[] = [
   {
@@ -132,8 +168,12 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
   {
     id: 'adult-home-rearranged', age: 52, kicker: '四岁后的新变化', icon: 'home', pool: 'core', season: '全年', tags: ['成年', '家庭变化', '适应'], softLinks: ['home-arrival'],
     title: () => '家里的味道，换了个位置',
-    paragraphs: () => [
-      '今天主人挪了桌子，又换了一张更软的地毯。你的窝从墙角挪到了离窗户更近的地方，水碗也换到了地毯边。那些熟悉的味道没有不见，只是换了一个地方。',
+    paragraphs: (game) => [
+      hasActivityPreference(game, 'cat-approach-space')
+        ? '今天主人挪了桌子，又换了一张更软的地毯。你的窝被挪到离窗户更近的地方，猫伙伴也把窗台边让出一小块。你跳上去时，它往旁边看了一眼，没有躲。'
+        : hasActivityPreference(game, 'cat-approach-high-place')
+          ? '今天主人挪了桌子，又换了一张更软的地毯。你的窝被挪到离窗户更近的地方，猫伙伴仍蹲在老位置看你们。主人把窝放下后，特意给它留了一条回高处的路。'
+          : '今天主人挪了桌子，又换了一张更软的地毯。你的窝从墙角挪到了离窗户更近的地方，水碗也换到了地毯边。那些熟悉的味道没有不见，只是换了一个地方。',
       '你站在门口闻了一会儿。桌子腿还是原来的，主人的毛巾也在，只是你现在要绕另一条路去吃饭。你决定先检查一下这条新路线。',
     ],
     choices: () => [
@@ -175,7 +215,7 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
     choices: () => [
       {
         id: 'show', label: '把现在的玩具叼来', hint: '旧的收好，新的也给你看', icon: 'gift', effect: { mood: 8, bond: 7 },
-        result: '你把现在最爱的玩具放到盒子旁边，又抬头看主人。主人没有把现在的玩具收进去，又推回你脚边，让你接着玩。',
+        result: sharedToyResult,
       },
       {
         id: 'stay', label: '陪主人慢慢整理', hint: '我不急，主人也不用急', icon: 'heart', effect: { bond: 9, wit: 4 },
@@ -186,14 +226,18 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
   {
     id: 'adult-guide-younger', age: 64, kicker: '可靠的大狗', icon: 'paw', pool: 'core', season: '全年', tags: ['成年', '伙伴', '引导'], softLinks: ['adult-old-friend', 'sheepdog-mentor'],
     title: () => '那只小狗，也在看我怎么做',
-    paragraphs: () => [
-      '邻居带回来一只年轻小狗。它对门口的每一步都很好奇，爪子总比别人快半拍。你坐在旁边看了一会儿，忽然发现它正在学你：你坐下，它也坐下；你回头，它也回头。',
+    paragraphs: (game) => [
+      hasActivityPreference(game, 'name-wait-patience')
+        ? '邻居带回来一只年轻小狗。它对门口的每一步都很好奇，爪子总比别人快半拍。你没有急着带它走，先坐好，等它看清你的动作。'
+        : hasActivityPreference(game, 'name-wait-self-occupation')
+          ? '邻居带回来一只年轻小狗。它迟迟不肯靠近，你把玩具推到离它不远的地方，让它先有事做，自己则趴在一旁等。'
+          : '邻居带回来一只年轻小狗。它对门口的每一步都很好奇，爪子总比别人快半拍。你坐在旁边看了一会儿，忽然发现它正在学你：你坐下，它也坐下；你回头，它也回头。',
       '主人把牵引绳放松一点，让那只小狗自己决定靠近多少。你趴低一点，把鼻尖留在它能够到的地方。',
     ],
     choices: () => [
       {
         id: 'show', label: '慢慢做给它看', hint: '先坐下，再等一等', icon: 'check', effect: { wit: 8, social: 6 },
-        result: '你慢慢坐下，又慢慢站起，那只小狗跟着做了一遍。主人把两块肉干分别放在你们面前，你先低头吃自己的，没有去抢旁边那一份。',
+        result: guideYoungerResult,
       },
       {
         id: 'wait', label: '等它自己靠近', hint: '不催它，熟悉需要一点时间', icon: 'heart', effect: { bond: 7, mood: 5, social: 4 },
@@ -204,8 +248,16 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
   {
     id: 'adult-longtime-magic', age: 68, kicker: '长期生活默契', icon: 'heart', pool: 'core', season: '全年', tags: ['成年', '主人', '默契'], softLinks: ['adult-daily-rhythm', 'leash-adult'],
     title: () => '主人一个眼神，我就知道了',
-    paragraphs: () => [
-      '主人先看了一眼牵引绳，又回头看你，什么也没说。你已经从软垫上站起来，抖了抖毛。你知道这不是立刻冲出门的意思，还要等主人把水杯装好。',
+    paragraphs: (game) => [
+      hasActivityPreference(game, 'owner-touch-chin')
+        ? '主人先看了一眼牵引绳，又回头看你。等你走近时，他先把手停在你下巴底下，轻轻挠了两下，再去拿水杯。'
+        : hasActivityPreference(game, 'owner-touch-ear')
+          ? '主人先看了一眼牵引绳，又回头看你。等你走近时，他先把手绕到你耳后，轻轻挠了两下，又停下来等你的反应。'
+          : hasActivityPreference(game, 'owner-touch-back')
+            ? '主人先看了一眼牵引绳，又回头看你。等你走近时，他把手放在你背上，顺着毛慢慢往下抚，不再一上来就乱揉。'
+            : hasActivityPreference(game, 'owner-touch-stop')
+              ? '主人抬手要摸你，你转头避开，他便收回手，把水碗推近了一点。等你重新靠过去，他才起身拿牵引绳。'
+              : '主人先看了一眼牵引绳，又回头看你，什么也没说。你已经从软垫上站起来，抖了抖毛。你知道这不是立刻冲出门的意思，还要等主人把水杯装好。',
       '这些小事练了许多年。主人找钥匙时，你会等；主人坐下来时，你也会先看看他的脸。今天你们没有急着赶时间。',
     ],
     choices: () => [
@@ -223,7 +275,7 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
     id: 'adult-six-years', age: 72, kicker: '六岁纪念', icon: 'birthday', pool: 'core', season: '全年', tags: ['成年', '六岁', '纪念'], softLinks: ['adult-two-years', 'adult-shared-years'],
     title: () => '六岁的我，还是主人的小狗',
     paragraphs: (game) => [
-      `今天是你的六岁生日。主人把旧盒子放到你鼻子旁边，${game.keepsakes.length > 0 ? `里面有${game.keepsakes.at(-1)}，还有几张这些年的照片。` : '里面没有特意留下的物件，只有几张这些年的照片。'}你闻了一下，又抬头看主人。`,
+      `今天是你的六岁生日。主人把旧盒子放到你鼻子旁边，${game.keepsakes.length > 0 ? `里面有${game.keepsakes[game.keepsakes.length - 1]}，还有几张这些年的照片。` : '里面没有特意留下的物件，只有几张这些年的照片。'}你闻了一下，又抬头看主人。`,
       '主人叫了你的名字，声音和许多年前一样。桌上有给你的肉干，门外的风也在等你。你没有急着选，先走过去，把脑袋放进主人手心。',
     ],
     choices: () => [

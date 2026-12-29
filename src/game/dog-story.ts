@@ -3,12 +3,26 @@ import { DRAFTED_GENERAL_EVENTS } from './dog-drafted-general'
 import { DRAFTED_REGION_EVENTS } from './dog-drafted-regions'
 import { DRAFTED_HOUSEHOLD_EVENTS } from './dog-drafted-household'
 import { DRAFTED_ADULT_EVENTS } from './dog-drafted-adult'
-import { keepsakeForChoice } from './dog-keepsakes'
+import { keepsakeForChoice, normalizeKeepsakeId } from './dog-keepsakes'
 import { INBOX_ADULT_EVENTS, INBOX_RANDOM_EVENTS } from './dog-inbox-events'
 import { SHORT_CORE_EVENTS, SHORT_RANDOM_EVENTS } from './dog-short-stories'
 import { MATURE_CORE_EVENTS } from './dog-mature-years'
-import { achievementForId, growthStageForAge } from './dog-growth'
-import { DEMO_RANDOM_EVENT_IDS, EDITION_RULES, IS_DEMO } from './edition'
+import { RELATIONSHIP_CORE_EVENTS } from './dog-relationship-events'
+import { NEW_SCENE_EVENTS } from './dog-new-scenes'
+import { SECOND_SCENE_EVENTS } from './dog-second-scenes'
+import { achievementForId, displayAchievementIdsFor, growthStageForAge, ACHIEVEMENT_KEEPSAKE_IDS } from './dog-growth'
+import { avatarFrameForId } from './dog-avatar-frames'
+import type { AvatarFrameId } from './dog-avatar-frames'
+import { DEMO_RANDOM_EVENT_IDS, DEMO_REQUIRED_EVENT_IDS, DEMO_ROTATION_SLOTS, DEMO_RANDOM_EVENTS_PER_LIFE, EDITION_RULES, IS_DEMO } from './edition'
+import { advanceStatGrowth, applyAgeMastery, createInitialStatGrowth, normalizeStatGrowth } from './dog-stat-growth'
+import type { StatGrowthState } from './dog-stat-growth'
+import { addToyToCollection, mergeToyCollections, normalizeToyRecords, toyDefinitionFor, toyForKeepsake, toysFromGameHistory } from './dog-toys'
+import type { ToyRecord } from './dog-toys'
+import { normalizeCompanionInteractions } from './dog-companion-interactions'
+import type { CompanionInteraction } from './dog-companion-interactions'
+import { activityEventForIdentity, guaranteeActivityEvent, normalizeCompanionMemories, normalizeCompanionPreferences, normalizeLastCompanionActivity } from './dog-activity-data'
+import type { CompanionMemory, CompanionPreference, LastCompanionActivity } from './dog-activity-data'
+import { householdCompanionsFor } from './dog-companions'
 
 export type HomeKey = 'city' | 'country' | 'grassland'
 export type StatKey = 'health' | 'mood' | 'bond' | 'wit' | 'courage' | 'mischief' | 'social'
@@ -30,6 +44,9 @@ export interface EventCondition {
   hasCatCompanion?: boolean
   onlyPet?: boolean
   birthPositions?: BirthPosition[]
+  requiredEvents?: string[]
+  requiredChoices?: { eventId: string; choice: string }[]
+  requiredToys?: string[]
 }
 
 export interface StoryChoice {
@@ -80,6 +97,7 @@ export interface GameState {
   home: HomeKey
   sex: SexKey
   coat: CoatKey
+  avatarFrameId?: AvatarFrameId
   birthOrder: number
   litterSize: number
   householdDogs: number
@@ -88,9 +106,17 @@ export interface GameState {
   eventIndex: number
   phase: GamePhase
   stats: Stats
+  statGrowth: StatGrowthState
+  growthAge: number
   friends: number
   deck: string[]
   keepsakes: string[]
+  toys: ToyRecord[]
+  favoriteToyId?: string
+  companionInteractions: CompanionInteraction[]
+  companionPreferences: CompanionPreference[]
+  companionMemories: CompanionMemory[]
+  lastCompanionActivity?: LastCompanionActivity
   personalityTags: PersonalityKey[]
   achievements: string[]
   unlocked: string[]
@@ -231,6 +257,25 @@ function birthParagraphs(game: GameState): [string, string] {
   return versions[game.home]
 }
 
+function livingSecondParagraph(game: GameState) {
+  if (IS_DEMO) {
+    return game.litterTogether
+      ? '同窝伙伴们就在旁边的窝里。你哼一声，旁边也哼一声。行吧，那就一起等。'
+      : game.householdDogs > 1
+        ? '家里的狗伙伴趴在不远处陪你。它们未必和你同窝，却已经知道怎样度过看不到主人的漫长白天。'
+        : game.householdCats > 0
+          ? '家里没有狗伙伴，不过猫伙伴正蹲在高处看你。它不太想讨论心事，但至少这间屋子里还有另一位毛茸茸的住客。'
+          : '家里没有其他宠物。你把爪子搭在门边，听着门锁，猜它什么时候会再响。'
+  }
+  return game.litterTogether
+    ? '主人去巡场了。旁边的窝哼了一声，你也哼一声，大家又各自趴好。'
+    : game.householdDogs > 1
+      ? '狗伙伴把下巴搁在前爪上。门一响，你们同时抬头；脚步远了，又一起趴下。'
+      : game.householdCats > 0
+        ? '猫伙伴从柜顶跳下来，在门口闻了闻，又回去睡觉。你把爪子收拢，等下一声门锁。'
+        : '门外脚步来了又走。你把耳朵贴在门边，等那把熟悉的钥匙响起来。'
+}
+
 export const STORY_EVENTS: StoryEvent[] = [
   {
     id: 'birth',
@@ -297,13 +342,7 @@ export const STORY_EVENTS: StoryEvent[] = [
       game.home === 'city'
         ? '主人上班前，把你安顿进铺着软垫的围栏笼。里面有水、玩具和一条有家人味道的毛巾，可你还是想跟出门。'
         : '你白天被拴在门口阴凉处的安全绳上，能看见院落和来往的人。绳子长度刚好够到水盆与软垫，却够不到外面那条神秘小路。',
-      game.litterTogether
-        ? '同窝伙伴们就在旁边的窝里。你哼一声，旁边也哼一声。行吧，那就一起等。'
-        : game.householdDogs > 1
-          ? '家里的狗伙伴趴在不远处陪你。它们未必和你同窝，却已经知道怎样度过看不到主人的漫长白天。'
-          : game.householdCats > 0
-            ? '家里没有狗伙伴，不过猫伙伴正蹲在高处看你。它不太想讨论心事，但至少这间屋子里还有另一位毛茸茸的住客。'
-            : '家里没有其他宠物。你把爪子搭在门边，听着门锁，猜它什么时候会再响。',
+      livingSecondParagraph(game),
     ],
     choices: () => [
       {
@@ -368,7 +407,7 @@ export const STORY_EVENTS: StoryEvent[] = [
     choices: (game) => {
       if (game.home === 'city') return [
         {
-          id: 'chase', label: '追上去看看', hint: '牧羊犬的DNA动了', icon: 'wind',
+          id: 'chase', label: '追上去看看', hint: '这东西，必须管一管', icon: 'wind',
           effect: { courage: 8, mischief: 9, mood: 5, health: -3 },
           result: '你刚迈开腿就被牵引绳轻轻带回现实。主人蹲下来，把你两条前腿都检查了一遍，又把牵引绳收短。你仍恋恋不舍：下次，下次一定追上。',
         },
@@ -586,9 +625,9 @@ function gameOnlyEscapeText() {
   return '你研究了门扣和绳结，成功把脑袋探出去，却被肩膀卡住。主人回来解救时，你还一脸镇定，仿佛这一切都在计划之中。'
 }
 
-const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS, ...SHORT_RANDOM_EVENTS]
-export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...SHORT_CORE_EVENTS, ...MATURE_CORE_EVENTS, ...ALL_RANDOM_EVENTS]
-export const EDITION_EVENTS = IS_DEMO ? ALL_EVENTS.filter((event) => event.age <= EDITION_RULES.demo.maxAge && !SHORT_CORE_EVENTS.includes(event) && !SHORT_RANDOM_EVENTS.includes(event)) : ALL_EVENTS
+const ALL_RANDOM_EVENTS = [...RANDOM_EVENTS, ...DRAFTED_GENERAL_EVENTS, ...DRAFTED_REGION_EVENTS, ...DRAFTED_HOUSEHOLD_EVENTS, ...INBOX_RANDOM_EVENTS, ...SHORT_RANDOM_EVENTS, ...NEW_SCENE_EVENTS, ...SECOND_SCENE_EVENTS]
+export const ALL_EVENTS = [...STORY_EVENTS, ...ADULT_EVENTS, ...DRAFTED_ADULT_EVENTS, ...INBOX_ADULT_EVENTS, ...SHORT_CORE_EVENTS, ...MATURE_CORE_EVENTS, ...RELATIONSHIP_CORE_EVENTS, ...ALL_RANDOM_EVENTS]
+export const EDITION_EVENTS = IS_DEMO ? ALL_EVENTS.filter((event) => event.age <= EDITION_RULES.demo.maxAge && !SHORT_CORE_EVENTS.includes(event) && !SHORT_RANDOM_EVENTS.includes(event) && !NEW_SCENE_EVENTS.includes(event) && !SECOND_SCENE_EVENTS.includes(event)) : ALL_EVENTS
 const RANDOM_EVENTS_PER_LIFE = 6
 const REQUIRED_CHILDHOOD_IDS = new Set(['birth', 'vaccine', 'vaccine-boost', 'outing', 'training', 'birthday'])
 const REQUIRED_LIFE_EVENTS = [
@@ -598,10 +637,11 @@ const REQUIRED_LIFE_EVENTS = [
   ...DRAFTED_ADULT_EVENTS,
   ...INBOX_ADULT_EVENTS,
   ...(IS_DEMO ? [] : MATURE_CORE_EVENTS),
+  ...(IS_DEMO ? [] : RELATIONSHIP_CORE_EVENTS),
 ]
 const CHILDHOOD_ROTATION_EVENTS = STORY_EVENTS.filter((event) => !REQUIRED_CHILDHOOD_IDS.has(event.id))
 
-export type EventIdentity = Pick<GameState, 'home' | 'sex' | 'coat' | 'litterTogether' | 'householdDogs' | 'householdCats' | 'birthOrder' | 'litterSize'>
+export type EventIdentity = Pick<GameState, 'home' | 'sex' | 'coat' | 'litterTogether' | 'householdDogs' | 'householdCats' | 'birthOrder' | 'litterSize'> & Partial<Pick<GameState, 'history' | 'toys'>>
 
 export function birthPositionFor(game: Pick<GameState, 'birthOrder' | 'litterSize'>): BirthPosition {
   if (game.birthOrder === 1) return 'first'
@@ -609,7 +649,7 @@ export function birthPositionFor(game: Pick<GameState, 'birthOrder' | 'litterSiz
   return 'middle'
 }
 
-export function matchesEventCondition(condition: EventCondition | undefined, game: EventIdentity): boolean {
+export function matchesEventCondition(condition: EventCondition | undefined, game: EventIdentity, checkHistory = false): boolean {
   if (!condition) return true
   if (condition.homes && !condition.homes.includes(game.home)) return false
   if (condition.hasDogCompanion !== undefined && condition.hasDogCompanion !== (game.householdDogs > 1)) return false
@@ -619,6 +659,9 @@ export function matchesEventCondition(condition: EventCondition | undefined, gam
   if (condition.hasCatCompanion !== undefined && condition.hasCatCompanion !== (game.householdCats > 0)) return false
   if (condition.onlyPet !== undefined && condition.onlyPet !== (game.householdDogs + game.householdCats === 1)) return false
   if (condition.birthPositions && !condition.birthPositions.includes(birthPositionFor(game))) return false
+  if (checkHistory && condition.requiredEvents?.some((eventId) => !game.history?.some((entry) => entry.eventId === eventId))) return false
+  if (checkHistory && condition.requiredChoices?.some((required) => !game.history?.some((entry) => entry.eventId === required.eventId && entry.choice === required.choice))) return false
+  if (checkHistory && condition.requiredToys?.some((toyId) => !game.toys?.some((toy) => toy.toyId === toyId))) return false
   return true
 }
 
@@ -646,22 +689,34 @@ export function buildDeck(
   identity: EventIdentity,
   randomEvents: StoryEvent[] = ALL_RANDOM_EVENTS,
   coreEvents: StoryEvent[] = REQUIRED_LIFE_EVENTS,
-  randomCount = RANDOM_EVENTS_PER_LIFE,
+  randomCount = IS_DEMO ? DEMO_RANDOM_EVENTS_PER_LIFE : RANDOM_EVENTS_PER_LIFE,
   seenEventIds: ReadonlySet<string> = new Set(),
 ) {
-  const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity) && (!IS_DEMO || !SHORT_CORE_EVENTS.some((fullEvent) => fullEvent.id === event.id)))
+  const core = coreEvents.filter((event) => matchesEventCondition(event.condition, identity) && (!IS_DEMO || DEMO_REQUIRED_EVENT_IDS.some((id) => id === event.id)))
   const coreIds = new Set(core.map((event) => event.id))
-  const rotationPool = CHILDHOOD_ROTATION_EVENTS.filter((event) => matchesEventCondition(event.condition, identity) && !coreIds.has(event.id))
   const rotation: StoryEvent[] = []
-  while (rotation.length < 2 && rotationPool.length > 0) {
-    const selected = selectWeightedEvent(rotationPool, [...core, ...rotation], seenEventIds)
-    rotation.push(rotationPool.splice(rotationPool.indexOf(selected), 1)[0])
+  if (IS_DEMO) {
+    for (const slot of DEMO_ROTATION_SLOTS) {
+      const candidates = ALL_EVENTS.filter((event) => slot.eventIds.includes(event.id) && event.age >= slot.minAge && event.age <= slot.maxAge && matchesEventCondition(event.condition, identity) && !coreIds.has(event.id))
+      for (let index = 0; index < slot.count && candidates.length > 0; index += 1) {
+        const selected = selectWeightedEvent(candidates, [...core, ...rotation], seenEventIds)
+        rotation.push(candidates.splice(candidates.indexOf(selected), 1)[0])
+      }
+    }
+  } else {
+    const rotationPool = CHILDHOOD_ROTATION_EVENTS.filter((event) => matchesEventCondition(event.condition, identity) && !coreIds.has(event.id))
+    while (rotation.length < 2 && rotationPool.length > 0) {
+      const selected = selectWeightedEvent(rotationPool, [...core, ...rotation], seenEventIds)
+      rotation.push(rotationPool.splice(rotationPool.indexOf(selected), 1)[0])
+    }
   }
 
   const opening = [...core, ...rotation]
   const openingIds = new Set(opening.map((event) => event.id))
   const usedMutexGroups = new Set(opening.map((event) => event.mutexGroup).filter((group): group is string => Boolean(group)))
-  const pool = randomEvents.filter((event) => !event.chainOnly && matchesEventCondition(event.condition, identity) && !openingIds.has(event.id) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
+  const activityEvent = IS_DEMO ? undefined : activityEventForIdentity(identity, randomEvents)
+  const randomDrawEvents = activityEvent ? randomEvents.filter((event) => event.id !== activityEvent.id) : randomEvents
+  const pool = randomDrawEvents.filter((event) => !event.chainOnly && matchesEventCondition(event.condition, identity) && !openingIds.has(event.id) && (!event.mutexGroup || !usedMutexGroups.has(event.mutexGroup)))
   const drawn: StoryEvent[] = []
 
   const drawFrom = (candidates: StoryEvent[]) => {
@@ -676,12 +731,12 @@ export function buildDeck(
       }
     }
     if (selected.followUpId) {
-      const followUp = randomEvents.find((event) => event.id === selected.followUpId && event.chainOnly && matchesEventCondition(event.condition, identity))
+      const followUp = randomDrawEvents.find((event) => event.id === selected.followUpId && event.chainOnly && matchesEventCondition(event.condition, identity))
       if (followUp && !openingIds.has(followUp.id) && !drawn.some((event) => event.id === followUp.id)) drawn.push(followUp)
     }
   }
 
-  if (randomCount === RANDOM_EVENTS_PER_LIFE) {
+  if (!IS_DEMO && randomCount === RANDOM_EVENTS_PER_LIFE) {
     const ageSlots = [
       { minAge: 0, maxAge: 6, count: 3 },
       { minAge: 7, maxAge: 12, count: 2 },
@@ -693,9 +748,20 @@ export function buildDeck(
       }
     }
   }
+  if (IS_DEMO && randomCount === DEMO_RANDOM_EVENTS_PER_LIFE) {
+    const ageSlots = [
+      { minAge: 0, maxAge: 6, count: 4 },
+      { minAge: 7, maxAge: 12, count: 3 },
+    ]
+    for (const slot of ageSlots) {
+      for (let index = 0; index < slot.count; index += 1) {
+        drawFrom(pool.filter((event) => event.age >= slot.minAge && event.age <= slot.maxAge))
+      }
+    }
+  }
   while (drawn.length < randomCount && pool.length > 0) drawFrom(pool)
 
-  const deck = [...opening, ...drawn]
+  const deck = (IS_DEMO ? [...opening, ...drawn] : guaranteeActivityEvent([...opening, ...drawn], identity, randomEvents))
     .sort((left, right) => left.age - right.age)
     .map((event) => event.id)
   if (IS_DEMO && deck.some((id) => (ALL_EVENTS.find((event) => event.id === id)?.age ?? 0) > EDITION_RULES.demo.maxAge)) {
@@ -719,13 +785,25 @@ export function validateStoryEvents(events: StoryEvent[] = ALL_EVENTS) {
     if (event.followUpId) {
       if (event.followUpId === event.id) errors.push(`${event.id}：后续章不能关联自身`)
       const followUp = events.find((candidate) => candidate.id === event.followUpId)
-      if (!followUp) errors.push(`${event.id}：关联了不存在的后续章 ${event.followUpId}`)
-      else if (!followUp.chainOnly) errors.push(`${event.id}：后续章 ${followUp.id} 必须标记为仅随前章出现`)
-      else if (followUp.age < event.age) errors.push(`${event.id}：后续章不能早于前章`)
+      if (!followUp) {
+        if (!IS_DEMO) errors.push(`${event.id}：关联了不存在的后续章 ${event.followUpId}`)
+      } else {
+        if (!followUp.chainOnly) errors.push(`${event.id}：后续章 ${followUp.id} 必须标记为仅随前章出现`)
+        else if (followUp.age < event.age) errors.push(`${event.id}：后续章 ${followUp.id} 不能早于前章`)
+      }
+    }
+    for (const requiredEventId of event.condition?.requiredEvents ?? []) {
+      if (!ids.has(requiredEventId)) errors.push(`${event.id}：需要不存在的经历 ${requiredEventId}`)
+    }
+    for (const required of event.condition?.requiredChoices ?? []) {
+      if (!ids.has(required.eventId)) errors.push(`${event.id}：需要不存在的事件 ${required.eventId}`)
+    }
+    for (const toyId of event.condition?.requiredToys ?? []) {
+      if (!toyDefinitionFor(toyId)) errors.push(`${event.id}：需要不存在的玩具 ${toyId}`)
     }
     for (const linkedId of event.softLinks ?? []) {
       if (linkedId === event.id) errors.push(`${event.id}：不能关联自身`)
-      else if (!ids.has(linkedId)) errors.push(`${event.id}：关联了不存在的 ${linkedId}`)
+      else if (!ids.has(linkedId) && !IS_DEMO) errors.push(`${event.id}：关联了不存在的 ${linkedId}`)
     }
   }
   return errors
@@ -788,7 +866,7 @@ export function createNewGame(options: { seenEventIds?: string[]; preferredHome?
     { home, sex, coat, litterTogether, householdDogs, householdCats, birthOrder, litterSize },
     randomEvents,
     REQUIRED_LIFE_EVENTS,
-    RANDOM_EVENTS_PER_LIFE,
+    IS_DEMO ? DEMO_RANDOM_EVENTS_PER_LIFE : RANDOM_EVENTS_PER_LIFE,
     new Set(options.seenEventIds ?? []),
   )
   return {
@@ -807,9 +885,15 @@ export function createNewGame(options: { seenEventIds?: string[]; preferredHome?
     eventIndex: 0,
     phase: 'naming',
     stats: { ...INITIAL_STATS },
+    statGrowth: createInitialStatGrowth(INITIAL_STATS),
+    growthAge: 1,
     friends: 0,
     deck,
     keepsakes: [],
+    toys: [],
+    companionInteractions: [],
+    companionPreferences: [],
+    companionMemories: [],
     personalityTags: [],
     achievements: [],
     unlocked: [deck[0]],
@@ -886,6 +970,14 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
   const friends = game.friends + (choice.friends ?? 0)
   const keepsake = choice.keepsake ?? keepsakeForChoice(event.id, choice.id)
   const lastPersonality = formedPersonality({ ...game, stats, friends }, event.id, choice.id)
+  const toy = keepsake ? toyForKeepsake(keepsake) : undefined
+  const toys = toy ? addToyToCollection(game.toys, toy.id, 'familiar', {
+    kind: 'story',
+    lifeId: game.lifeId,
+    eventId: event.id,
+    choice: choice.label,
+    age: event.age,
+  }) : game.toys
 
   const nextGame: GameState = {
     ...game,
@@ -893,6 +985,8 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
     stats,
     friends,
     keepsakes: keepsake ? [...new Set([...game.keepsakes, keepsake])] : game.keepsakes,
+    toys,
+    companionInteractions: game.companionInteractions,
     personalityTags: lastPersonality ? [...game.personalityTags, lastPersonality] : game.personalityTags,
     achievements: game.achievements,
     history: [...game.history, {
@@ -910,17 +1004,21 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
     lastKeepsake: keepsake,
     lastPersonality,
     lastAchievement: undefined,
+    lastCompanionActivity: undefined,
   }
   if (IS_DEMO) return nextGame
 
-  const achievement = growthStageForAge(event.age).achievement
-  const goals = growthGoalsFor(nextGame)
-  if (nextGame.achievements.includes(achievement.id) || !goals.every((goal) => goal.complete)) return nextGame
-  return {
+  const grownGame: GameState = {
     ...nextGame,
-    achievements: [...nextGame.achievements, achievement.id],
-    keepsakes: [...new Set([...nextGame.keepsakes, achievement.keepsake])],
-    lastKeepsake: keepsake ?? achievement.keepsake,
+    statGrowth: advanceStatGrowth(game.statGrowth, choice.effect),
+  }
+  const achievement = growthStageForAge(event.age).achievement
+  const goals = growthGoalsFor(grownGame)
+  if (grownGame.achievements.includes(achievement.id) || !goals.every((goal) => goal.complete)) return grownGame
+  return {
+    ...grownGame,
+    achievements: [...grownGame.achievements, achievement.id],
+    lastKeepsake: keepsake,
     lastAchievement: achievement.id,
   }
 }
@@ -928,13 +1026,27 @@ export function makeChoice(game: GameState, choiceId: string): GameState {
 export function continueStory(game: GameState): GameState {
   if (game.phase === 'intro') return { ...game, phase: 'story' }
   if (game.phase !== 'result') return game
-  if (game.eventIndex === game.deck.length - 1) return { ...game, phase: 'ending' }
+  const deck = [...game.deck]
   const eventIndex = game.eventIndex + 1
-  const nextEventId = game.deck[eventIndex]
+  let nextEventId = deck[eventIndex]
+  let nextEvent = ALL_EVENTS.find((event) => event.id === nextEventId)
+  while (nextEvent && !matchesEventCondition(nextEvent.condition, game, true)) {
+    deck.splice(eventIndex, 1)
+    nextEventId = deck[eventIndex]
+    nextEvent = ALL_EVENTS.find((event) => event.id === nextEventId)
+  }
+  if (!nextEvent || eventIndex >= deck.length) return { ...game, deck, phase: 'ending' }
+  const nextAge = nextEvent.age
+  const mastery = IS_DEMO
+    ? { stats: game.stats, delta: {} as Partial<Stats>, changed: false }
+    : applyAgeMastery(game.stats, game.statGrowth, game.growthAge, nextAge)
   return {
     ...game,
+    deck,
     eventIndex,
     phase: 'story',
+    stats: mastery.stats,
+    growthAge: nextAge,
     unlocked: [...new Set([...game.unlocked, nextEventId])],
     lastChoice: undefined,
     lastResult: undefined,
@@ -943,6 +1055,7 @@ export function continueStory(game: GameState): GameState {
     lastKeepsake: undefined,
     lastPersonality: undefined,
     lastAchievement: undefined,
+    lastCompanionActivity: undefined,
   }
 }
 
@@ -1082,7 +1195,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
     if (value.achievements !== undefined && (!Array.isArray(value.achievements) || !value.achievements.every((id) => typeof id === 'string' && achievementForId(id)))) return null
     if (!['naming', 'intro', 'story', 'result', 'ending'].includes(value.phase ?? '')) return null
     if (!Array.isArray(value.deck) || value.deck.length < 2 || new Set(value.deck).size !== value.deck.length) return null
-    if (!value.deck.every((id) => typeof id === 'string' && ALL_EVENTS.some((event) => event.id === id))) return null
+    if (!value.deck.every((id) => typeof id === 'string' && EDITION_EVENTS.some((event) => event.id === id))) return null
     if (!Number.isInteger(value.eventIndex) || (value.eventIndex ?? -1) < 0 || (value.eventIndex ?? Infinity) >= value.deck.length) return null
     if (!value.stats || typeof value.stats !== 'object') return null
     if (!Number.isFinite(value.friends) || (value.friends ?? -1) < 0) return null
@@ -1097,6 +1210,16 @@ export function parseSavedGame(raw: string | null): GameState | null {
       stats[key] = Math.max(0, Math.min(100, stat))
     }
 
+    const statGrowth = normalizeStatGrowth(value.statGrowth, stats)
+    if (!statGrowth) return null
+    const savedEventId = value.deck[value.eventIndex as number]
+    const savedAge = savedEventId ? ALL_EVENTS.find((event) => event.id === savedEventId)?.age ?? 1 : 1
+    const growthAge = Number.isInteger(value.growthAge) && (value.growthAge ?? -1) >= 0 && (value.growthAge ?? 0) <= EDITION_RULES.full.maxAge ? value.growthAge as number : savedAge
+    const lifeId = typeof value.lifeId === 'string' && value.lifeId ? value.lifeId : createLifeId()
+    const keepsakes = [...new Set(value.keepsakes.map(normalizeKeepsakeId).filter((keepsake) => !ACHIEVEMENT_KEEPSAKE_IDS.includes(keepsake)))]
+    const toys = mergeToyCollections(normalizeToyRecords(value.toys), toysFromGameHistory({ lifeId, keepsakes, history: value.history }))
+    const companionInteractions = normalizeCompanionInteractions(value.companionInteractions)
+
     const lastDelta: Partial<Stats> = {}
     if (value.lastDelta && typeof value.lastDelta === 'object') {
       for (const key of Object.keys(STAT_META) as StatKey[]) {
@@ -1105,14 +1228,27 @@ export function parseSavedGame(raw: string | null): GameState | null {
       }
     }
 
+    const savedCompanions = householdCompanionsFor({ ...value, lifeId } as GameState, true)
+    const normalizationContext = {
+      validEventIds: new Set(EDITION_EVENTS.map((event) => event.id)),
+      validPartnerIds: new Set(['owner', ...savedCompanions.map((companion) => companion.id)]),
+      validDogPartnerIds: new Set(savedCompanions.filter((companion) => companion.species === 'dog').map((companion) => companion.id)),
+      validCatPartnerIds: new Set(savedCompanions.filter((companion) => companion.species === 'cat').map((companion) => companion.id)),
+      currentEventId: savedEventId,
+    }
+
+    const avatarFrame = avatarFrameForId(value.avatarFrameId)
+    const avatarFrameId = avatarFrame && displayAchievementIdsFor(value as GameState).includes(avatarFrame.id) ? avatarFrame.id : undefined
+
     return {
       version: 3,
-      lifeId: typeof value.lifeId === 'string' && value.lifeId ? value.lifeId : createLifeId(),
+      lifeId,
       name: value.name,
       nameOptions: [...value.nameOptions],
       home: value.home as HomeKey,
       sex: value.sex as SexKey,
       coat: value.coat as CoatKey,
+      avatarFrameId,
       birthOrder: value.birthOrder as number,
       litterSize: value.litterSize as number,
       householdDogs: value.householdDogs as number,
@@ -1121,18 +1257,26 @@ export function parseSavedGame(raw: string | null): GameState | null {
       eventIndex: value.eventIndex as number,
       phase: value.phase as GamePhase,
       stats,
+      statGrowth,
+      growthAge,
       friends: Math.floor(value.friends as number),
       deck: [...value.deck],
-      keepsakes: [...new Set(value.keepsakes)],
+      keepsakes,
+      toys,
+      favoriteToyId: toys.some((toy) => toy.toyId === value.favoriteToyId) ? value.favoriteToyId : undefined,
+      companionInteractions,
+      companionPreferences: IS_DEMO ? [] : normalizeCompanionPreferences(value.companionPreferences, normalizationContext),
+      companionMemories: IS_DEMO ? [] : normalizeCompanionMemories(value.companionMemories, normalizationContext),
+      lastCompanionActivity: IS_DEMO ? undefined : normalizeLastCompanionActivity(value.lastCompanionActivity, normalizationContext),
       personalityTags: [...new Set(value.personalityTags)],
       achievements: value.achievements ? [...new Set(value.achievements)] : [],
-      unlocked: [...new Set(value.unlocked.filter((id) => ALL_EVENTS.some((event) => event.id === id)))],
+      unlocked: [...new Set(value.unlocked.filter((id) => EDITION_EVENTS.some((event) => event.id === id)))],
       history: value.history,
       lastChoice: typeof value.lastChoice === 'string' ? value.lastChoice : undefined,
       lastResult: typeof value.lastResult === 'string' ? value.lastResult : undefined,
       lastDelta,
       lastFriendsDelta: typeof value.lastFriendsDelta === 'number' && Number.isFinite(value.lastFriendsDelta) ? value.lastFriendsDelta : 0,
-      lastKeepsake: typeof value.lastKeepsake === 'string' ? value.lastKeepsake : undefined,
+      lastKeepsake: typeof value.lastKeepsake === 'string' && !ACHIEVEMENT_KEEPSAKE_IDS.includes(normalizeKeepsakeId(value.lastKeepsake)) ? normalizeKeepsakeId(value.lastKeepsake) : undefined,
       lastPersonality: value.lastPersonality && PERSONALITY_KEYS.includes(value.lastPersonality) ? value.lastPersonality : undefined,
       lastAchievement: typeof value.lastAchievement === 'string' && achievementForId(value.lastAchievement) ? value.lastAchievement : undefined,
     }
@@ -1144,7 +1288,7 @@ export function parseSavedGame(raw: string | null): GameState | null {
 function isHistoryEntry(value: unknown): value is HistoryEntry {
   if (!value || typeof value !== 'object') return false
   const entry = value as Partial<HistoryEntry>
-  return typeof entry.eventId === 'string' && ALL_EVENTS.some((event) => event.id === entry.eventId) &&
+  return typeof entry.eventId === 'string' && EDITION_EVENTS.some((event) => event.id === entry.eventId) &&
     typeof entry.age === 'number' && Number.isFinite(entry.age) &&
     typeof entry.title === 'string' && typeof entry.choice === 'string' && typeof entry.result === 'string' &&
     (entry.keepsake === undefined || typeof entry.keepsake === 'string')

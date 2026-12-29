@@ -1,20 +1,24 @@
 import { COAT_META } from '../game/dog-story'
 import type { CoatKey } from '../game/dog-story'
+import AvatarFrameArt from './game/AvatarFrameArt'
+import type { AvatarFrameId } from '../game/dog-avatar-frames'
 
 interface BorderColliePortraitProps {
   name: string
   coat?: CoatKey
   large?: boolean
+  frameId?: AvatarFrameId
 }
 
-export default function BorderColliePortrait({ name, coat = 'black-white', large = false }: BorderColliePortraitProps) {
+export default function BorderColliePortrait({ name, coat = 'black-white', large = false, frameId }: BorderColliePortraitProps) {
   const colors = COAT_META[coat]
   return (
-    <svg
+    <span className={`border-collie-avatar ${large ? 'is-large' : ''}`}>
+      <svg
       className={large ? 'border-collie-portrait is-large' : 'border-collie-portrait'}
       viewBox="0 0 120 120"
       role="img"
-      aria-label={`${COAT_META[coat].label}边牧${name}的手绘头像`}
+      aria-label={`${COAT_META[coat].label}边牧${name}的手绘头像${frameId ? '，佩戴成就头像框' : ''}`}
     >
       <circle cx="60" cy="60" r="58" fill="#e8eddf" />
       <path d="M11 76c16-12 27-8 37 2 13-18 38-22 61-9v39H11z" fill="#d6dfc9" />
@@ -38,5 +42,7 @@ export default function BorderColliePortrait({ name, coat = 'black-white', large
       <circle cx="86" cy="76" r="5" fill="#dca39a" opacity=".22" />
       <circle cx="60" cy="60" r="57" fill="none" stroke="#f9f6ed" strokeWidth="3" />
     </svg>
+      {frameId && <AvatarFrameArt frameId={frameId} />}
+    </span>
   )
 }

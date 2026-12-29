@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>剧情文本包审核台</title>
+  <style>
+    :root { --bg:#f4f0e7; --paper:#fffdf8; --ink:#25332b; --muted:#6f786f; --line:#d9ddd2; --green:#355c46; --soft:#e8efe6; --amber:#9a6a22; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; border:1px solid var(--line); background:var(--paper); color:var(--ink); border-radius:9px; padding:9px 13px; }
+    button.primary { background:var(--green); color:white; border-color:var(--green); }
+    button:disabled { opacity:.45; cursor:default; }
+    input,select,textarea { border:1px solid #cbd2c8; background:white; color:var(--ink); border-radius:8px; padding:9px 10px; }
+    textarea { width:100%; min-height:210px; resize:vertical; line-height:1.75; }
+    .shell { max-width:1540px; margin:auto; padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:14px; }
+    h1 { margin:0 0 7px; font-size:29px; }
+    h2 { margin:0; }
+    .muted { color:var(--muted); }
+    .small { font-size:12px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+    .notice,.filters { background:var(--paper); border:1px solid var(--line); border-radius:13px; padding:13px 16px; margin:12px 0; }
+    .filters { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .filters input { min-width:280px; flex:1; }
+    .layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:14px; align-items:start; }
+    .nav { background:var(--paper); border:1px solid var(--line); border-radius:13px; padding:10px; position:sticky; top:12px; }
+    .nav button { display:block; width:100%; text-align:left; margin:4px 0; border-color:transparent; }
+    .nav button.active { background:var(--soft); border-color:var(--green); }
+    .intro,.card { background:var(--paper); border:1px solid var(--line); border-radius:13px; padding:16px; margin-bottom:12px; }
+    .card summary { cursor:pointer; font-size:17px; font-weight:650; }
+    .card.changed summary::after { content:'已修改'; color:var(--amber); font-size:11px; margin-left:8px; }
+    .compare { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+    .compare h3 { font-size:13px; color:var(--muted); margin:0 0 6px; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.75; background:#f2f2ec; border-radius:8px; padding:12px; margin:0; font-family:inherit; }
+    .editor-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px; }
+    .empty { padding:36px; text-align:center; color:var(--muted); }
+    #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#25332b; color:white; border-radius:10px; padding:11px 18px; display:none; z-index:10; max-width:90vw; }
+    #toast.visible { display:block; }
+    @media (max-width:900px) {
+      .shell { padding:15px; }
+      header { flex-direction:column; }
+      .layout { grid-template-columns:1fr; }
+      .nav { position:static; display:flex; flex-wrap:wrap; gap:6px; }
+      .nav button { width:auto; margin:0; }
+      .compare { grid-template-columns:1fr; }
+      .filters input { min-width:180px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <h1>剧情文本包审核台</h1>
+        <div class="muted">按文本包与事件审核 · 原候选稿与人工修改稿对照 · 不改游戏源码</div>
+      </div>
+      <div class="actions">
+        <button id="downloadButton">下载当前 Markdown</button>
+        <button id="restoreAllButton">恢复全部原稿</button>
+        <button id="saveButton" class="primary">保存修改</button>
+      </div>
+    </header>
+    <div id="notice" class="notice" role="status">正在读取文本包……</div>
+    <div class="filters">
+      <label class="small muted">文本包 <select id="packSelect" aria-label="选择文本包"><option value="companion">同住互动</option><option value="adult">成年生活</option></select></label>
+      <input id="search" type="search" placeholder="搜索事件、outcome、正文或后续呼应" aria-label="搜索文本包">
+      <select id="changeFilter" aria-label="修改状态"><option value="">全部内容</option><option value="changed">只看已修改</option><option value="unchanged">只看未修改</option></select>
+      <span id="countText" class="small muted"></span>
+      <span id="dirtyText" class="small" hidden>有未保存修改</span>
+    </div>
+    <div class="layout">
+      <nav id="sectionNav" class="nav" aria-label="文本包章节"></nav>
+      <section id="content"></section>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+  <script id="packData" type="application/json">__PACK_DATA__</script>
+  <script>
+    const payload = JSON.parse(document.getElementById('packData').textContent)
+    const embeddedAt = '__GENERATED_AT__'
+    const PACKS = {
+      companion: { label:'同住互动', file:'companion-story-text-pack.md', required:['dog-tug-share','dog-tug-turn','dog-tug-rest','name-wait-patience','name-wait-self-occupation','cat-approach-space','cat-approach-high-place','owner-touch-chin','owner-touch-ear','owner-touch-back','owner-touch-stop'] },
+      adult: { label:'成年生活', file:'adult-story-text-pack.md', required:['adult-annual-check','adult-toothpaste-taste','adult-named-toy','city-training-ring-confidence','grassland-hold-space','grassland-shed-one','grassland-look-back','country-pruning-helper','adult-friend-pause','adult-off-duty-ball','city-park-bird-boundary','adult-scent-team','grassland-car-standby','adult-old-toy-new-game','grassland-teamwork','adult-comfort-toy-work'] }
+    }
+    let currentPack = new URLSearchParams(location.search).get('pack') === 'adult' ? 'adult' : 'companion'
+    document.getElementById('packSelect').value = currentPack
+    let baselineRaw = payload[currentPack].baseline
+    let currentRaw = payload[currentPack].current
+    let baselineSections = parseDocument(baselineRaw)
+    let sections = parseDocument(currentRaw)
+    let activeSection = 0
+    let dirty = false
+    let shared = false
+    let saving = false
+    const draftKey = () => 'companion-story-text-pack-editor-draft-v1-' + currentPack
+    const $ = id => document.getElementById(id)
+    const clone = value => JSON.parse(JSON.stringify(value))
+
+    function parseDocument(markdown) {
+      const result = [{ heading:'文档开头', intro:'', cards:[] }]
+      let section = result[0]
+      let card = null
+      const lines = markdown.split(/\r?\n/)
+      for (let lineIndex = 0; lineIndex < lines.length; lineIndex += 1) {
+        const line = lines[lineIndex]
+        const ending = lineIndex < lines.length - 1 ? '\n' : ''
+        if (line.startsWith('## ')) {
+          section = { heading:line.slice(3), intro:'', cards:[] }
+          result.push(section)
+          card = null
+        } else if (line.startsWith('### ')) {
+          card = { heading:line.slice(4), content:'' }
+          section.cards.push(card)
+        } else if (card) card.content += line + ending
+        else section.intro += line + ending
+      }
+      return result
+    }
+
+    function serialize(sections) {
+      return sections.map((section,index) => {
+        const cards = section.cards.map(card => '### ' + card.heading + '\n' + card.content).join('')
+        const heading = index === 0 && section.heading === '文档开头' ? '' : '## ' + section.heading + '\n'
+        return heading + section.intro + cards
+      }).join('')
+    }
+
+    function normalized(value) { return value.replace(/\s+/g,' ').trim() }
+    function changedContent(section,index) {
+      const baseline = baselineSections[section]
+      if (!baseline) return true
+      if (index === -1) return normalized(sections[section].intro) !== normalized(baseline.intro)
+      return !baseline.cards[index] || normalized(sections[section].cards[index].content) !== normalized(baseline.cards[index].content)
+    }
+
+    function toast(message) {
+      $('toast').textContent = message
+      $('toast').classList.add('visible')
+      clearTimeout(toast.timer)
+      toast.timer = setTimeout(() => $('toast').classList.remove('visible'),3200)
+    }
+
+    function setDirty(value) {
+      dirty = value
+      $('dirtyText').hidden = !value
+      if (value) {
+        clearTimeout(setDirty.timer)
+        setDirty.timer = setTimeout(() => {
+          try { localStorage.setItem(draftKey(),JSON.stringify({ updatedAt:new Date().toISOString(),raw:serialize(sections) })) } catch { /* 共享保存为主 */ }
+        },300)
+      }
+    }
+
+    function renderNav() {
+      const nav = $('sectionNav')
+      nav.replaceChildren()
+      sections.forEach((section,index) => {
+        const button = document.createElement('button')
+        button.textContent = section.heading.replace(/^\d+、/,'')
+        if (index === activeSection) button.classList.add('active')
+        button.addEventListener('click',() => { activeSection = index; renderNav(); renderContent() })
+        nav.append(button)
+      })
+    }
+
+    function matches(section,card) {
+      const query = $('search').value.trim().toLocaleLowerCase('zh-CN')
+      const filter = $('changeFilter').value
+      const text = card ? card.heading + '\n' + card.content : section.intro
+      const changed = card ? changedContent(activeSection,sections[activeSection].cards.indexOf(card)) : changedContent(activeSection,-1)
+      return (!query || text.toLocaleLowerCase('zh-CN').includes(query)) && (!filter || (filter === 'changed' && changed) || (filter === 'unchanged' && !changed))
+    }
+
+    function renderIntro(section) {
+      const wrapper = document.createElement('section')
+      wrapper.className = 'intro'
+      const title = document.createElement('h2')
+      title.textContent = '本节说明'
+      const compare = document.createElement('div')
+      compare.className = 'compare'
+      const left = document.createElement('div')
+      const originalHeading = document.createElement('h3')
+      originalHeading.textContent = '原候选稿'
+      const original = document.createElement('pre')
+      original.textContent = baselineSections[activeSection]?.intro || ''
+      left.append(originalHeading,original)
+      const right = document.createElement('div')
+      const editHeading = document.createElement('h3')
+      editHeading.textContent = '人工修改稿'
+      const textarea = document.createElement('textarea')
+      textarea.value = section.intro
+      textarea.setAttribute('aria-label','本节说明修改稿')
+      textarea.addEventListener('input',() => { section.intro = textarea.value; setDirty(true); meta.textContent = textarea.value.length + ' 字' })
+      const meta = document.createElement('div')
+      meta.className = 'editor-meta small muted'
+      meta.textContent = textarea.value.length + ' 字'
+      right.append(editHeading,textarea,meta)
+      compare.append(left,right)
+      wrapper.append(title,compare)
+      return wrapper
+    }
+
+    function renderCard(section,card,index) {
+      const details = document.createElement('details')
+      details.className = 'card' + (changedContent(activeSection,index) ? ' changed' : '')
+      details.open = true
+      const summary = document.createElement('summary')
+      summary.textContent = card.heading
+      const compare = document.createElement('div')
+      compare.className = 'compare'
+      const left = document.createElement('div')
+      const originalHeading = document.createElement('h3')
+      originalHeading.textContent = '原候选稿'
+      const original = document.createElement('pre')
+      original.textContent = baselineSections[activeSection]?.cards[index]?.content || '（新增内容，原候选稿为空）'
+      left.append(originalHeading,original)
+      const right = document.createElement('div')
+      const editHeading = document.createElement('h3')
+      editHeading.textContent = '人工修改稿'
+      const textarea = document.createElement('textarea')
+      textarea.value = card.content
+      textarea.setAttribute('aria-label',card.heading + '修改稿')
+      textarea.addEventListener('input',() => { card.content = textarea.value; setDirty(true); count.textContent = textarea.value.length + ' 字'; details.classList.toggle('changed',changedContent(activeSection,index)) })
+      const meta = document.createElement('div')
+      meta.className = 'editor-meta'
+      const count = document.createElement('span')
+      count.className = 'small muted'
+      count.textContent = textarea.value.length + ' 字'
+      const reset = document.createElement('button')
+      reset.textContent = '恢复本段'
+      reset.addEventListener('click',() => {
+        card.content = baselineSections[activeSection]?.cards[index]?.content ?? ''
+        setDirty(true); renderContent(); toast('本段已恢复原候选稿')
+      })
+      meta.append(count,reset)
+      right.append(editHeading,textarea,meta)
+      compare.append(left,right)
+      details.append(summary,compare)
+      return details
+    }
+
+    function renderContent() {
+      const container = $('content')
+      container.replaceChildren()
+      const section = sections[activeSection]
+      if (matches(section,null)) container.append(renderIntro(section))
+      section.cards.forEach((card,index) => { if (matches(section,card)) container.append(renderCard(section,card,index)) })
+      if (!container.children.length) {
+        const empty = document.createElement('div')
+        empty.className = 'empty'
+        empty.textContent = '当前筛选没有匹配内容。'
+        container.append(empty)
+      }
+      container.querySelectorAll('textarea').forEach(textarea => {
+        const fit = () => {
+          textarea.style.height = 'auto'
+          textarea.style.height = Math.max(210,textarea.scrollHeight + 2) + 'px'
+        }
+        textarea.addEventListener('input',fit)
+        fit()
+      })
+      const outcomes = PACKS[currentPack].required.filter(id => serialize(sections).includes(id))
+      $('countText').textContent = '共 ' + sections.length + ' 个章节 · ' + outcomes.length + ' / ' + PACKS[currentPack].required.length + (currentPack === 'adult' ? ' 个候选事件' : ' 个 outcome')
+    }
+
+    async function save() {
+      if (saving) return
+      saving = true
+      $('saveButton').disabled = true
+      $('packSelect').disabled = true
+      const markdown = serialize(sections)
+      const pack = currentPack
+      try {
+        if (shared) {
+          $('notice').textContent = '正在写入项目文本包……'
+          const response = await fetch('/api/story-text-pack?pack=' + pack,{ method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ pack, markdown }) })
+          const result = await response.json()
+          if (!response.ok) throw new Error(result.error || ('保存失败：' + response.status))
+          currentRaw = result.current
+          payload[pack].current = result.current
+          $('notice').textContent = '已写入 docs/tasks/' + PACKS[pack].file + '；剧情负责人可直接读取。'
+        } else {
+          currentRaw = markdown
+          localStorage.setItem(draftKey(),JSON.stringify({ updatedAt:new Date().toISOString(),raw:markdown }))
+          $('notice').textContent = '离线修改已保存在此浏览器，尚未写入项目文件；请下载 Markdown 交给剧情负责人。'
+        }
+        setDirty(false)
+        if (shared) localStorage.removeItem(draftKey())
+        toast(shared ? '修改已保存到项目文件' : '离线修改已保存在此浏览器，请下载 Markdown')
+      } catch (error) {
+        $('notice').textContent = '保存失败：' + error.message + '。修改尚未写入，请保留本页或下载 Markdown。'
+        toast('保存失败，请查看上方提示')
+      } finally {
+        saving = false
+        $('saveButton').disabled = false
+        $('packSelect').disabled = false
+      }
+    }
+
+    function download() {
+      const blob = new Blob([serialize(sections)],{type:'text/markdown;charset=utf-8'})
+      const url = URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      anchor.download = PACKS[currentPack].file
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url),1000)
+      toast('已下载当前 Markdown')
+    }
+
+    async function initialize() {
+      renderNav(); renderContent()
+      try {
+        const response = await fetch('/api/story-text-pack?pack=' + currentPack,{cache:'no-store'})
+        if (!response.ok) throw new Error('共享接口不可用')
+        const data = await response.json()
+        payload[currentPack] = data
+        baselineRaw = data.baseline
+        currentRaw = data.current
+        baselineSections = parseDocument(baselineRaw)
+        sections = parseDocument(currentRaw)
+        shared = true
+        $('notice').textContent = '项目共享已连接：保存会写入 docs/tasks/' + PACKS[currentPack].file + '，剧情负责人可直接读取。'
+        renderNav(); renderContent()
+      } catch {
+        shared = false
+        $('notice').textContent = '当前为离线审核：修改保存在当前浏览器，请下载 Markdown 交给剧情负责人。'
+      }
+      try {
+        const draft = JSON.parse(localStorage.getItem(draftKey()) || 'null')
+        if (draft?.raw && draft.updatedAt > embeddedAt && draft.raw !== serialize(sections) && window.confirm('发现较新的浏览器审核草稿，要恢复吗？')) {
+          sections = parseDocument(draft.raw)
+          setDirty(true); renderNav(); renderContent()
+        }
+      } catch { localStorage.removeItem(draftKey()) }
+    }
+
+    $('saveButton').addEventListener('click',save)
+    $('downloadButton').addEventListener('click',download)
+    $('restoreAllButton').addEventListener('click',() => {
+      if (!window.confirm('放弃当前全部修改并恢复原候选稿吗？')) return
+      sections = parseDocument(baselineRaw)
+      setDirty(false); localStorage.removeItem(draftKey()); renderNav(); renderContent(); toast('已恢复全部原候选稿')
+    })
+    $('packSelect').addEventListener('change',() => {
+      if (dirty && !window.confirm('切换文本包会放弃当前未保存修改，确定继续吗？')) {
+        $('packSelect').value = currentPack
+        return
+      }
+      currentPack = $('packSelect').value
+      baselineRaw = payload[currentPack].baseline
+      currentRaw = payload[currentPack].current
+      baselineSections = parseDocument(baselineRaw)
+      sections = parseDocument(currentRaw)
+      activeSection = 0
+      setDirty(false)
+      $('notice').textContent = shared ? '项目共享已连接：保存会写入 docs/tasks/' + PACKS[currentPack].file + '，剧情负责人可直接读取。' : '当前为离线审核，请下载 Markdown 交给剧情负责人。'
+      renderNav()
+      renderContent()
+    })
+    $('search').addEventListener('input',renderContent)
+    $('changeFilter').addEventListener('change',renderContent)
+    window.addEventListener('beforeunload',event => { if (dirty) { event.preventDefault(); event.returnValue = '' } })
+    window.addEventListener('keydown',event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); save() } })
+    initialize()
+  </script>
+</body>
+</html>

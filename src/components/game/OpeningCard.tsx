@@ -1,6 +1,8 @@
-import { Cat, ChevronRight, Dog, Heart } from 'lucide-react'
-import BorderColliePortrait from '../BorderColliePortrait'
-import { HOME_META } from '../../game/dog-story'
+import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import KeepsakeIllustration from './KeepsakeIllustration'
+import KeepsakePersonalityArt from './KeepsakePersonalityArt'
+import OpeningCompanions from './OpeningCompanions'
 import type { GameState } from '../../game/dog-story'
 import { householdCompanionsFor } from '../../game/dog-companions'
 
@@ -9,41 +11,64 @@ interface OpeningCardProps {
   onContinue: () => void
 }
 
+const HOME_COPY = {
+  city: '梧桐里的车笛远远响着。这个小窝，以后就是你的安心角落。',
+  country: '稻田边的风会吹进院子。这个小窝，以后就是你的安心角落。',
+  grassland: '风从草坡上吹过来。这个小窝，以后就是你的安心角落。',
+}
+
 export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
+  const [step, setStep] = useState(0)
   const companions = householdCompanionsFor(game)
+  const scenes = [
+    {
+      id: 'home',
+      kicker: '第一幕 · 新家',
+      title: `${game.name}，这里就是你的家了`,
+      text: game.litterTogether ? '旁边还是熟悉的伙伴。以后，我们还一起在这里长大。' : HOME_COPY[game.home],
+      action: companions.length > 0 ? '认识家里的伙伴' : '看看谁在等你',
+    },
+    {
+      id: 'family',
+      kicker: '第二幕 · 陪伴',
+      title: companions.length > 0 ? `家里还有${companions.length === 1 ? '一位' : '两位'}毛茸茸的住客` : '这一份陪伴，先都给你',
+      text: companions.length > 0 ? '先从名字认识吧。以后，还有很多时间慢慢熟悉。' : '家里暂时没有别的毛孩子。主人的怀抱和目光，会陪你熟悉这里。',
+      action: '一起开始成长',
+    },
+  ]
+  const scene = scenes[step]
+
+  const advance = () => {
+    if (step === scenes.length - 1) onContinue()
+    else setStep((current) => current + 1)
+  }
 
   return (
-    <section className="opening-card">
-      <div className="story-chapter opening-step"><span />先认识一下家人<span /></div>
-      <div className="opening-hero opening-step" style={{ animationDelay: '120ms' }}>
-        <BorderColliePortrait name={game.name} coat={game.coat} large />
-        <p>{HOME_META[game.home].label}</p>
-        <h2>{game.name}，这里就是你的家了</h2>
+    <section className="opening-card" aria-label="开场导入">
+      <div className="opening-progress" aria-label={`开场第 ${step + 1} 幕，共 ${scenes.length} 幕`}>
+        <span>0{step + 1}</span>
+        <div aria-hidden="true">{scenes.map((item, index) => <i className={index === step ? 'active' : ''} key={item.id} />)}</div>
+        <small>0{scenes.length}</small>
       </div>
 
-      {companions.length > 0 ? (
-        <div className="opening-companions">
-          <p className="opening-section-title opening-step" style={{ animationDelay: '280ms' }}>家里还有这些小伙伴</p>
-          {companions.map((companion, index) => {
-            const CompanionIcon = companion.species === 'cat' ? Cat : Dog
-            return (
-              <article className="opening-companion opening-step" style={{ animationDelay: `${400 + index * 140}ms` }} key={companion.id}>
-                <span className={`opening-companion-icon ${companion.species}`}><CompanionIcon size={25} strokeWidth={1.6} /></span>
-                <div><span>{companion.breed}</span><h3>{companion.name}</h3><p>{companion.note}</p></div>
-              </article>
-            )
-          })}
+      <div className="opening-scene-content" key={scene.id}>
+        <div className="opening-visual">
+          {step === 0 && <KeepsakeIllustration name={game.name} home={game.home} coat={game.coat} />}
+          {step === 1 && (companions.length > 0
+            ? <OpeningCompanions companions={companions} />
+            : <KeepsakePersonalityArt name={game.name} coat={game.coat} personality="attached" />)}
+                  </div>
+        <div className="opening-scene-copy">
+          <span>{scene.kicker}</span>
+          <h2>{scene.title}</h2>
+          <p>{scene.text}</p>
         </div>
-      ) : (
-        <div className="opening-only-pet opening-step" style={{ animationDelay: '360ms' }}>
-          <Heart size={19} />
-          <p>家里暂时没有别的毛孩子，主人的怀抱和目光都留给你。</p>
-        </div>
-      )}
+      </div>
 
-      <button className="continue-button opening-continue opening-step" style={{ animationDelay: `${560 + companions.length * 140}ms` }} onClick={onContinue}>
-        一起开始成长<ChevronRight size={18} />
-      </button>
+      <div className={`opening-actions ${step > 0 ? 'has-back' : ''}`}>
+        {step > 0 && <button type="button" className="opening-back" onClick={() => setStep((current) => current - 1)}><ChevronLeft size={16} />上一幕</button>}
+        <button type="button" className="continue-button" onClick={advance}>{scene.action}<ChevronRight size={18} /></button>
+      </div>
     </section>
   )
 }

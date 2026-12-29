@@ -6,10 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --mode demo",
+    "build:minitool": "tsc --noEmit && vite build --mode minitool && vite build --mode minitool-demo",
     "compat:css": "node scripts/css-flex-fallback.mjs",
+    "package:minitool": "node scripts/package-minitool.mjs",
     "check": "tsc --noEmit",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "export:art": "esbuild scripts/export-art-assets.tsx --bundle --platform=node --format=cjs --define:import.meta.env.DEV=false --outfile=node_modules/.cache/export-art-assets.cjs && node node_modules/.cache/export-art-assets.cjs",
+    "export:promo": "esbuild scripts/export-promo-cards.tsx --bundle --platform=node --format=cjs --define:import.meta.env.DEV=false --outfile=node_modules/.cache/export-promo-cards.cjs && node node_modules/.cache/export-promo-cards.cjs",
+    "export:story-review": "node scripts/export-story-review.mjs",
+    "export:story-inbox": "node scripts/export-story-inbox.mjs",
+    "export:companion-text-pack": "node scripts/export-companion-text-pack.mjs",
+    "inbox:serve": "node scripts/story-inbox-server.mjs",
+    "export:story-pool": "node scripts/export-story-pool.mjs",
+    "sync:story-pool": "npm run export:story-review && node scripts/sync-story-pool.mjs && node scripts/export-story-pool.mjs",
+    "sync:story": "npm run export:story-inbox && npm run sync:story-pool",
+    "coordination:build": "node scripts/build-coordination-board.mjs",
+    "coordination:watch": "node scripts/watch-coordination-board.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.562.0",

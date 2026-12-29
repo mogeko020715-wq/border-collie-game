@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>边牧游戏 · 剧情灵感池</title>
+</head>
+<body bgcolor="#ffffff" text="#171a17">
+  <main>
+    <h1>剧情灵感池</h1>
+    <p>数据源：docs/story-inbox.md。修改源文件后，在项目根目录运行 <code>npm run export:story-inbox</code> 更新本页。</p>
+    <p>可离线查看，共 67 条正式素材记录。通过共享入口记录的人工草稿会写入项目 JSON，剧情负责人可直接读取。</p>
+
+    <fieldset>
+      <legend><strong>快速记灵感</strong></legend>
+      <p>推荐使用项目根目录的“打开灵感池.command”。直接双击 HTML 仍可离线记录，但只存在当前浏览器，剧情负责人无法直接读取。</p>
+      <p id="storageStatus" role="status"><strong>正在检查草稿保存位置……</strong></p>
+      <label>灵感正文<br><textarea id="ideaText" rows="3" cols="72" placeholder="例如：下雨后，隔壁狗在院门口等你，你们一起闻了同一根湿树枝。"></textarea></label><br><br>
+      <label>可选备注 <input id="ideaNote" type="text" size="52" placeholder="年龄、出生地、家庭、固定伙伴或想保留的小细节"></label>
+      <button id="addIdea" type="button">添加灵感</button>
+      <button id="exportIdeas" type="button">导出人工草稿 Markdown</button>
+      <span id="quickStatus" role="status" aria-live="polite"></span>
+    </fieldset>
+
+    <details open>
+      <summary><strong>草稿怎样进入正式素材与剧情池</strong></summary>
+      <ol>
+        <li><strong>共享草稿：</strong>通过“打开灵感池.command”输入后写入 <code>docs/story-inbox-drafts.json</code>，剧情负责人可直接读取；离线双击只作浏览器备份。</li>
+        <li><strong>正式整理：</strong>负责人核对后写入 <code>story-inbox.md</code>，分配 S 编号，记录原始素材、条件、对应事件和真实状态。草稿可以留待或不采用。</li>
+        <li><strong>文本包：</strong>正文、选项和结果交接后仍是待接入，不提前生成剧情池事件。</li>
+        <li><strong>实际接入：</strong>写入源码后，填准事件 ID 与状态，再运行 <code>npm run sync:story</code> 同时刷新两个网页。</li>
+      </ol>
+      <p>页面数量＝正式素材＋人工草稿，不等于可玩剧情数。一条灵感可拆成多个事件，也可以永不接入。后续源码变化需重新审核或标记冲突。</p>
+      <p><a href="story-workflow.md">查看完整《灵感池与剧情池流程说明》</a></p>
+      <p><a href="tasks/companion-story-text-pack.html">打开剧情文本包审核台（同住互动／成年生活）</a></p>
+    </details>
+
+    <form id="filters" onsubmit="return false">
+      <label>搜索 <input id="search" type="search" placeholder="编号、素材、事件 ID、状态" autocomplete="off"></label>
+      <label>分组 <select id="section"><option value="">全部分组</option></select></label>
+      <label>状态 <select id="status"><option value="">全部状态</option></select></label>
+      <button id="reset" type="button">清空筛选</button>
+    </form>
+    <p id="summary" aria-live="polite"></p>
+    <table border="1" cellspacing="0" cellpadding="6">
+      <caption>剧情生素材、人工草稿与接入状态</caption>
+      <thead><tr><th scope="col">编号</th><th scope="col">素材</th><th scope="col">分组</th><th scope="col">原始素材</th><th scope="col">整理与处理</th><th scope="col">对应事件</th><th scope="col">状态</th><th scope="col">草稿操作</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script id="records" type="application/json">[{"id":"S015","title":"主人学错口令","section":"本轮补充（已整理并接入）","original":"主人学习训练时也会说错或忘记口令，小狗不只学习服从，也在学习理解主人的意思。","notes":"写作边界：落在主人重复练习、小狗等待或纠正的具体互动，不总结\"共同成长\"。","events":"owner-wrong-cue","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S016","title":"主人很晚还没睡","section":"本轮补充（已整理并接入）","original":"主人深夜还在忙，小狗先拿玩具邀请，随后安静陪在脚边；主人最后起身休息或给小狗留位置。","notes":"写作边界：不写\"小狗治愈主人\"，只写当晚双方怎么相处。","events":"late-night-companion","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S017","title":"小狗今天不想被摸","section":"本轮补充（已整理并接入）","original":"小狗偶尔躲开抚摸，主人读懂并停下，过一会儿小狗又主动回来。","notes":"写作边界：尊重边界，不把黏人写成小狗唯一的爱的方式。","events":"no-petting-today","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S001","title":"尝番茄","section":"已整理","original":"看到主人在吃番茄，闻到酸酸的味道，你好奇也想尝尝。","notes":"","events":"tomato-taste","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S002","title":"第一只小黄鸭","section":"已整理","original":"有了自己的第一只小黄鸭玩具。","notes":"","events":"first-duck-toy","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S003","title":"偷吃烤鸭","section":"已整理","original":"偷吃主人买的烤鸭被发现了。","notes":"","events":"roast-duck-thief","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S004","title":"鸡骨头卡到","section":"已整理","original":"偷偷吃鸡骨头卡到了，主人发现很担心，医生说不可以吃这种细碎的骨头，除了卡到还容易划伤食道。","notes":"接入调整：改为及时交换、检查和预防，不写实际卡伤或悲情医疗情节。","events":"bone-scare","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S005","title":"小时候扒腿讨饭","section":"已整理","original":"开饭时把两只前爪搭在主人腿上，立起来扒拉讨食，吃饱了立刻撒欢去玩。","notes":"","events":"meal-beg-puppy","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S006","title":"长大后陪饭","section":"已整理","original":"长大后乖乖坐在主人座椅旁边，等主人把肉肉放到饭盆里；吃饱了也不走，而是趴在饭桌下方等着。","notes":"","events":"meal-wait-adult","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S007","title":"定点后求夸","section":"已整理","original":"每次定点尿尿后都会搜寻一遍主人的身影，高兴得仰着头，想让主人夸你真棒。","notes":"","events":"potty-praise","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S008","title":"城市洗澡地点变化","section":"已整理","original":"小时候在外面的宠物店洗澡；长大后越来越不配合，只能在家里的浴缸洗。","notes":"","events":"现有 bath-puppy / bath-adult 城市分支。","status":"已接入，无需新增事件。"},{"id":"S009","title":"乡村洗澡地点","section":"已整理","original":"乡村可以在室外或木桶里洗澡。","notes":"","events":"现有 bath-puppy / bath-adult 乡村分支。","status":"已接入，无需新增事件。"},{"id":"S010","title":"草原少洗澡","section":"已整理","original":"草原洗澡少，可以结合羊群写洗澡情节。","notes":"","events":"现有 bath-puppy / bath-adult 草原分支，采用少洗与羊群围观。","status":"已接入；未采用\"和羊一起洗澡\"。"},{"id":"S011","title":"咬吹风机","section":"已整理","original":"不喜欢吹风机，对着风咬。","notes":"","events":"现有 bath-puppy / bath-adult。","status":"已接入，成年章保留\"童年传统\"呼应。"},{"id":"S012","title":"随行变化","section":"已整理","original":"小时候带牵引绳跌跌撞撞地拽着主人往前跑，看什么都新鲜；长大后会自己调整步频，嗅闻随行两不误。","notes":"","events":"leash-adult，幼年经历作为成年章回忆。","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S013","title":"护肘衣","section":"已整理","original":"随着斤数上涨，两肘有点磨破，主人开始做护肘措施；市区买很多不同款式的漂亮护肘衣，开始不喜欢穿，发现手肘不痛后慢慢懂了。","notes":"接入调整：将磨破改为毛磨薄与发红，重点写衣物调整和舒适体验。","events":"elbow-jacket","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S014","title":"厕所搭子","section":"已整理","original":"不论清晨还是深夜，都是主人上厕所时最坚实的搭子；家里每个人上厕所都要陪着。","notes":"","events":"toilet-buddy","status":"已接入 src/game/dog-inbox-events.ts。"},{"id":"S018","title":"发声绿恐龙拔河","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"买下一咬就响的绿恐龙，和主人拔河；抢到后小狗把脑袋甩得像拨浪鼓。","notes":"建议事件：green-dino-tug，4 月龄，全年，通用随机，weight 4。\n处理：保留发声玩具与甩头的快乐，主人适度收力，不把甩头写成受伤或强迫游戏。与第一只小黄鸭、旧塑料骨头完全区分。","events":"green-dino-tug，4 月龄，全年，通用随机。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S019","title":"牵引绳缠圈与草屑","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"刚出门时不习惯牵引绳，绕圈；主人想抱，不抱会摔个小跟头，身上沾满碎草屑。","notes":"建议事件：leash-tangle，3 月龄，全年，通用随机，weight 4。\n处理：主人先松开绳子再解圈，不嘲笑小狗；选择接受抱抱、站好等主人整理。可与 leash-adult 形成成长呼应。","events":"","status":"未记录"},{"id":"S020","title":"追尾巴转圈","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"小狗追着自己的尾巴转圈。","notes":"建议事件：tail-chase，5 月龄，全年，通用随机，weight 3。\n处理：写清楚偶然发现“这根尾巴原来也是我的”，用玩具转移，不鼓励长期强迫性转圈。","events":"","status":"未记录"},{"id":"S021","title":"斑马线前要不要抱","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"斑马线前车水马龙，要不要主人抱你过红绿灯。","notes":"建议事件：crosswalk-cuddle，6 月龄，全年，城市，weight 4。\n处理：选择被抱过去或坐稳等灯，重点写车流声音、主人脚步和信任，不写成冒险闯红灯。","events":"crosswalk-cuddle，6 月龄，全年，城市。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S022","title":"狗狗友好商场的水碗","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"与其他小狗玩了几回，主人带了水杯，你要喝自己的水还是别的小狗的水。","notes":"建议事件：mall-water-share，10 月龄，全年，城市，weight 4。\n处理：商场作为后续固定场景；选择自带水杯、接受主人新水碗或观察同伴。别让共享水变成卫生说教。","events":"mall-water-share，10 月龄，全年，城市。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S023","title":"别的小狗想喝你的水","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"镜像剧情，商场的小狗玩渴了，想喝你的水，你让不让喝。","notes":"建议事件：mall-water-ask，10 月龄或 11 月龄，仅随 mall-water-share 出现，chainOnly: true。\n处理：前后选择必须互相读取；可以共享一碗水，也可以请主人再添一碗，不形成“慷慨/小气”的评价。","events":"mall-water-ask，11 月龄，仅随 mall-water-share 出现，chainOnly: true。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S024","title":"手机光斑追墙","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"阳光折射形成墙上斑点，追着跑，呼呼喘气。","notes":"建议处理：并入现有 light-spot 的文本变体，不新增独立事件。\n处理：补充主人刷手机、光从屏幕或玻璃反射的具体来源，主人用正常游戏和休息引导，避免把强迫性追光当纯粹可爱。","events":"","status":"未记录"},{"id":"S025","title":"商场飞盘展示与分享","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"商场空地玩飞盘，大家鼓掌，主人招手；你想把飞盘给观众试试。","notes":"建议事件：mall-frisbee-show，14 月龄，全年，城市，weight 3。\n处理：重点写主人召回、陌生人分寸和观众距离；分享交给主人引导，不写观众直接随意投喂或围拢。","events":"","status":"未记录"},{"id":"S026","title":"紫色野豌豆花","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"草原风中发现一株紫色野豌豆花。","notes":"建议事件：wild-vetch，8 月龄，春季或夏季，草原，weight 3。\n处理：作为短小的嗅觉场景，可以闻、绕开、安静观察，不采食；保留紫色与风的细节。","events":"","status":"未记录"},{"id":"S027","title":"绕圈把羊群牧到一起","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"画圈把羊群聚在一起，要有具体场景。","notes":"建议事件：sheep-circle，10 月龄，全年，草原，weight 4。\n处理：写清羊在何处、小狗在哪一侧、绕大圈而不是硬冲，主人只在远处给一个手势，承接 first-sheep-eye。","events":"sheep-circle，10 月龄，全年，草原。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S028","title":"老牧羊犬的眼神与伏低","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"老牧羊犬压低身子、尾巴轻轻下垂，紧盯羊群判断下一步。","notes":"建议处理：改写现有 sheepdog-mentor，不另开新事件。\n处理：把老狗的神态变成小狗观察学习的线索，保留安静、克制的工作感，不把它写成严厉教官。","events":"","status":"未记录"},{"id":"S029","title":"咖啡白小狗的招呼与边界","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"巧克力色狗狗在热闹商场附近娴熟地和小姐姐打招呼，但不让男性摸。","notes":"建议事件：city-greeting-boundary，8 月龄，城市，咖啡白，weight 2。\n处理：保留“主动社交但也会拒绝”，不把男性写成粗鲁或可怕。落点是主人帮助小狗表达“今天不想被摸”，而不是性别评价。","events":"","status":"未记录"},{"id":"S030","title":"蓝陨与二哈换玩具","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"蓝灰/陨石边牧在狗狗友好商场和二哈互叼玩具、绕圈跑。","notes":"建议事件：husky-toy-swap，7 月龄，城市，蓝陨，weight 2。\n处理：写两只狗交换玩具后都能找到各自那一坨口水味，不拆玩具、不打架；与绿恐龙和第一只小黄鸭区分。","events":"","status":"未记录"},{"id":"S031","title":"黑白边的发声按钮","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"黑白边学会按发声按钮，主人忘了加水，家里回荡着一声声“water”。","notes":"建议事件：sound-button-water，9 月龄，全年，经典黑白，weight 3。\n处理：保留按钮与真实需求的对应，不把它写成完整人话；主人忘记后先加水，再复盘按钮训练。","events":"sound-button-water，9 月龄，全年，经典黑白。","status":"已接入 src/game/dog-new-scenes.ts，待文本审核。"},{"id":"S032","title":"博士会帮忙","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"主人本来只想逗你，你却学会拿纸巾和零食，甚至开门、把垃圾放进垃圾桶，被家人叫博士。","notes":"建议事件：helper-doctor，18 月龄，全年，通用，weight 3。\n处理：选择帮拿纸巾、按按钮或把安全垃圾送入桶内；避开危险垃圾、食品包装和夹手风险。可接 smart 性格或“智多星边博士”称号。","events":"","status":"未记录"},{"id":"S033","title":"草原的风","section":"2026-12-26 新灵感候选（部分已接入，其余待审核）","original":"草原上的风。","notes":"建议处理：作为环境句并入 sheep-circle 或 sheepdog-mentor，不单独成卡。\n处理：用于解释羊为什么转身、为什么绕远路，以及小狗怎样借风读方向，不写成空泛风景散文。","events":"","status":"未记录"},{"id":"S034","title":"清晨领队与泥爪子","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"春夏清晨，叶子上还有露珠，领头带家里的其他狗或隔壁院的狗出去玩；回来时脚上和肚子沾满泥。","notes":"拆分建议：乡村独立场景。重点写湿草味、肚皮贴过湿泥的凉和回家擦爪子；同行伙伴按家庭结构区分，不能无历史生成固定好朋狗。","events":"village-dew-mud，10 月龄，乡村。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S035","title":"猫妈妈与小猫崽","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"村里的猫妈妈带小猫崽，小狗好奇靠近，被猫妈妈挠了。","notes":"拆分建议：保留好奇与猫妈妈护崽，改成鼻尖被拍一下或爪子落在面前，不写破皮受伤。选择停在原地或退回主人身边，落点是学会给小猫一家留路。","events":"village-cat-kittens，15 月龄，乡村。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S036","title":"麦穗暴露了脚印","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"不小心踩了别人家的田，回来身上带着麦穗；主人拿家里的菜和鸡蛋去赔礼，警告下次再这样会拴起来。","notes":"拆分建议：保留麦穗、菜、鸡蛋和“再这样就把你拴起来”的生活化警告；主人同时当场收绳、带小狗赔礼，不写成惩罚式结局。","events":"village-wheat-apology，20 月龄，乡村。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S037","title":"尿素袋雨衣","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"下雨时主人用尿素袋和塑料袋临时做雨衣，看起来意外时尚；遛弯很拉风，之后下地也穿着，身上不沾土。","notes":"拆分建议：明确使用干净袋料，保留剪裁不合常规却很好用的反差和“村里最拉风的狗”这一搞笑形容，不使用超模身份腔；同一张卡只写第一次穿雨衣出门，下地复用留给后续结果或独立呼应。","events":"village-bag-raincoat，27 月龄，乡村。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S038","title":"地里的红薯与红薯叶","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"刨了地里的红薯吃，主人摘了很多红薯叶子。","notes":"拆分建议：保留湿土、红薯和叶子的嗅觉画面，不展开成第二次踩田事故；可以写主人接管红薯、递来一把叶子，小狗帮忙叼回篮子。","events":"village-sweet-potato，34 月龄，秋季，乡村。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S039","title":"天热，赶早工作","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"补充不同天气下牧羊犬的真实做法。","notes":"","events":"grassland-cool-morning，30 月龄，夏季，草原。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S040","title":"把羊带离主人","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"补充专业牧羊犬独立带队技巧。","notes":"","events":"grassland-drive-away，40 月龄，草原；承接 sheep-circle。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S041","title":"人群里先认出你","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"街上人来人往，双方主人还隔着很远，两只好朋狗已经认出彼此，从加快脚步到拖着主人去找对方。","notes":"拆分建议：固定好朋狗重逢首章。保留鼻子先闻到、脚步再加快的过程；主人被拽得换手拿牵引，但不把小狗写成失控。","events":"good-friend-street-reunion，26 月龄，通用；有朋友写重逢，无朋友写初遇，随后进入 good-friend-water-rest。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S042","title":"分一瓶水，再一起趴下","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"玩累后好朋狗趴在旁边一起休息；天热时主人忘带水，两只狗分享对方主人的水，把水喝完，伸着舌头咧嘴笑。","notes":"拆分建议：作为重逢后的同场第二幕。选择先让朋友喝或请两位主人分碗，结果落在两只狗并肩趴下休息；不与商场水碗双章重复使用相同句式。","events":"good-friend-water-rest，35 月龄，夏季，chainOnly；按前章选择续写。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S043","title":"猫背上轻轻一拍","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"家里的猫一直高冷，小狗想邀请它玩，爪子先拍上猫背；猫回头看到大狗瞬间炸毛，两只动物围着沙发追逐，跑完似乎更熟了。","notes":"拆分建议：保留“脑子还在想，爪子先到了”的幽默和炸毛画面，围绕沙发大战三百回合后直接停在悬念里，不补“跑完更熟”的关系结论或点题句。","events":"cat-sofa-three-hundred，29 月龄，猫伙伴家庭。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S044","title":"多狗家庭轮流叫名字","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"补充具体的多狗家庭素材。","notes":"","events":"multi-dog-name-turns，32 月龄，有狗伙伴，复用固定伙伴名字。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S045","title":"前辈今天想先休息","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"补充多狗家庭玩耍与休息边界。","notes":"拆分建议：前辈回窝后，小狗选择把玩具放在窝外等，或去自己的垫子啃玩具。之后由前辈主动回来发起游戏，不用疲惫推动悲伤情节。","events":"","status":"留待后续，本批未接入。"},{"id":"S046","title":"床畔只撒娇一次","section":"2026-12-26 第二批生活素材（12 段已接入，S045 留待后续）","original":"睡前在主人床畔嘤嘤，主人没忍心，说“只此一次，下不为例”，把小狗抱上床狠狠 rua，小狗在怀里乐呵呵。","notes":"拆分建议：独宠成年日常。保留主人嘴硬和实际动作，不额外总结关系；主人先拍一拍床沿再抱，避免把狗突然拽上来。结果落在主人rua到一半自己先打哈欠，或把被角拢到小狗肚皮旁。","events":"only-pet-bed-pleading，38 月龄，独宠家庭。","status":"已接入 src/game/dog-second-scenes.ts，待文本审核。"},{"id":"S047","title":"前辈拔河与轮流","section":"2026-12-29 同住主线互动（完整文本包待接入）","original":"用蓝色塑料骨头完成拔河，前辈可以赢、让出玩具或主动停下，不要求玩家一直赢。","notes":"对应活动：dog-tug；来源事件 mentor-reunion:play；outcome 为 dog-tug-share、dog-tug-turn、dog-tug-rest。\n处理：统一旧“追玩具／球”为蓝色骨头拔河，原结果兼容松手、连续拉扯、活动中停止和开始前退出；后续由 mentor-rhythm 按真实偏好呼应。","events":"mentor-reunion；后续 mentor-rhythm；活动文本位于 src/game/dog-activity-text.ts。","status":"人工初审已完成，剧情数据、原结果与历史呼应已回填；待视觉接入与集成验收。"},{"id":"S048","title":"多狗等名字与轮流","section":"2026-12-29 同住主线互动（完整文本包待接入）","original":"多狗先等名字再出列，也可以先玩自己的漏食玩具，不写成速度比赛或前辈代替主人教学。","notes":"对应活动：name-wait；来源事件 multi-dog-name-turns:wait；outcome 为 name-wait-patience、name-wait-self-occupation。\n处理：开场、即时反应、共同纪念与退出统一使用真实同住伙伴显示名，不把“前辈”写死；当前源码已通过 dogMentorFor(game)?.name 动态取名。保留兼容原结果，后续由 adult-guide-younger 按真实等待经验呼应。","events":"multi-dog-name-turns；后续 adult-guide-younger；活动文本位于 src/game/dog-activity-text.ts。","status":"人工初审已完成，剧情数据、原结果与历史呼应已回填；待视觉接入与集成验收。"},{"id":"S049","title":"猫伙伴安静接近","section":"2026-12-29 同住主线互动（完整文本包待接入）","original":"放下布偶、退后并观察，猫可以主动靠近，也可以继续留在高处。","notes":"对应活动：cat-approach；来源事件 cat-slap:learn；outcome 为 cat-approach-space、cat-approach-high-place。\n处理：原结果不再固定猫让出太阳；后续由 adult-home-rearranged 按真实距离偏好呼应。","events":"cat-slap；后续 adult-home-rearranged；活动文本位于 src/game/dog-activity-text.ts。","status":"人工初审已完成，剧情数据、原结果与历史呼应已回填；待视觉接入与集成验收。"},{"id":"S050","title":"独宠主人抚摸偏好","section":"2026-12-29 同住主线互动（完整文本包待接入）","original":"主人抚摸从下巴、耳后或背部开始，小狗也可以随时停止；独宠不写成缺爱。","notes":"对应活动：owner-touch；来源事件 only-pet-bed-pleading:cuddle 或 belly；outcome 为 owner-touch-chin、owner-touch-ear、owner-touch-back、owner-touch-stop。\n处理：两个原结果不再固定主人连续 rua；后续由 adult-longtime-magic 按真实抚摸偏好和停止选择呼应。","events":"only-pet-bed-pleading；后续 adult-longtime-magic；活动文本位于 src/game/dog-activity-text.ts。","status":"人工初审已完成，剧情数据、原结果与历史呼应已回填；待视觉接入与集成验收。"},{"id":"S051","title":"成年犬与边牧成年素材","section":"成年剧情专项调研合集","original":"为完整版两岁后的生活补充真实成年犬和边牧素材，重点包括能力分化、工作判断、休息恢复、身体健康、长期关系与地区差异。","notes":"对应调研：docs/research/adult-story-materials.md，索引位于 docs/research/README.md。包含事实来源、真实案例、改编边界、16 个首批候选主题及后续专项问题。\n处理：后续成年剧情先查合集，再按未解决问题补查，不重复整轮调研。首轮计划新增 16 个成年事件，每个年龄层 4 个，目标约 49—54 段一周目。","events":"","status":"调研合集已归档，候选主题待拆分审核；不生成剧情池新行。"},{"id":"S052","title":"体重秤与小毛巾","section":"成年生活十六段真实素材重写候选（待审核）","original":"Fear Free 合作护理中的主动站秤和下巴放置，让动物逐步参与护理，不靠强行固定。","notes":"","events":"adult-annual-check，26 月龄，通用；站好称重或先把下巴搁在主人手心。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S053","title":"牙膏先尝一口","section":"成年生活十六段真实素材重写候选（待审核）","original":"VCA 家庭刷牙建议，从宠物牙膏和软布接触少量牙齿外侧开始，初次不必刷完整张嘴。","notes":"","events":"adult-toothpaste-taste，30 月龄，通用；再尝一口或让软布碰碰牙。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S054","title":"鸭子换了一个房间","section":"成年生活十六段真实素材重写候选（待审核）","original":"Chaser 能从另一间房取回指定玩具；训练逐步增加物品和距离，不靠惩罚纠错。","notes":"","events":"adult-named-toy，34 月龄；需要小黄鸭真实记录，直接去隔壁找或先听清名字。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S055","title":"练习场先不跑","section":"成年生活十六段真实素材重写候选（待审核）","original":"Maze Runner 成年后在赛场出现恐惧，主人重新帮助她建立信心并再次一起进入场地。","notes":"","events":"city-training-ring-confidence，30 月龄，城市；需要真实飞盘训练记录，可在场外接盘或只看入口，不补比赛历史。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S056","title":"主人看羊蹄时留位","section":"成年生活十六段真实素材重写候选（待审核）","original":"真实农场工作包含等待、观察和给人留位置，狗按任务调整压力，不是一直赶羊。","notes":"","events":"grassland-hold-space，42 月龄，草原；主人检查羊蹄时伏在门侧或退开半步。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S057","title":"蓝布记号与分群","section":"成年生活十六段真实素材重写候选（待审核）","original":"真实农场可以从群体中分出指定牲畜；游戏用主人指引的蓝布记号，不要求狗听懂完整人话。","notes":"","events":"grassland-shed-one，44 月龄，草原；沿外圈带出蓝布母羊或守住其他羊。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S058","title":"高草里的回望","section":"成年生活十六段真实素材重写候选（待审核）","original":"Carew 的工作中，高草会挡住羊，狗需要多次回望，不能只靠眼睛确认整群。","notes":"","events":"grassland-look-back，46 月龄，草原；沿草味找回去或先到小土坡观察。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S059","title":"修枝后的帮忙","section":"成年生活十六段真实素材重写候选（待审核）","original":"Gracie 在主人修剪灌木时会主动拉枝条；游戏改用无刺轻短枝，主人先收好剪刀。","notes":"","events":"country-pruning-helper，48 月龄，乡村；拖小枝到筐边或把粗枝留给主人。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S060","title":"朋友停我也停","section":"成年生活十六段真实素材重写候选（待审核）","original":"McConnell 记录的真实玩耍中，狗停下闻草或停止奔跑，另一只狗尊重暂停，关系不需要一直追逐来证明。","notes":"","events":"adult-friend-pause，50 月龄；需要好朋狗连续历史与真实名字，可以一起闻草或等它回头。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S061","title":"羊群下班，球出场","section":"成年生活十六段真实素材重写候选（待审核）","original":"Gracie 完成公园工作后会以追网球作为奖励，工作和游戏有明确切换。","notes":"","events":"adult-off-duty-ball，52 月龄，草原；把球叼给主人或先喝水再玩。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S062","title":"鸽子让开的小路","section":"成年生活十六段真实素材重写候选（待审核）","original":"真实工作犬可在公园和机场管理鸟类且不接触动物；游戏改为管理人员指引的长绳练习。","notes":"","events":"city-park-bird-boundary，54 月龄，城市；沿外圈慢走或停在野餐垫外侧，不追鸟、不碰羽毛。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S063","title":"告诉主人藏点","section":"成年生活十六段真实素材重写候选（待审核）","original":"Finn 通过多个藏点搜索发挥嗅觉，主人也要学习读懂狗找到气味后的提示。","notes":"","events":"adult-scent-team，56 月龄，通用；在藏点旁坐下或用鼻尖告诉主人，使用封闭气味盒。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S064","title":"桥口前的留车","section":"成年生活十六段真实素材重写候选（待审核）","original":"Carew 的工作记录中，狗在真正需要之前留在车里，到桥口才出场；游戏限定夏季清晨、主人在旁和通风。","notes":"","events":"grassland-car-standby，58 月龄，草原；趴在座位上等或看着桥口等开门。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S065","title":"旧骨头的新玩法（人工保留）","section":"成年生活十六段真实素材重写候选（待审核）","original":"用户人工版本。柜子里的蓝骨头边角圆润、颜色变淡；两只狗轻轻拔河，或先让给前辈闻，主人在旁边记录。","notes":"","events":"adult-old-toy-new-game，62 月龄，非平窝狗前辈家庭且已有蓝骨头真实记录；整卡文字与数值保持用户版本。","status":"人工版本已按原样接入 src/game/dog-adult-life.ts；历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S066","title":"大圈小圈的分边短练","section":"成年生活十六段真实素材重写候选（待审核）","original":"真实 brace 训练要求双方先各自熟练，按不同绕行幅度错开出发，短时练习分边，不能强迫搭档。","notes":"","events":"grassland-teamwork，64 月龄，同窝草原且双方有基础训练背景；先绕大圈或等半拍绕小圈。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"},{"id":"S067","title":"工作时的短布条","section":"成年生活十六段真实素材重写候选（待审核）","original":"Carew 在压力下会叼熟悉物件；游戏用柔软短布条替代长树枝，主人及时靠近，不接触母羊和小羊。","notes":"","events":"adult-comfort-toy-work，70 月龄，草原；叼着布条等主人或放下后退半步，不再另写一本六岁相册。","status":"已接入 src/game/dog-adult-life.ts；真实来源、历史条件、双版本与实机验证通过；建议成年保底 core。"}]</script>
+  <script>
+    const baseRecords = JSON.parse(document.getElementById('records').textContent)
+    const draftKey = 'border-collie-story-inbox-drafts-v1'
+    const search = document.getElementById('search')
+    const section = document.getElementById('section')
+    const status = document.getElementById('status')
+    const rows = document.getElementById('rows')
+    const summary = document.getElementById('summary')
+    const quickStatus = document.getElementById('quickStatus')
+    const storageStatus = document.getElementById('storageStatus')
+    const sharedDraftsApi = location.protocol === 'http:' || location.protocol === 'https:' ? '/api/drafts' : ''
+    let sharedMode = false
+    let saveQueue = Promise.resolve()
+    let drafts = loadDrafts()
+    let records = []
+
+    function loadDrafts() {
+      try {
+        const value = JSON.parse(localStorage.getItem('border-collie-story-inbox-drafts-v1') || '[]')
+        return Array.isArray(value) ? value.filter(record => record && record.custom && record.id && record.original) : []
+      } catch { return [] }
+    }
+
+    function rebuildRecords() {
+      records = [...drafts, ...baseRecords]
+    }
+
+    function saveDrafts() {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify(drafts))
+        return true
+      } catch {
+        quickStatus.textContent = '浏览器保存失败，请立即导出草稿 Markdown。'
+        return false
+      }
+    }
+
+    function persistDrafts() {
+      saveDrafts()
+      if (!sharedMode) return saveQueue
+      saveQueue = saveQueue.then(async () => {
+        storageStatus.textContent = '正在写入项目共享草稿……'
+        const response = await fetch(sharedDraftsApi, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(drafts)
+        })
+        if (!response.ok) throw new Error('共享保存失败：' + response.status)
+        storageStatus.innerHTML = '<strong>项目共享已连接：</strong>新增、删除会写入 docs/story-inbox-drafts.json，剧情负责人可以直接读取。'
+      }).catch(error => {
+        storageStatus.textContent = error.message + '。当前修改仅保留在浏览器，请立即导出 Markdown。'
+      })
+      return saveQueue
+    }
+
+    async function initializeSharedDrafts() {
+      if (!sharedDraftsApi) {
+        storageStatus.innerHTML = '<strong>仅当前浏览器可见：</strong>离线双击不会让剧情负责人看到新输入；请使用“打开灵感池.command”进入共享模式。'
+        return
+      }
+      try {
+        const response = await fetch(sharedDraftsApi, { cache: 'no-store' })
+        if (!response.ok) throw new Error('共享接口不可用')
+        const shared = await response.json()
+        if (!Array.isArray(shared)) throw new Error('共享数据格式不正确')
+        const local = loadDrafts()
+        const merged = [...shared]
+        const ids = new Set(shared.map(record => record.id))
+        for (const record of local) if (!ids.has(record.id)) merged.push(record)
+        sharedMode = true
+        drafts = merged
+        saveDrafts()
+        rebuildRecords()
+        rebuildFilters()
+        render()
+        storageStatus.innerHTML = '<strong>项目共享已连接：</strong>新增、删除会写入 docs/story-inbox-drafts.json，剧情负责人可以直接读取。'
+        if (merged.length > shared.length) persistDrafts()
+      } catch {
+        sharedMode = false
+        storageStatus.innerHTML = '<strong>仅当前浏览器可见：</strong>当前服务不支持项目共享。请使用“打开灵感池.command”，否则剧情负责人无法直接读取新输入。'
+      }
+    }
+
+    function addOptions(select, values) {
+      for (const value of [...new Set(values)].sort((a, b) => a.localeCompare(b, 'zh-CN'))) {
+        const option = document.createElement('option')
+        option.value = value
+        option.textContent = value
+        select.append(option)
+      }
+    }
+
+    function rebuildOptions(select, values, label) {
+      const selected = select.value
+      select.replaceChildren()
+      const all = document.createElement('option')
+      all.value = ''
+      all.textContent = label
+      select.append(all)
+      addOptions(select, values)
+      select.value = selected
+    }
+
+    function rebuildFilters() {
+      rebuildOptions(section, records.map(record => record.section), '全部分组')
+      rebuildOptions(status, records.map(record => record.status), '全部状态')
+    }
+
+    function cell(row, value) {
+      const element = document.createElement('td')
+      element.textContent = value || '—'
+      row.append(element)
+    }
+
+    function removeDraft(id) {
+      const draft = drafts.find(record => record.id === id)
+      if (!draft || !window.confirm('删除这条人工灵感草稿吗？')) return
+      drafts = drafts.filter(record => record.id !== id)
+      persistDrafts()
+      rebuildRecords()
+      rebuildFilters()
+      render()
+      quickStatus.textContent = '草稿已删除。'
+    }
+
+    function render() {
+      const query = search.value.trim().toLocaleLowerCase('zh-CN')
+      const visible = records.filter(record => {
+        const haystack = Object.values(record).join('\n').toLocaleLowerCase('zh-CN')
+        return (!query || haystack.includes(query)) && (!section.value || record.section === section.value) && (!status.value || record.status === status.value)
+      })
+      rows.replaceChildren()
+      for (const record of visible) {
+        const row = document.createElement('tr')
+        cell(row, record.id)
+        cell(row, record.title)
+        cell(row, record.section)
+        cell(row, record.original)
+        cell(row, record.notes)
+        cell(row, record.events)
+        cell(row, record.status)
+        if (record.custom) {
+          const action = document.createElement('td')
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.textContent = '删除草稿'
+          button.addEventListener('click', () => removeDraft(record.id))
+          action.append(button)
+          row.append(action)
+        } else cell(row, '')
+        rows.append(row)
+      }
+      summary.textContent = '当前显示 ' + visible.length + ' / ' + records.length + ' 条；其中人工草稿 ' + drafts.length + ' 条'
+    }
+
+    document.getElementById('addIdea').addEventListener('click', () => {
+      const input = document.getElementById('ideaText')
+      const noteInput = document.getElementById('ideaNote')
+      const original = input.value.trim()
+      if (!original) { quickStatus.textContent = '先写一句灵感再添加。'; return }
+      const createdAt = new Date().toISOString()
+      const titleSource = original.replace(/\s+/g, ' ')
+      const record = {
+        id: '草稿-' + Date.now().toString(36),
+        title: titleSource.length > 16 ? titleSource.slice(0, 16) + '…' : titleSource,
+        section: sharedMode ? '人工快速记录（项目共享草稿）' : '人工快速记录（浏览器草稿）',
+        original,
+        notes: (noteInput.value.trim() ? '备注：' + noteInput.value.trim() + '\n' : '') + '记录时间：' + new Date(createdAt).toLocaleString(),
+        events: '',
+        status: '待整理',
+        createdAt,
+        custom: true
+      }
+      drafts.unshift(record)
+      persistDrafts()
+      rebuildRecords()
+      rebuildFilters()
+      input.value = ''
+      noteInput.value = ''
+      search.value = ''
+      section.value = ''
+      status.value = ''
+      render()
+      quickStatus.textContent = sharedMode
+        ? '已添加并写入项目共享文件，共 ' + drafts.length + ' 条人工草稿。'
+        : '已添加，但仅当前浏览器可见，共 ' + drafts.length + ' 条；剧情负责人无法直接读取。'
+    })
+
+    document.getElementById('exportIdeas').addEventListener('click', () => {
+      if (drafts.length === 0) { quickStatus.textContent = '还没有可导出的人工草稿。'; return }
+      const content = '# 人工剧情灵感草稿\n\n' + drafts.map((record, index) => {
+        const note = String(record.notes || '').split('\n').filter(line => line.startsWith('备注：')).join('；')
+        return '### 人工灵感 ' + (index + 1) + '\n\n- 原始素材：' + record.original.replace(/\n/g, ' ') + '\n- ' + (note || '备注：无') + '\n- 记录时间：' + record.createdAt + '\n- 状态：待整理\n'
+      }).join('\n')
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const anchor = document.createElement('a')
+      anchor.href = url
+      const now = new Date()
+      const localDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0')
+      anchor.download = 'story-inbox-drafts-' + localDate + '.md'
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+      quickStatus.textContent = '已导出 ' + drafts.length + ' 条人工草稿。'
+    })
+
+    rebuildRecords()
+    rebuildFilters()
+    search.addEventListener('input', render)
+    section.addEventListener('change', render)
+    status.addEventListener('change', render)
+    document.getElementById('reset').addEventListener('click', () => {
+      search.value = ''
+      section.value = ''
+      status.value = ''
+      render()
+    })
+    render()
+    initializeSharedDrafts()
+  </script>
+</body>
+</html>
