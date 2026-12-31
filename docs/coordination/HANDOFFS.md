@@ -2253,3 +2253,40 @@
 
 需要谁继续配合：
 - 请用户判断这套自己的画风是否适合。认可后再扩展毛色、表情及生产接入，不直接覆盖现有全部形象。
+
+
+## 2026-12-31 · 公开网页发布负责人 → 总协调／用户：Demo 网页已更新
+
+任务状态：已部署；公网入口通过，同哈希正式产物整局通过；公网整局刷新受本机网络限制，未记为通过。
+
+已完成：
+- 公开功能提交 `bfc6f40` 与范围修正 `53e44f7` 已推送 `origin/main`，未触碰私有仓库。
+- 修正提交仅从公开版本库移出旧头像研究静态预览，本地文件保留；不改写历史、不删除其他执行方材料。
+- Actions `52969305289` 的 build／deploy 成功；公网 Demo 可读取新命名页，加载 `demo-DcswAD-8.js`，与本地构建 SHA-256 一致。
+- 同哈希正式产物经本地 HTTP 完成命名、两幕开场、20 段选择、两岁结局、网页完整版回退；刷新保留 20 段历史、名字和夜间外观，390px 无横向溢出，异常为 0。
+
+未完成：
+- 本机 Chrome 多次等待公网 JS 请求仍为 pending，不能把上述正式产物回归写成公网整局刷新通过。
+- 小红书 `navigateToMiniTool:fail network request failed` 仍待平台／稳定网络复测；评论分享未实施，小工具设备验收未做。
+
+修改文件：
+- 公开运行范围为当时已验收的 `src/`、`public/`、`scripts/`、协调与评审材料；发布结果追加于 `docs/update-log.md`、`docs/release-candidate-manifest.md`、`docs/coordination/`。
+- 后续其他执行方的素材导出清理、私有备份与未确认材料不属于此公开快照，未回退、未覆盖。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run check`、`npm run lint`、`npm run build` 通过。
+- 隔离快照 `npm ci`、`check`、`lint`、双版本构建通过；音频、主角和出生资源数量正确。
+- `gh run watch 52969305289 --exit-status` 成功；临时 Chrome 配置和同哈希正式产物的真实 UI 回归通过，临时脚本及存档已清理。
+
+截图或文本包：
+- `docs/screenshots/navigation/public-artifact-demo-live-20261231.png`
+- `docs/screenshots/navigation/public-artifact-demo-fallback-20261231.png`
+- 公网实图为同目录 `github-demo-live-20261231.png`、`github-demo-fallback-20261231.png`。
+
+与其他 agent 的冲突：
+- 共享暂存区含其他执行方用于私有备份的文档，不由本任务清空或提交；公开提交采用独立索引限定范围。公开文档记录以 `53e44f7` 为父提交，不带入本地私有备份提交 `cf8d190`。
+- 原像素幼犬候选的后续导出清理属于另一执行方，未混入本次公开功能提交。
+
+需要谁继续配合：
+- 用户可直接打开 https://mogeko020715-wq.github.io/border-collie-game/demo.html 体验新版。
+- 若用户浏览器能稳定完成刷新，可补充公网整局确认；小红书导航继续按原错误单独处理，不因网页发布而宣称已修复。

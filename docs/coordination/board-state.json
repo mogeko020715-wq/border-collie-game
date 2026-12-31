@@ -1,14 +1,26 @@
 {
   "overall": {
-    "label": "设置像素版复验通过 · 导航网络待复测",
-    "summary": "设置弹窗的真实声音、存档、键盘与双版本验收已通过；完整版平台网络错误仍需稳定网络复测，评论分享后置。",
-    "nextStep": "保持设置本地验收结果；真实导航用现有预览复测，B 版接入另行验收，手机通过前不送审。"
+    "label": "Demo 网页已更新 · 手机导航待复测",
+    "summary": "公开 Demo 已部署新像素界面与共享体验；同哈希正式产物完成 20 段、结局、回退和刷新回归。",
+    "nextStep": "直接打开线上 Demo 体验；公网整局刷新与小红书跨工具导航分别复测，评论分享继续后置。"
   },
   "metrics": [
-    { "value": "4", "label": "保底路线" },
-    { "value": "11", "label": "已验收 outcome" },
-    { "value": "0", "label": "本批视觉缺陷待修" },
-    { "value": "1", "label": "官方验收待做" }
+    {
+      "value": "4",
+      "label": "保底路线"
+    },
+    {
+      "value": "11",
+      "label": "已验收 outcome"
+    },
+    {
+      "value": "0",
+      "label": "本批视觉缺陷待修"
+    },
+    {
+      "value": "1",
+      "label": "官方验收待做"
+    }
   ],
   "tasks": [
     {
@@ -29,9 +41,18 @@
         "真实手机通过前不送审，评论分享继续后置"
       ],
       "links": [
-        { "label": "跳转任务包", "url": "../tasks/demo-full-version-navigation.md" },
-        { "label": "后续评论方案", "url": "../tasks/demo-restart-comment-plan.md" },
-        { "label": "已确认决定", "url": "DECISIONS.md" }
+        {
+          "label": "跳转任务包",
+          "url": "../tasks/demo-full-version-navigation.md"
+        },
+        {
+          "label": "后续评论方案",
+          "url": "../tasks/demo-restart-comment-plan.md"
+        },
+        {
+          "label": "已确认决定",
+          "url": "DECISIONS.md"
+        }
       ]
     },
     {
@@ -52,9 +73,18 @@
         "未提交、上传或发布；评论分享和夜间设置不在本批"
       ],
       "links": [
-        { "label": "设置简化任务包", "url": "../tasks/settings-simplification.md" },
-        { "label": "总协调验收记录", "url": "../settings-simplification-review.md" },
-        { "label": "像素设置实图", "url": "../screenshots/settings-simplification/coordinator-main-mobile.png" }
+        {
+          "label": "设置简化任务包",
+          "url": "../tasks/settings-simplification.md"
+        },
+        {
+          "label": "总协调验收记录",
+          "url": "../settings-simplification-review.md"
+        },
+        {
+          "label": "像素设置实图",
+          "url": "../screenshots/settings-simplification/coordinator-main-mobile.png"
+        }
       ]
     },
     {
@@ -74,11 +104,26 @@
         "总协调未代改生产代码，未提交或发布"
       ],
       "links": [
-        { "label": "修复任务包", "url": "../tasks/visual-data-consistency-priority.md" },
-        { "label": "总协调复验", "url": "../visual-data-consistency-review.md" },
-        { "label": "反馈已关闭", "url": "feedback/agent-visual-2026-001.json" },
-        { "label": "猫活动结果实图", "url": "../screenshots/integration-visual-cat-three-dogs-result.png" },
-        { "label": "四位住客实图", "url": "../screenshots/integration-visual-opening-four-companions.png" }
+        {
+          "label": "修复任务包",
+          "url": "../tasks/visual-data-consistency-priority.md"
+        },
+        {
+          "label": "总协调复验",
+          "url": "../visual-data-consistency-review.md"
+        },
+        {
+          "label": "反馈已关闭",
+          "url": "feedback/agent-visual-2026-001.json"
+        },
+        {
+          "label": "猫活动结果实图",
+          "url": "../screenshots/integration-visual-cat-three-dogs-result.png"
+        },
+        {
+          "label": "四位住客实图",
+          "url": "../screenshots/integration-visual-opening-four-companions.png"
+        }
       ]
     },
     {
@@ -94,11 +139,22 @@
         "契约与测试证据保持一致",
         "页面提交锁与真实刷新随视觉样板另行验收"
       ],
-      "blockers": ["机制契约已通过；页面锁、真实刷新和四路线后续集成结果见总协调验收卡"],
+      "blockers": [
+        "机制契约已通过；页面锁、真实刷新和四路线后续集成结果见总协调验收卡"
+      ],
       "links": [
-        { "label": "任务卡", "url": "../tasks/companion-framework.md" },
-        { "label": "活动契约", "url": "../tasks/companion-activity-contract.md" },
-        { "label": "当前结算", "url": "../../src/game/dog-activities.ts" }
+        {
+          "label": "任务卡",
+          "url": "../tasks/companion-framework.md"
+        },
+        {
+          "label": "活动契约",
+          "url": "../tasks/companion-activity-contract.md"
+        },
+        {
+          "label": "当前结算",
+          "url": "../../src/game/dog-activities.ts"
+        }
       ]
     },
     {
@@ -119,8 +175,14 @@
         "新增改稿继续走审核 SOP，不自动标成人工已审"
       ],
       "links": [
-        { "label": "任务卡", "url": "../tasks/companion-story.md" },
-        { "label": "剧情池 SOP", "url": "../story-pool/SOP.md" }
+        {
+          "label": "任务卡",
+          "url": "../tasks/companion-story.md"
+        },
+        {
+          "label": "剧情池 SOP",
+          "url": "../story-pool/SOP.md"
+        }
       ]
     },
     {
@@ -136,10 +198,18 @@
         "独宠主人卡片，不显示猫狗空位",
         "狗拔河开始／操作中／结果实图"
       ],
-      "blockers": ["伙伴资料页的真实偏好与共同纪念展示为后续任务"],
+      "blockers": [
+        "伙伴资料页的真实偏好与共同纪念展示为后续任务"
+      ],
       "links": [
-        { "label": "任务卡", "url": "../tasks/companion-visual.md" },
-        { "label": "视觉评审", "url": "../companion-activity-visual-review.md" }
+        {
+          "label": "任务卡",
+          "url": "../tasks/companion-visual.md"
+        },
+        {
+          "label": "视觉评审",
+          "url": "../companion-activity-visual-review.md"
+        }
       ]
     },
     {
@@ -155,36 +225,59 @@
         "完整版与 Demo 各 50 个完整流程通过",
         "四路线实图和集成评审已归档"
       ],
-      "blockers": ["伙伴资料页真实偏好与共同纪念展示为后续任务"],
+      "blockers": [
+        "伙伴资料页真实偏好与共同纪念展示为后续任务"
+      ],
       "links": [
-        { "label": "执行简报", "url": "../companion-activity-implementation-brief.md" },
-        { "label": "已确认决定", "url": "DECISIONS.md" }
+        {
+          "label": "执行简报",
+          "url": "../companion-activity-implementation-brief.md"
+        },
+        {
+          "label": "已确认决定",
+          "url": "DECISIONS.md"
+        }
       ]
     }
   ],
   "release": {
-    "owner": "总协调＋各负责人",
+    "owner": "公开网页发布负责人",
     "status": "done",
-    "statusLabel": "网页已上线 · 小程序待验收",
-    "title": "d582196 网页发布与后续增量边界",
-    "summary": "scoped commit 已推送，Actions 构建／部署成功，完整版与 Demo 的公网起名页均已实际读取。后续本地增量不属于此提交。",
+    "statusLabel": "网页已上线 · 公网整局刷新待复验",
+    "title": "53e44f7 Demo 网页与共享体验更新",
+    "summary": "公开功能快照已推送并部署；公网命名页与脚本哈希已核对，同哈希正式产物完成 20 段、结局、回退和刷新回归。",
     "deliverables": [
-      "d582196：暂存快照的 ci、check、lint、build、package:minitool 通过",
-      "Actions 52543606503：build 与 deploy 成功",
-      "公网入口与首屏 DOM 通过；不冒充公网整局回归",
-      "本地后续文本、道具与高清宣发图待另行集成验收"
+      "像素界面、音频、设置与 Demo 导航的已验收集成快照",
+      "Actions 52969305289：build 与 deploy 成功",
+      "公网命名页可读，demo-DcswAD-8.js 与本地构建哈希一致",
+      "同哈希正式产物 20 段、两岁结局、网页回退、刷新与夜间保留通过"
     ],
     "blockers": [
-      "小程序 ZIP 约 3.20／3.17 MiB，高于建议 2 MiB，先优化体积",
-      "官方小程序模拟器与真机尚未验收；未上传、未送审",
-      "视觉数据一致性 P0／P1 已通过总协调复验；公网仍需下一次部署，其他本地增量继续按评审验收"
+      "本机 Chrome 公网 JS 下载多次 pending，不冒称公网整局刷新通过",
+      "小红书跨工具导航 network request failed 仍需平台／稳定网络复测",
+      "评论分享未实施；小工具安全区与设备听感另行验收"
     ],
     "links": [
-      { "label": "线上完整版", "url": "https://mogeko020715-wq.github.io/border-collie-game/" },
-      { "label": "线上 Demo", "url": "https://mogeko020715-wq.github.io/border-collie-game/demo.html" },
-      { "label": "部署记录", "url": "https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52543606503" },
-      { "label": "发布候选与实际结果", "url": "../release-candidate-manifest.md" },
-      { "label": "交接记录", "url": "HANDOFFS.md" }
+      {
+        "label": "线上完整版",
+        "url": "https://mogeko020715-wq.github.io/border-collie-game/"
+      },
+      {
+        "label": "线上 Demo",
+        "url": "https://mogeko020715-wq.github.io/border-collie-game/demo.html"
+      },
+      {
+        "label": "部署记录",
+        "url": "https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52969305289"
+      },
+      {
+        "label": "发布候选与实际结果",
+        "url": "../release-candidate-manifest.md"
+      },
+      {
+        "label": "交接记录",
+        "url": "HANDOFFS.md"
+      }
     ]
   }
 }

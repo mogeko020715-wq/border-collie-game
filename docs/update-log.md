@@ -1807,3 +1807,14 @@
 - 素材页 `http://127.0.0.1:4184/art/pixel-avatar-study/index.html` 提供当前头像／幼年参考／原创头像对照、PixelSpec、PNG、8 倍预览与 QA 下载。
 - 渲染 QA 为 pass，无 failed／warned；outline 未启用，相关检查按源文件跳过。手机与桌面实图见 `docs/screenshots/pixel-avatar-study/`。
 - `export:art`、`check`、`lint`、双版本构建通过。四毛色、表情与动作待用户确认后扩展，尚未接入正式游戏或发布。
+
+
+## 2026-12-31 · 公开网页 Demo 与共享体验更新
+
+- 用户明确授权当前 Demo 提交 GitHub 并更新网页。公开功能提交为 `bfc6f40`，当前公开功能快照为 `53e44f7`；后者只从版本库移出误带入的旧头像研究静态预览，本地原文件保留，未改写 Git 历史。
+- 本次公开此前已验收的像素界面、日夜外观、音乐与音效、简化设置、真实数据映射修复、剧情修订及 Demo→完整版导航。Demo 继续为 20 段、两岁结局与独立存档；评论分享仍未实施，技能代码沿用此前发布范围，不宣称文本终审完成。
+- `compat:css`、`check`、全量 `lint`、双版本构建均通过。另从暂存快照独立执行 `npm ci`、`check`、`lint`、`build`，确认无未提交运行依赖；18 个音频、16 张主角图及 3 张出生背景齐全。
+- [Actions 52969305289](https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52969305289) 的 build／deploy 均成功。[线上 Demo](https://mogeko020715-wq.github.io/border-collie-game/demo.html) 实际读取到新的命名页，脚本为 `demo-DcswAD-8.js`；公网下载脚本与本地构建的 SHA-256 均为 `bc7bfb4335769aba0bae52a15c7b786593cb3466d999a53a58868ab83521d592`。
+- 本机 Chrome 多次在公网 JS 请求 pending 时停留启动页，直接公网整局刷新回归未记为通过。使用上述同哈希正式产物经本地 HTTP 实测：命名→两幕开场→20 次真实选项→两岁结局→普通网页完整版回退，随后刷新仍保留 20 段历史、名字与夜间外观；390×844 无横向溢出，脚本异常和资源错误均为 0。
+- 实图：`docs/screenshots/navigation/public-artifact-demo-live-20261231.png`、`public-artifact-demo-fallback-20261231.png`，另有公网实际加载的 `github-demo-live-20261231.png`、`github-demo-fallback-20261231.png`。
+- 小红书真实跨工具导航仍待稳定网络／平台确认 `navigateToMiniTool:fail network request failed`；普通网页回退通过不等于手机导航已修复。本轮未打包、上传或送审小工具，未修改价格，未开始评论分享。
