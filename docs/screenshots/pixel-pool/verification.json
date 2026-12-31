@@ -1,0 +1,83 @@
+[
+  {
+    "label": "native-profile",
+    "avatar": true,
+    "body": true,
+    "cg": false,
+    "width": 390
+  },
+  {
+    "label": "native-story",
+    "scene": true,
+    "cg": false
+  },
+  {
+    "label": "native-companion",
+    "actor": true,
+    "background": false
+  },
+  {
+    "label": "native-opening",
+    "pixel": true,
+    "cg": false
+  },
+  {
+    "label": "production-cg-requests",
+    "requests": []
+  },
+  {
+    "label": "demo-original",
+    "pixel": true,
+    "cg": false
+  },
+  {
+    "label": "archive-index",
+    "cards": 4,
+    "preferred": "http://127.0.0.1:4184/art/pixel-game-assets/index.html"
+  },
+  {
+    "label": "archive-detailed-image",
+    "href": "/art/cg-archive/scene-plates/city-play.webp"
+  },
+  {
+    "label": "archive-scene-requests",
+    "requests": [
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/index.html",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/city.html",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/preview.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/preview.compat.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/city-play.webp",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/preview.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:4184/art/cg-archive/scene-plates/city-play.webp",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "label": "failed-resources",
+    "requests": []
+  },
+  {
+    "label": "runtime-errors",
+    "errors": []
+  }
+]

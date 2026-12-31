@@ -23,7 +23,7 @@ export default function ScenePlatePreview({ game, companion, interaction, animat
         <button type="button" className={!detailed ? 'active' : ''} aria-pressed={!detailed} onClick={() => setDetailed(false)}>原像素背景</button>
         <span>只切换画面，不改存档</span>
       </div>
-      <RelationshipPhoto key={detailed ? 'detailed' : 'pixel'} game={game} companion={companion} interaction={interaction} animate={animate} detailed={detailed} />
+      <RelationshipPhoto key={detailed ? 'detailed' : 'pixel'} game={game} companion={companion} interaction={interaction} animate={animate} archive={detailed} />
     </div>
   )
 }

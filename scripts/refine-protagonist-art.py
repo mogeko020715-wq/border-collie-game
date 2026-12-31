@@ -7,8 +7,8 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs/design-previews/protagonist-refinement/original'
-OUTPUT = ROOT / 'public/art/protagonist-refinement'
-RUNTIME = ROOT / 'public/protagonist'
+OUTPUT = ROOT / 'public/art/cg-archive/protagonist'
+RUNTIME = ROOT / 'public/art/cg-archive/protagonist-runtime'
 QA = ROOT / 'docs/design-previews/protagonist-refinement/qa'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 RUNTIME.mkdir(parents=True, exist_ok=True)
@@ -136,11 +136,11 @@ for column, coat in enumerate(['black-white', *palettes]):
         runtime_path = RUNTIME / (pose + '.webp' if coat == 'black-white' else f'{coat}/{pose}.webp')
         runtime_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(asset_path, runtime_path)
-        variants.append({'coat': coat, 'pose': pose, 'file': pose + '.webp' if coat == 'black-white' else f'{coat}/{pose}.webp', 'runtime': f'protagonist/{pose}.webp' if coat == 'black-white' else f'protagonist/{coat}/{pose}.webp', 'bytes': asset_path.stat().st_size})
+        variants.append({'coat': coat, 'pose': pose, 'file': pose + '.webp' if coat == 'black-white' else f'{coat}/{pose}.webp', 'runtime': f'cg-archive/protagonist-runtime/{pose}.webp' if coat == 'black-white' else f'cg-archive/protagonist-runtime/{coat}/{pose}.webp', 'bytes': asset_path.stat().st_size})
     ImageDraw.Draw(coat_review).text((column * 320 + 16, 15), coat, fill='#465747')
 coat_review.save(QA / 'coat-review.png')
 manifest = {
-    'status': 'full-version-local-integration',
+    'status': 'archive-reference-only',
     'art_source': 'existing',
     'route': 'user-provided-reference-local-processing',
     'generation': False,

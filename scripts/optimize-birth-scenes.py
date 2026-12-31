@@ -3,7 +3,7 @@ from PIL import Image, ImageOps
 
 root = Path(__file__).resolve().parents[1]
 source = root / 'docs/design-previews/birth-scenes/original'
-output = root / 'public/birth-scenes'
+output = root / 'public/art/cg-archive/birth-scenes'
 output.mkdir(parents=True, exist_ok=True)
 
 for home in ('city', 'country', 'grassland'):

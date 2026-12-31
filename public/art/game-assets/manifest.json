@@ -508,6 +508,13 @@
       "description": "点击绿恐龙、护肘衣、旧网球和塑料雨衣，查看独立原画与单次小动作。"
     },
     {
+      "id": "demo-ending",
+      "title": "两岁结局 · B 版旅程分流",
+      "category": "结局互动",
+      "file": "demo-ending.html",
+      "description": "使用正式告别页与旅程选择层；三步旅程、纪念入口和继续失败回退均可操作，不读写真实存档。"
+    },
+    {
       "id": "playground-city",
       "title": "市中心 · 玩耍与照片",
       "category": "场景动效",
@@ -528,5 +535,10 @@
       "file": "playground-grassland.html",
       "description": "播放双方拉扯，点击照片查看背面。"
     }
-  ]
+  ],
+  "storyScenePreview": {
+    "file": "../story-scenes/index.html",
+    "count": 52,
+    "status": "candidates-not-integrated"
+  }
 }

@@ -1,0 +1,254 @@
+[
+  {
+    "size": [
+      320,
+      568
+    ],
+    "text": {
+      "top": 432.359375,
+      "bottom": 468.640625,
+      "left": 21,
+      "right": 299,
+      "width": 278,
+      "height": 36.28125
+    },
+    "actions": {
+      "top": 478.640625,
+      "bottom": 522.640625,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 44
+    },
+    "next": {
+      "top": 530.640625,
+      "bottom": 574.640625,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 44
+    },
+    "visual": {
+      "top": 178.359375,
+      "bottom": 363.359375,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 185
+    },
+    "card": {
+      "top": 225,
+      "bottom": 504,
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "height": 279
+    },
+    "main": {
+      "top": 225,
+      "bottom": 504,
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "height": 279
+    },
+    "mainClient": 279,
+    "mainScroll": 279,
+    "mainScrollTop": 0,
+    "textMovesOnScroll": false,
+    "overlapHeight": 0,
+    "textClient": 36,
+    "textScroll": 36,
+    "cardOverflow": "hidden auto",
+    "contentOverflow": "visible"
+  },
+  {
+    "size": [
+      320,
+      520
+    ],
+    "text": {
+      "top": 408.359375,
+      "bottom": 444.640625,
+      "left": 21,
+      "right": 299,
+      "width": 278,
+      "height": 36.28125
+    },
+    "actions": {
+      "top": 454.640625,
+      "bottom": 498.640625,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 44
+    },
+    "next": {
+      "top": 506.640625,
+      "bottom": 550.640625,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 44
+    },
+    "visual": {
+      "top": 154.359375,
+      "bottom": 339.359375,
+      "left": 18,
+      "right": 302,
+      "width": 284,
+      "height": 185
+    },
+    "card": {
+      "top": 225,
+      "bottom": 456,
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "height": 231
+    },
+    "main": {
+      "top": 225,
+      "bottom": 456,
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "height": 231
+    },
+    "mainClient": 231,
+    "mainScroll": 231,
+    "mainScrollTop": 0,
+    "textMovesOnScroll": false,
+    "overlapHeight": 0,
+    "textClient": 36,
+    "textScroll": 36,
+    "cardOverflow": "hidden auto",
+    "contentOverflow": "visible"
+  },
+  {
+    "size": [
+      360,
+      600
+    ],
+    "text": {
+      "top": 448.359375,
+      "bottom": 484.640625,
+      "left": 21,
+      "right": 339,
+      "width": 318,
+      "height": 36.28125
+    },
+    "actions": {
+      "top": 494.640625,
+      "bottom": 538.640625,
+      "left": 18,
+      "right": 342,
+      "width": 324,
+      "height": 44
+    },
+    "next": {
+      "top": 546.640625,
+      "bottom": 590.640625,
+      "left": 18,
+      "right": 342,
+      "width": 324,
+      "height": 44
+    },
+    "visual": {
+      "top": 194.359375,
+      "bottom": 379.359375,
+      "left": 18,
+      "right": 342,
+      "width": 324,
+      "height": 185
+    },
+    "card": {
+      "top": 225,
+      "bottom": 536,
+      "left": 0,
+      "right": 360,
+      "width": 360,
+      "height": 311
+    },
+    "main": {
+      "top": 225,
+      "bottom": 536,
+      "left": 0,
+      "right": 360,
+      "width": 360,
+      "height": 311
+    },
+    "mainClient": 311,
+    "mainScroll": 311,
+    "mainScrollTop": 0,
+    "textMovesOnScroll": false,
+    "overlapHeight": 0,
+    "textClient": 36,
+    "textScroll": 36,
+    "cardOverflow": "hidden auto",
+    "contentOverflow": "visible"
+  },
+  {
+    "size": [
+      390,
+      600
+    ],
+    "text": {
+      "top": 448.359375,
+      "bottom": 484.640625,
+      "left": 21,
+      "right": 369,
+      "width": 348,
+      "height": 36.28125
+    },
+    "actions": {
+      "top": 494.640625,
+      "bottom": 538.640625,
+      "left": 18,
+      "right": 372,
+      "width": 354,
+      "height": 44
+    },
+    "next": {
+      "top": 546.640625,
+      "bottom": 590.640625,
+      "left": 18,
+      "right": 372,
+      "width": 354,
+      "height": 44
+    },
+    "visual": {
+      "top": 194.359375,
+      "bottom": 379.359375,
+      "left": 18,
+      "right": 372,
+      "width": 354,
+      "height": 185
+    },
+    "card": {
+      "top": 225,
+      "bottom": 536,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 311
+    },
+    "main": {
+      "top": 225,
+      "bottom": 536,
+      "left": 0,
+      "right": 390,
+      "width": 390,
+      "height": 311
+    },
+    "mainClient": 311,
+    "mainScroll": 311,
+    "mainScrollTop": 0,
+    "textMovesOnScroll": false,
+    "overlapHeight": 0,
+    "textClient": 36,
+    "textScroll": 36,
+    "cardOverflow": "hidden auto",
+    "contentOverflow": "visible"
+  }
+]

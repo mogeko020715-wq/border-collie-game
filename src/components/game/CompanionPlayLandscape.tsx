@@ -6,10 +6,10 @@ import { IS_DEMO } from '../../game/edition'
 
 interface CompanionPlayLandscapeProps {
   home: HomeKey
-  detailed?: boolean
+  archive?: boolean
 }
 
-export default function CompanionPlayLandscape({ home, detailed = true }: CompanionPlayLandscapeProps) {
-  if (detailed && !IS_DEMO) return <ScenePlate home={home} mode="play" width="600" height="300" />
+export default function CompanionPlayLandscape({ home, archive = false }: CompanionPlayLandscapeProps) {
+  if (archive && !IS_DEMO) return <ScenePlate home={home} mode="play" width="600" height="300" />
   return <PixelSprite data={pixelLandscape(home, true)} width="600" height="300" preserveAspectRatio="xMidYMid slice" />
 }

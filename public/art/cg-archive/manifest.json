@@ -1,0 +1,24 @@
+{
+  "status": "archive-reference-only",
+  "preferred": {
+    "source": "src/game/pixel-*.ts",
+    "library": "public/art/pixel-game-assets/",
+    "reason": "玩家测试更认可原生像素的简洁与亲切"
+  },
+  "archive": {
+    "protagonist": "public/art/cg-archive/protagonist/",
+    "protagonistRuntimeBackup": "public/art/cg-archive/protagonist-runtime/",
+    "scenePlates": "public/art/cg-archive/scene-plates/",
+    "birthScenes": "public/art/cg-archive/birth-scenes/",
+    "grainStudy": "public/art/cg-archive/grain-study/",
+    "originalSources": "docs/design-previews/"
+  },
+  "productionFallbacks": {
+    "avatar": "BorderColliePortrait → pixelPortrait",
+    "figure": "DogFigure → pixelDogFigure",
+    "birth": "KeepsakeIllustration → pixelLandscape",
+    "play": "CompanionPlayLandscape → pixelLandscape",
+    "region": "RegionChapterCover → pixelLandscape"
+  },
+  "runtimePolicy": "即梦文件只作归档预览，正式游戏不得重新引用，除非玩家另行确认。"
+}

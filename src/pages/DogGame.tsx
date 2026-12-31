@@ -699,16 +699,16 @@ export default function DogGame() {
 
       {resetOpen && (
         <GameDialog
-          title="要重新开始吗？"
+          title="去平行宇宙重新开始？"
           titleId="restart-title"
-          description="重新开始后，出生地、性别、毛色、同窝排行和家庭伙伴会重新随机。当前成长册会重置，图鉴、性格标签和成年称号继续保留。"
+          description="新世界的家庭伙伴、性别、毛色和同窝排行会重新随机，出生地可以随机或自选。当前成长册会重置，图鉴、性格标签和成年称号继续保留。"
           icon={<PixelUiIcon name="restart" size={28} />}
           onClose={() => setResetOpen(false)}
         >
           {legacy.endings.length > 0 && (
             <div className="home-preference">
-              <span>下次出生地</span>
-              <div role="group" aria-label="选择下次出生地">
+              <span>新世界的出生地</span>
+              <div role="group" aria-label="选择新世界的出生地">
                 <button className={nextHome === 'random' ? 'selected' : ''} onClick={() => setNextHome('random')} aria-pressed={nextHome === 'random'}>随机</button>
                 {(['city', 'country', 'grassland'] as HomeKey[]).map((home) => (
                   <button className={nextHome === home ? 'selected' : ''} key={home} onClick={() => setNextHome(home)} aria-pressed={nextHome === home}><PixelUiIcon name="home" size={13} />{HOME_META[home].short}</button>

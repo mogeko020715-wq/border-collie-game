@@ -17,6 +17,8 @@ import { exportPixelGameAssets } from './export-pixel-game-assets'
 import { exportScenePlates } from './export-scene-plates'
 import { exportBirthScenes } from './export-birth-scenes'
 import { exportProtagonistRefinement } from './export-protagonist-refinement'
+import { exportCgGrainStudy } from './export-cg-grain-study'
+import { exportStoryScenes } from './export-story-scenes'
 import { exportUiSystemStudies } from './export-ui-system-studies'
 import { CompanionPropSvg } from '../src/components/game/CompanionPropArt'
 import { FullVersionEarlyStoriesCard, FullVersionJourneyCard, FullVersionOverviewCard } from '../src/components/game/FullVersionInfoCards'
@@ -59,8 +61,8 @@ const companionFiles: Record<string, string> = {
 }
 const coats = Object.keys(COAT_META) as CoatKey[]
 const homes = Object.keys(HOME_META) as HomeKey[]
-const protagonistSourceDirectory = path.resolve('public/art/protagonist-refinement')
-const protagonistRuntimeDirectory = path.resolve('public/protagonist')
+const protagonistSourceDirectory = path.resolve('public/art/cg-archive/protagonist')
+const protagonistRuntimeDirectory = path.resolve('public/art/cg-archive/protagonist-runtime')
 const protagonistManifest = JSON.parse(fs.readFileSync(path.join(protagonistSourceDirectory, 'manifest.json'), 'utf8')) as {
   variants: { file: string }[]
   assets: { pose: string; size: [number, number] }[]
@@ -184,6 +186,7 @@ const animationPreviews = [
   ...simpleAnimationPreviews,
   { id: 'companion-props', title: '猫伙伴 · 布偶与小鱼干', category: '伙伴道具', file: 'companion-props.html', description: '切换互动与照片月龄，检查真实道具、历史体型和照片背面。' },
   { id: 'keepsake-motions', title: '回忆物 · 四位新成员', category: '回忆物动效', file: 'keepsake-motions.html', description: '点击绿恐龙、护肘衣、旧网球和塑料雨衣，查看独立原画与单次小动作。' },
+  { id: 'demo-ending', title: '两岁结局 · B 版旅程分流', category: '结局互动', file: 'demo-ending.html', description: '使用正式告别页与旅程选择层；三步旅程、纪念入口和继续失败回退均可操作，不读写真实存档。' },
   ...homes.map(home => ({ id: `playground-${home}`, title: `${HOME_META[home].short} · 玩耍与照片`, category: '场景动效', file: `playground-${home}.html`, description: '播放双方拉扯，点击照片查看背面。' })),
 ]
 const manifest = {
@@ -200,6 +203,7 @@ const manifest = {
   avatarFrames: AVATAR_FRAMES.map(frame => ({ id: frame.id, file: `avatar-frames/${frame.id}.svg` })),
   companionProps: ['cloth-doll', 'fish'].map(id => ({ id, file: `props/${id}.svg` })),
   animationPreviews,
+  storyScenePreview: { file: '../story-scenes/index.html', count: 52, status: 'candidates-not-integrated' },
 }
 fs.writeFileSync(path.join(outputDirectory, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)
 
@@ -226,7 +230,7 @@ const html = `<!doctype html>
 </style>
 </head>
 <body><main>
-<header><h1>小狗在人间 · 原图素材库</h1><p>共 ${svgAssetCount} 张独立 SVG。由游戏内同一套组件直接导出，不是效果截图，也不包含动画播放。</p><p>重新生成：<code>npm run export:art</code> · 文件清单：<code>manifest.json</code></p><p><a href="animations.html">浏览动画与互动预览 →</a></p><p><a href="full-version.html">查看完整版内容图鉴 →</a></p><p><a href="../promo/index.html">查看本次更新宣发图 →</a></p><p><a href="../avatar-style-studies/index.html">头像风格研究室（设计提案，未接入游戏） →</a></p><p><a href="../pixel-game-assets/index.html">像素伙伴完整素材库（102 张原生像素＋3 张信息卡） →</a></p><p><a href="../../scene-plates/index.html">三地细腻场景测试（可切换原稿） →</a></p><p><a href="../ui-system-studies/index.html">像素界面系统（B 已选定，日夜预览） →</a></p><p><a href="../birth-scenes/index.html">三地出生背景 CG（完整版开场） →</a></p><p><a href="../protagonist-refinement/index.html">四毛色主角精修（完整版已接入） →</a></p></header>
+<header><h1>小狗在人间 · 原图素材库</h1><p>共 ${svgAssetCount} 张独立 SVG。由游戏内同一套组件直接导出，不是效果截图，也不包含动画播放。</p><p>重新生成：<code>npm run export:art</code> · 文件清单：<code>manifest.json</code></p><p><a href="animations.html">浏览动画与互动预览 →</a></p><p><a href="full-version.html">查看完整版内容图鉴 →</a></p><p><a href="../promo/index.html">查看本次更新宣发图 →</a></p><p><a href="../avatar-style-studies/index.html">头像风格研究室（设计提案，未接入游戏） →</a></p><p><a href="../pixel-game-assets/index.html">像素伙伴完整素材库（102 张原生像素＋3 张信息卡） →</a></p><p><a href="../story-scenes/index.html">诊所／新窝／洗澡中性场景（52 张候选，未接入剧情） →</a></p><p><a href="../cg-archive/scene-plates/index.html">即梦场景归档对照 →</a></p><p><a href="../ui-system-studies/index.html">像素界面系统（B 已选定，日夜预览） →</a></p><p><a href="../cg-archive/birth-scenes/index.html">即梦出生 CG 归档 →</a></p><p><a href="../cg-archive/protagonist/index.html">即梦主角归档对照 →</a></p><p><a href="../cg-archive/index.html">即梦素材归档总目录（只读参考） →</a></p><p><a href="../cg-archive/grain-study/index.html">颗粒后处理试验归档 →</a></p></header>
 ${sections.map(([title, content]) => `<section><h2>${title}</h2><div class="grid">${content}</div></section>`).join('\n')}
 <footer>源码：<code>src/components/game/</code>。修改原组件后重新导出，避免本目录与游戏画面不一致。</footer>
 </main></body></html>`
@@ -236,6 +240,7 @@ const featuredAnimation = animationPreviews[0]
 const activityAnimations = animationPreviews.filter(item => item.category === '主线互动').slice(1)
 const propAnimations = animationPreviews.filter(item => item.category === '伙伴道具')
 const keepsakeAnimations = animationPreviews.filter(item => item.category === '回忆物动效')
+const endingAnimations = animationPreviews.filter(item => item.category === '结局互动')
 const sceneAnimations = animationPreviews.filter(item => item.category === '场景动效')
 const animationsHtml = `<!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -244,12 +249,14 @@ const animationsHtml = `<!doctype html>
 :root{color-scheme:light;--paper:#f8f4e9;--ink:#30372f;--muted:#73766a;--green:#566f56;--line:#dcd5c3}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#e9e5d9;font-family:'PingFang SC','Microsoft YaHei',sans-serif}main{max-width:1160px;margin:auto;padding:28px 20px 50px}a{color:var(--green)}nav{margin-bottom:18px;font-size:12px}header{max-width:720px;margin-bottom:24px}header>span{color:var(--muted);font-size:10px;letter-spacing:.14em}h1{margin:6px 0 10px;font-family:'Songti SC',serif;font-size:30px}header p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}h2{margin:0 0 12px;font-family:'Songti SC',serif;font-size:21px}.animation-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.animation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 17px 13px}.animation-heading span{color:var(--muted);font-size:10px;letter-spacing:.08em}.animation-heading h3{margin:4px 0 0;font-family:'Songti SC',serif;font-size:20px}.animation-heading a{flex:none;margin-top:5px;font-size:11px}.animation-description{margin:0;padding:0 17px 14px;color:var(--muted);font-size:12px;line-height:1.7}.animation-frame{display:block;width:100%;height:610px;border:0;border-top:1px solid var(--line);background:#e9e5d9}.featured{max-width:660px;margin:0 auto 30px}.featured .animation-frame{height:640px}.scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.scene-grid .animation-heading{display:block}.scene-grid .animation-heading a{display:inline-block;margin-top:8px}.scene-grid .animation-frame{height:540px}.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}.activity-grid .animation-heading{display:block}.activity-grid .animation-heading a{display:inline-block;margin-top:8px}.activity-grid .animation-frame{height:690px}.prop-grid{grid-template-columns:minmax(0,560px)}.prop-grid .animation-frame{height:620px}.library-note{margin:24px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:rgba(248,244,233,.7);font-size:11px;line-height:1.8}footer{margin-top:20px;color:var(--muted);font-size:11px;line-height:1.8}@media(max-width:900px){.scene-grid,.activity-grid{grid-template-columns:1fr}.scene-grid .animation-card,.activity-grid .animation-card{max-width:560px;width:100%;margin:auto}}@media(max-width:560px){main{padding:20px 12px 36px}h1{font-size:25px}.animation-frame,.featured .animation-frame{height:640px}.scene-grid .animation-frame{height:570px}.animation-heading h3{font-size:18px}}
 </style></head><body><main>
 <nav><a href="index.html">← 返回原图素材库</a></nav>
-<header><span>MOTION & INTERACTION</span><h1>动画与互动</h1><p>当前 ${animationPreviews.filter(item => item.category === '主线互动').length} 组主线互动、${sceneAnimations.length} 组地区动效、${propAnimations.length} 组伙伴道具、${keepsakeAnimations.length} 组回忆物动效。全部来自游戏的真实组件与当前样式，可以在页面内直接操作；不会读取或写入真实存档。</p></header>
+<header><span>MOTION & INTERACTION</span><h1>动画与互动</h1><p>当前 ${animationPreviews.filter(item => item.category === '主线互动').length} 组主线互动、${sceneAnimations.length} 组地区动效、${propAnimations.length} 组伙伴道具、${keepsakeAnimations.length} 组回忆物动效、${endingAnimations.length} 组结局互动。全部来自游戏的真实组件与当前样式，可以在页面内直接操作；不会读取或写入真实存档。</p></header>
 <section class="animation-card featured" aria-labelledby="featured-title">
 <div class="animation-heading"><div><span>${featuredAnimation.category}</span><h3 id="featured-title">${featuredAnimation.title}</h3></div><a href="${featuredAnimation.file}">单独打开 →</a></div>
 <p class="animation-description">${featuredAnimation.description}</p>
 <iframe class="animation-frame" src="${featuredAnimation.file}?embed=1" title="${featuredAnimation.title}互动预览"></iframe>
 </section>
+<h2>结局与下一段旅程</h2>
+<div class="activity-grid prop-grid">${endingAnimations.map(item => `<section class="animation-card"><div class="animation-heading"><div><span>${item.category}</span><h3>${item.title}</h3></div><a href="${item.file}">单独打开 →</a></div><p class="animation-description">${item.description}</p><iframe class="animation-frame" loading="lazy" src="${item.file}?embed=1" title="${item.title}互动预览"></iframe></section>`).join('')}</div>
 <h2>更多同住互动</h2>
 <div class="activity-grid">${activityAnimations.map(item => `<section class="animation-card"><div class="animation-heading"><div><span>${item.category}</span><h3>${item.title}</h3></div><a href="${item.file}">单独打开 →</a></div><p class="animation-description">${item.description}</p><iframe class="animation-frame" loading="lazy" src="${item.file}?embed=1" title="${item.title}互动预览"></iframe></section>`).join('')}</div>
 <h2>伙伴道具与旧互动</h2>
@@ -277,6 +284,7 @@ for (const home of homes) {
 }
 fs.copyFileSync('src/pages/DogGame.css', path.join(outputDirectory, 'playground.css'))
 fs.copyFileSync('src/pages/DogGame.compat.css', path.join(outputDirectory, 'playground.compat.css'))
+fs.copyFileSync('src/components/design/ui-system-pocket.css', path.join(outputDirectory, 'pocket.css'))
 fs.copyFileSync('docs/screenshots/full-version/play-rework.mp4', path.join(outputDirectory, 'play-rework.mp4'))
 fs.writeFileSync(path.join(outputDirectory, 'playground.js'), `if (new URLSearchParams(window.location.search).has('embed')) {\n  document.querySelector('.preview-shell').classList.add('is-embedded')\n  document.querySelector('.preview-header').hidden = true\n  document.querySelector('.preview-nav').hidden = true\n}\ndocument.querySelector('#replay').addEventListener('click', () => {\n  const scene = document.querySelector('.companion-play-scene')\n  scene.classList.remove('is-playing')\n  void scene.offsetWidth\n  scene.classList.add('is-playing')\n})\ndocument.querySelector('.preview-shell').addEventListener('click', (event) => {\n  const photo = event.target.closest('.relationship-photo')\n  if (!photo) return\n  const flipped = photo.classList.toggle('is-flipped')\n  photo.setAttribute('aria-pressed', String(flipped))\n  photo.setAttribute('aria-label', flipped ? '查看照片正面' : '查看照片背面')\n  document.querySelector('.relationship-photo-hint').textContent = flipped ? '点击照片返回画面' : '点击照片查看背面'\n})\n`)
 execFileSync(path.resolve('node_modules/.bin/esbuild'), [
@@ -309,10 +317,19 @@ execFileSync(path.resolve('node_modules/.bin/esbuild'), [
 ], { stdio: 'pipe' })
 const keepsakeMotionsHtml = `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>回忆物 · 四位新成员</title><link rel="stylesheet" href="playground.css"><link rel="stylesheet" href="playground.compat.css"><style>body{margin:0;background:#e9e5d9}.art-tug-preview{height:auto;min-height:100vh;max-width:560px;margin:auto;padding:22px 14px 36px;border:0;border-radius:0;box-shadow:none}.art-tug-preview[data-embedded="true"]{min-height:0;padding-top:10px}.art-tug-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.art-tug-header span{color:#73766a;font-size:10px;letter-spacing:.12em}.art-tug-header h1{margin:4px 0 0;font-family:'Songti SC',serif;font-size:25px}.art-tug-header a{flex:none;color:#566f56;font-size:12px}.art-tug-note{margin:0 2px 15px;color:#73766a;font-size:12px;line-height:1.75}.art-tug-preview .keepsake-visual-collection{margin:0}</style></head><body><main class="dog-game" id="root"></main><script defer src="keepsake-motions-preview.js"></script></body></html>`
 fs.writeFileSync(path.join(outputDirectory, 'keepsake-motions.html'), keepsakeMotionsHtml)
+execFileSync(path.resolve('node_modules/.bin/esbuild'), [
+  'scripts/art-demo-ending-preview.tsx', '--bundle', '--minify', '--format=iife', '--platform=browser',
+  '--define:import.meta.env.DEV=false', '--define:process.env.NODE_ENV="production"',
+  `--outfile=${path.join(outputDirectory, 'demo-ending-preview.js')}`,
+], { stdio: 'pipe' })
+const demoEndingHtml = `<!doctype html><html lang="zh-CN" data-edition="demo"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>两岁结局 · B 版旅程分流</title><link rel="stylesheet" href="playground.css"><link rel="stylesheet" href="playground.compat.css"><link rel="stylesheet" href="pocket.css"><style>body{margin:0;background:#e9e5d9}.art-ending-preview{max-width:560px;margin:auto;padding:20px 14px 32px}.art-ending-preview .dog-game{min-height:0}.art-ending-preview .dog-game-shell{height:calc(100dvh - 220px);min-height:600px;max-height:800px}.art-ending-header{padding:0 4px 16px}.art-ending-header>span{color:#73766a;font-size:10px;letter-spacing:.1em}.art-ending-header h1{margin:6px 0 8px;font-family:'Songti SC',serif;font-size:25px}.art-ending-header p{margin:0;color:#73766a;font-size:11px;line-height:1.75}.art-ending-header>div{display:flex;gap:8px;margin-top:12px}.art-ending-header button{min-height:40px;padding:7px 11px;border:1px solid #b8c2b1;border-radius:3px;color:#3d5541;background:#fffdf7;cursor:pointer}.art-ending-notice{max-width:520px;margin:12px auto 0;color:#73766a;font-size:11px;line-height:1.7}.art-ending-preview .demo-journey-backdrop{padding-bottom:18px}.art-ending-preview.embedded{max-width:none;padding:0}.art-ending-preview.embedded .art-ending-header,.art-ending-preview.embedded .art-ending-notice{display:none}.art-ending-preview.embedded .dog-game-shell{height:100dvh;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}@media(max-width:600px){.art-ending-preview{padding:0}.art-ending-header{padding:16px}.art-ending-preview .dog-game-shell{height:calc(100dvh - 210px);min-height:540px}.art-ending-notice{padding:0 16px}.art-ending-preview.embedded .dog-game-shell{height:100dvh;min-height:0}}</style></head><body><div id="root"></div><script defer src="demo-ending-preview.js"></script></body></html>`
+fs.writeFileSync(path.join(outputDirectory, 'demo-ending.html'), demoEndingHtml)
 exportAvatarStyleStudies()
 exportPixelGameAssets()
 exportScenePlates()
 exportBirthScenes()
 exportProtagonistRefinement()
+exportCgGrainStudy()
+exportStoryScenes()
 exportUiSystemStudies()
 console.log(`已导出 ${svgAssetCount} 张 SVG 至 ${outputDirectory}`)

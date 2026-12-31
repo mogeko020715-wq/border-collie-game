@@ -1,9 +1,7 @@
 import { COAT_META } from '../../game/dog-story'
 import type { CoatKey } from '../../game/dog-story'
 import PixelSprite from './PixelSprite'
-import ProtagonistArt from './ProtagonistArt'
 import { pixelDogFigure } from '../../game/pixel-sprites'
-import { IS_DEMO } from '../../game/edition'
 
 interface DogFigureProps {
   name: string
@@ -22,10 +20,6 @@ interface DogFigureProps {
 
 export default function DogFigure({ name, coat, className = '', contextLabel = '两岁纪念插画', x, y, width, height, stage = 'adult', pose = 'sit', playDirection = 'right', expression = 'neutral' }: DogFigureProps) {
   const colors = COAT_META[coat]
-  if (!IS_DEMO && stage !== 'puppy' && pose !== 'tug') {
-    const refinedPose = pose === 'play' ? 'play' : pose === 'stand' ? 'stand' : 'sit'
-    return <ProtagonistArt coat={coat} pose={refinedPose} className={`border-collie-portrait keepsake-dog reference-dog-figure ${className}`} label={`${colors.label}边牧${name}的${contextLabel}`} x={x} y={y} width={width} height={height} />
-  }
   return (
     <PixelSprite data={pixelDogFigure(coat, stage, undefined, expression === 'relaxed')} className={`border-collie-portrait keepsake-dog ${className}`} label={`${colors.label}边牧${name}的${contextLabel}像素插画`} x={x} y={y} width={width} height={height}>
       <g className="dog-tail" fill={colors.dark}>

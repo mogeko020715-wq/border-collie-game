@@ -1,28 +1,39 @@
 {
   "overall": {
-    "label": "Demo 网页已更新 · 手机导航待复测",
-    "summary": "公开 Demo 已部署新像素界面与共享体验；同哈希正式产物完成 20 段、结局、回退和刷新回归。",
-    "nextStep": "直接打开线上 Demo 体验；公网整局刷新与小红书跨工具导航分别复测，评论分享继续后置。"
+    "label": "Demo 结局修复 · 集成复验通过",
+    "summary": "两岁告别页的滚动区与操作区已分离，B 版旅程分流进入正式组件；12 字名字、小屏、继续与重开均通过真实页面复验。",
+    "nextStep": "推送公开网页并核对部署；用户在新构建复测手机浏览器与小红书，平台导航另案处理。"
   },
   "metrics": [
-    {
-      "value": "4",
-      "label": "保底路线"
-    },
-    {
-      "value": "11",
-      "label": "已验收 outcome"
-    },
-    {
-      "value": "0",
-      "label": "本批视觉缺陷待修"
-    },
-    {
-      "value": "1",
-      "label": "官方验收待做"
-    }
+    { "value": "4", "label": "保底路线" },
+    { "value": "11", "label": "已验收 outcome" },
+    { "value": "0", "label": "本批视觉缺陷待修" },
+    { "value": "1", "label": "官方验收待做" }
   ],
   "tasks": [
+    {
+      "owner": "排版视觉＋总协调复验",
+      "status": "done",
+      "statusLabel": "本地修复与集成复验通过 · 待手机复测",
+      "title": "两岁结局阅读修复与 B 版分流接入",
+      "summary": "告别页正文、插画与纪念入口独立滚动，操作区分离；B 版继续与重开已进入正式组件，12 字名字和 320px 小屏通过。",
+      "deliverables": [
+        "P0：390／375／320 与桌面均无正文遮挡，滚动区与操作区分离",
+        "P1：选择下一段旅程、继续成长、重新开始与关闭回退真实可用",
+        "一次现有重开确认；取消保留 20 段，确认进入新命名且成年档案保留",
+        "真实 20 段、日夜、减少动态效果与独立发布快照检查"
+      ],
+      "blockers": [
+        "用户手机浏览器与小红书新构建仍需复测，反馈暂不关闭",
+        "小红书导航 network request failed 仍另案处理，评论分享不在本批",
+        "未接入场景候选的 lint 问题由对应负责人继续处理，不随本批发布"
+      ],
+      "links": [
+        { "label": "P0／P1 任务包", "url": "../tasks/demo-ending-player-test-priority.md" },
+        { "label": "本次手机反馈", "url": "feedback/user-2026-001.json" },
+        { "label": "集成复验", "url": "../demo-ending-player-fix-review.md" }
+      ]
+    },
     {
       "owner": "框架机制属性＋排版视觉",
       "status": "waiting",
@@ -41,18 +52,9 @@
         "真实手机通过前不送审，评论分享继续后置"
       ],
       "links": [
-        {
-          "label": "跳转任务包",
-          "url": "../tasks/demo-full-version-navigation.md"
-        },
-        {
-          "label": "后续评论方案",
-          "url": "../tasks/demo-restart-comment-plan.md"
-        },
-        {
-          "label": "已确认决定",
-          "url": "DECISIONS.md"
-        }
+        { "label": "跳转任务包", "url": "../tasks/demo-full-version-navigation.md" },
+        { "label": "后续评论方案", "url": "../tasks/demo-restart-comment-plan.md" },
+        { "label": "已确认决定", "url": "DECISIONS.md" }
       ]
     },
     {
@@ -73,18 +75,9 @@
         "未提交、上传或发布；评论分享和夜间设置不在本批"
       ],
       "links": [
-        {
-          "label": "设置简化任务包",
-          "url": "../tasks/settings-simplification.md"
-        },
-        {
-          "label": "总协调验收记录",
-          "url": "../settings-simplification-review.md"
-        },
-        {
-          "label": "像素设置实图",
-          "url": "../screenshots/settings-simplification/coordinator-main-mobile.png"
-        }
+        { "label": "设置简化任务包", "url": "../tasks/settings-simplification.md" },
+        { "label": "总协调验收记录", "url": "../settings-simplification-review.md" },
+        { "label": "像素设置实图", "url": "../screenshots/settings-simplification/coordinator-main-mobile.png" }
       ]
     },
     {
@@ -104,26 +97,11 @@
         "总协调未代改生产代码，未提交或发布"
       ],
       "links": [
-        {
-          "label": "修复任务包",
-          "url": "../tasks/visual-data-consistency-priority.md"
-        },
-        {
-          "label": "总协调复验",
-          "url": "../visual-data-consistency-review.md"
-        },
-        {
-          "label": "反馈已关闭",
-          "url": "feedback/agent-visual-2026-001.json"
-        },
-        {
-          "label": "猫活动结果实图",
-          "url": "../screenshots/integration-visual-cat-three-dogs-result.png"
-        },
-        {
-          "label": "四位住客实图",
-          "url": "../screenshots/integration-visual-opening-four-companions.png"
-        }
+        { "label": "修复任务包", "url": "../tasks/visual-data-consistency-priority.md" },
+        { "label": "总协调复验", "url": "../visual-data-consistency-review.md" },
+        { "label": "反馈已关闭", "url": "feedback/agent-visual-2026-001.json" },
+        { "label": "猫活动结果实图", "url": "../screenshots/integration-visual-cat-three-dogs-result.png" },
+        { "label": "四位住客实图", "url": "../screenshots/integration-visual-opening-four-companions.png" }
       ]
     },
     {
@@ -139,22 +117,11 @@
         "契约与测试证据保持一致",
         "页面提交锁与真实刷新随视觉样板另行验收"
       ],
-      "blockers": [
-        "机制契约已通过；页面锁、真实刷新和四路线后续集成结果见总协调验收卡"
-      ],
+      "blockers": ["机制契约已通过；页面锁、真实刷新和四路线后续集成结果见总协调验收卡"],
       "links": [
-        {
-          "label": "任务卡",
-          "url": "../tasks/companion-framework.md"
-        },
-        {
-          "label": "活动契约",
-          "url": "../tasks/companion-activity-contract.md"
-        },
-        {
-          "label": "当前结算",
-          "url": "../../src/game/dog-activities.ts"
-        }
+        { "label": "任务卡", "url": "../tasks/companion-framework.md" },
+        { "label": "活动契约", "url": "../tasks/companion-activity-contract.md" },
+        { "label": "当前结算", "url": "../../src/game/dog-activities.ts" }
       ]
     },
     {
@@ -175,14 +142,8 @@
         "新增改稿继续走审核 SOP，不自动标成人工已审"
       ],
       "links": [
-        {
-          "label": "任务卡",
-          "url": "../tasks/companion-story.md"
-        },
-        {
-          "label": "剧情池 SOP",
-          "url": "../story-pool/SOP.md"
-        }
+        { "label": "任务卡", "url": "../tasks/companion-story.md" },
+        { "label": "剧情池 SOP", "url": "../story-pool/SOP.md" }
       ]
     },
     {
@@ -198,18 +159,10 @@
         "独宠主人卡片，不显示猫狗空位",
         "狗拔河开始／操作中／结果实图"
       ],
-      "blockers": [
-        "伙伴资料页的真实偏好与共同纪念展示为后续任务"
-      ],
+      "blockers": ["伙伴资料页的真实偏好与共同纪念展示为后续任务"],
       "links": [
-        {
-          "label": "任务卡",
-          "url": "../tasks/companion-visual.md"
-        },
-        {
-          "label": "视觉评审",
-          "url": "../companion-activity-visual-review.md"
-        }
+        { "label": "任务卡", "url": "../tasks/companion-visual.md" },
+        { "label": "视觉评审", "url": "../companion-activity-visual-review.md" }
       ]
     },
     {
@@ -225,59 +178,36 @@
         "完整版与 Demo 各 50 个完整流程通过",
         "四路线实图和集成评审已归档"
       ],
-      "blockers": [
-        "伙伴资料页真实偏好与共同纪念展示为后续任务"
-      ],
+      "blockers": ["伙伴资料页真实偏好与共同纪念展示为后续任务"],
       "links": [
-        {
-          "label": "执行简报",
-          "url": "../companion-activity-implementation-brief.md"
-        },
-        {
-          "label": "已确认决定",
-          "url": "DECISIONS.md"
-        }
+        { "label": "执行简报", "url": "../companion-activity-implementation-brief.md" },
+        { "label": "已确认决定", "url": "DECISIONS.md" }
       ]
     }
   ],
   "release": {
     "owner": "公开网页发布负责人",
     "status": "done",
-    "statusLabel": "网页已上线 · 公网整局刷新待复验",
-    "title": "53e44f7 Demo 网页与共享体验更新",
-    "summary": "公开功能快照已推送并部署；公网命名页与脚本哈希已核对，同哈希正式产物完成 20 段、结局、回退和刷新回归。",
+    "statusLabel": "本地复验通过 · 待手机复测",
+    "title": "Demo 结局修复与原生像素归档",
+    "summary": "本批公开结局遮挡修复、B 版分流、原生像素与即梦归档及重开文案；不包含私有备份或未接入场景候选。",
     "deliverables": [
-      "像素界面、音频、设置与 Demo 导航的已验收集成快照",
-      "Actions 52969305289：build 与 deploy 成功",
-      "公网命名页可读，demo-DcswAD-8.js 与本地构建哈希一致",
-      "同哈希正式产物 20 段、两岁结局、网页回退、刷新与夜间保留通过"
+      "真实 20 段、12 字名字与四种尺寸，正文与操作区无重叠",
+      "继续回退单层、取消重开保留历史、确认重开保留成年档案",
+      "独立快照 ci／check／全量 lint／双版本构建通过",
+      "新 Demo 脚本 demo-Cz1vfOtq.js，原生像素旧资源请求为 0"
     ],
     "blockers": [
-      "本机 Chrome 公网 JS 下载多次 pending，不冒称公网整局刷新通过",
-      "小红书跨工具导航 network request failed 仍需平台／稳定网络复测",
-      "评论分享未实施；小工具安全区与设备听感另行验收"
+      "公开 Actions 与线上版本需在推送后核对",
+      "用户手机浏览器与小红书新构建仍需复测，反馈暂不关闭",
+      "平台导航网络错误与评论分享另案处理"
     ],
     "links": [
-      {
-        "label": "线上完整版",
-        "url": "https://mogeko020715-wq.github.io/border-collie-game/"
-      },
-      {
-        "label": "线上 Demo",
-        "url": "https://mogeko020715-wq.github.io/border-collie-game/demo.html"
-      },
-      {
-        "label": "部署记录",
-        "url": "https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52969305289"
-      },
-      {
-        "label": "发布候选与实际结果",
-        "url": "../release-candidate-manifest.md"
-      },
-      {
-        "label": "交接记录",
-        "url": "HANDOFFS.md"
-      }
+      { "label": "线上完整版", "url": "https://mogeko020715-wq.github.io/border-collie-game/" },
+      { "label": "线上 Demo", "url": "https://mogeko020715-wq.github.io/border-collie-game/demo.html" },
+      { "label": "修复复验", "url": "../demo-ending-player-fix-review.md" },
+      { "label": "发布候选与实际结果", "url": "../release-candidate-manifest.md" },
+      { "label": "交接记录", "url": "HANDOFFS.md" }
     ]
   }
 }

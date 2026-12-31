@@ -384,3 +384,43 @@ npm run export:art
 - 独立 Chrome 验证桌面 1280px、手机 390px，无破图、横向溢出、脚本异常或存储写入。实图位于 `docs/screenshots/pixel-avatar-study/`。
 - `scripts/export-pixel-avatar-study.tsx` 已接入 `export:art`。新稿先写入临时目录，strict QC 通过后才替换公开结果，不覆盖上一份验收结果。
 - 目前只有黑白幼犬头像，四毛色、表情与动作尚未扩展，也未接入正式游戏。待用户确认自己的画风方向后再继续。未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 原创幼犬头像方案撤回并清理
+
+- 用户决定继续使用即梦 CG，不再采用原创 64px 像素头像。该方案及其 PixelSpec、透明 PNG、预览页、实图、生成脚本和缓存已删除。
+- `export-art-assets.tsx` 的生成调用、原图素材库链接和 README 入口已移除；`npm run export:art` 已确认不会重新生成该方案。
+- 即梦 CG、四毛色派生图、`public/protagonist/` 运行资源、出生场景及现有真实互动均保留，没有删除用户参考素材或既有游戏内容。
+- `export:art`、`check`、`lint`、双版本构建通过。此段只作撤回留档，不将已删除方案列为候选，未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 即梦大头照颗粒感后处理测试
+
+- 用户希望不重绘，只放大即梦原稿颗粒并增强年代感。本次使用最新幼年边牧正面头像，原图保存于 `docs/design-previews/cg-grain-study/original/portrait.png`，未修改原 CG。
+- `scripts/cg-grain-study.py` 采用 Lanczos 缩小采样、轻微降饱和与暖色、MEDIANCUT 有限色板、NEAREST 邻近放大；无抖动、无扫描线、无图片生成或 API 调用。
+- 三版均为 768×768：轻度 `grain-192.png`（192 网格／32 色）、标准 `grain-128.png`（128 网格／28 色）、强颗粒 `grain-96.png`（96 网格／20 色）。实际效果是细节保留、平衡与街机感递增，而不是把原图换成另一张画。
+- 预览：`http://127.0.0.1:4184/art/cg-grain-study/index.html`，可切换强度并拖动分割线比较原图和处理后效果，支持 PNG／WebP 下载。
+- 独立 Chrome 验证三档切换、35% 分割位置、`aria-pressed`、图片加载与 390px 手机布局；无破图、脚本异常或存储写入。实图位于 `docs/screenshots/cg-grain-study/`。
+- `export:art`、`check`、`lint`、双版本构建通过。当前仅为后处理测试，未替换正式 CG 或发布；标准版是本次推荐平衡点，强颗粒只建议大图或纪念画面。
+
+
+
+## 2026-12-31 · 原生像素主用与即梦集中归档
+
+- 玩家反馈更喜欢项目原本的像素风格，而非即梦生成图。素材池已按“原生像素主用／即梦归档／后处理试验”重新切分，详见 `docs/asset-inventory.md`。
+- `BorderColliePortrait`、`DogFigure`、`KeepsakeIllustration`、`CompanionPlayLandscape`、`RegionChapterCover` 已恢复原生像素。幼犬、Demo 与原有拔河动画不变。
+- 即梦主角、出生背景、玩耍场景、运行备份与颗粒试验统一收至 `public/art/cg-archive/`，没有删除原始 CG。新增归档总目录 `index.html` 和机器可读 `manifest.json`。
+- `public/protagonist/`、`public/scene-plates/`、`public/birth-scenes/` 和旧的 `public/art/protagonist-refinement/`、`public/art/cg-grain-study/` 已迁移到归档目录。未使用的 `ProtagonistArt.tsx` 已移除。
+- `CompanionPlayLandscape` 使用独立 `archive` 开关，只在归档预览中读取即梦背景，正式游戏默认 `archive=false`。`ScenePlate` 的浏览器与 SSR 相对路径已按归档深度分别校正，首次加载和后续切换均不 404。
+- `export-scene-plates`、`export-birth-scenes`、`export-protagonist-refinement`、`export-cg-grain-study` 及运行备份路径均已同步；`AGENTS.md` 与素材 README 已明确默认入口。
+
+### 验收证据
+
+- 真实生产构建中，档案、前辈剧情、伙伴场景与出生开场均为原生像素，`/protagonist/`、`/scene-plates/`、`/birth-scenes/`、`/art/cg-archive/` 请求为 0。
+- Demo 保持原像素，未请求即梦资源。归档总目录可访问，原生像素素材库为首选入口。
+- 归档场景的“细腻背景／原像素背景”首次加载和切换均成功，`city-play.webp` 请求为 200；所有资源失败数为 0，浏览器脚本异常为 0。
+- `export:art`、`check`、`lint`、双版本构建通过。并行 Demo 结局任务曾短暂阻塞检查，未代改对方文件，最终全量检查已通过。
+- 实图：`docs/screenshots/pixel-pool/native-profile-mobile.png`、`native-story-mobile.png`、`native-companion-mobile.png`、`native-opening-mobile.png`、`demo-original-mobile.png`、`archive-index-desktop.png`、`archive-detailed-desktop.png`。数据：`verification.json`。
+- 未提交、打包、上传或发布。

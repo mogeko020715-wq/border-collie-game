@@ -2290,3 +2290,39 @@
 需要谁继续配合：
 - 用户可直接打开 https://mogeko020715-wq.github.io/border-collie-game/demo.html 体验新版。
 - 若用户浏览器能稳定完成刷新，可补充公网整局确认；小红书导航继续按原错误单独处理，不因网页发布而宣称已修复。
+
+
+## 2027-01-01 · 发布复验 → 总协调／用户：Demo 结局修复可公开推送
+
+任务状态：本地集成复验与发布快照检查通过；待公开部署及用户手机复测。
+
+已完成：
+- 真实 20 段 Demo、12 字名字、四种尺寸：滚动区与操作区分离，正文无按钮遮挡，纪念图可打开。
+- B 版继续成长与重新开始进入正式组件；继续回退单层，取消重开保留历史，确认进入新命名且成年档案保留。
+- 原生像素与即梦归档同时纳入；旧运行资源请求为 0，脚本与资源错误为 0。
+- 独立发布快照 `npm ci`、`check`、全量 `lint`、双版本构建通过；网页与小工具构建通过。
+
+未完成：
+- 公开 Actions、线上版本与用户手机浏览器／小红书新构建复测。
+- 平台导航网络错误和评论分享不在本批。
+
+修改文件：
+- `DemoEndingExperience.tsx`、`DemoFarewellCard.tsx`、新增 `DemoJourneyDialog.tsx`、结局 CSS 与素材预览。
+- 原生像素组件、`cg-archive`、对应导出脚本、`DogGame.tsx` 重开文案及审核记录。
+- 未接入 `StorySceneArt`、`pixel-story-scenes`、`export-story-scenes` 不纳入公开快照。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run check`、`npm run build`、`npm run build:minitool` 通过。
+- 当前全量 lint 被未接入候选 `scripts/export-story-scenes.tsx:60` 的未使用变量阻断；独立发布快照排除该候选后全量 lint 通过，未隐藏问题。
+- 真实 UI 回归通过，新脚本 `demo-Cz1vfOtq.js`。
+
+截图或文本包：
+- `docs/demo-ending-player-fix-review.md` 第八节。
+- `docs/screenshots/demo-ending-player-fix/coordinator-farewell-320x568.png` 与 `coordinator-choice-320x568.png`，均已回读。
+
+与其他 agent 的冲突：
+- 公开父节点为 `403ed4e`，本地私有备份提交 `cf8d190` 不推送。
+- 未接入场景候选由对应负责人继续处理，本任务不代改、不删除、不发布。
+
+需要谁继续配合：
+- 公开推送后核对 Actions 与线上脚本；用户在新网页／小工具包复测结局。反馈在用户手机确认前不关闭。

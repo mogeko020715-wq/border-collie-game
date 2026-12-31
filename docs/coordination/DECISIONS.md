@@ -197,3 +197,24 @@
 - 幼犬、Demo 与真正拔河动画继续使用原像素组件。其他伙伴、性格小像及连续动作没有在本批宣称统一。
 - 运行时资源必须位于 `public/protagonist/`，不能放入会被小工具打包排除的 `public/art/`。后续发布需检查 16 张 WebP 的资源存在、体积和手机加载。
 - 本决定只覆盖本地接入与验收，未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 放弃原创像素头像方案，继续使用即梦 CG
+
+- 用户明确表示不再需要原创 64px 像素头像，认为复杂刻画困难，决定继续使用即梦 CG。
+- 已删除 `public/art/pixel-avatar-study/`、`docs/design-previews/pixel-avatar-study/`、`docs/screenshots/pixel-avatar-study/`、`scripts/pixel-avatar-study.py`、`scripts/export-pixel-avatar-study.tsx` 及对应缓存。
+- `export:art` 的生成调用和素材库入口已同步移除，不会在下一次导出时重新生成。历史评审只作过程追溯，不代表该方案仍然有效。
+- 即梦参考图、四毛色派生 CG、出生背景、真实档案与互动场景全部保留；幼犬和 Demo 的原像素回退也继续保留，未扩大删除范围。
+- 本决定只影响原创头像候选，未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 玩家确认原生像素为默认，即梦素材转为归档
+
+- 测试玩家更喜欢项目原生像素风，而非即梦生成图。正式游戏的头像、全身形象、出生场景、地区章节与互动背景恢复使用 `src/game/pixel-*.ts` 和 `PixelSprite`。
+- 即梦生成的资源不再作为生产依赖，统一收至 `public/art/cg-archive/`，保留原图、派生图、场景和预览，不删除原始素材。
+- 后处理试验独立放在 `cg-archive/grain-study/`，不混入默认素材。归档总目录只标记 `archive-reference-only`。
+- `CompanionPlayLandscape` 的 `archive` 仅用于归档预览切换，默认值为 false，生产页面保持原生像素；`ScenePlate` 的浏览器路径与静态导出路径已按归档目录深度分别处理。
+- 幼犬、Demo、原有拔河动画、剧情、数值、机制与存档不变。后续重新启用即梦素材必须重新获得玩家确认，不以归档可访问代替接入许可。
+- 已核对正式游戏无即梦资源请求，归档首次加载无 404，`export:art`、`check`、`lint`、双版本构建通过。未提交、打包、上传或发布。

@@ -1,7 +1,7 @@
 # Demo 结局动作区：三套设计方案
 
 日期：2026-12-31  
-状态：待用户选择；独立预览，未接入生产或发布
+状态：B 已确认并接入正式 Demo；本地视觉验收完成，待总协调复验，未发布
 
 ## 当前问题
 
@@ -59,3 +59,12 @@
 - `comparison-desktop.png`
 
 本轮没有修改 `DemoEndingExperience`、`DemoFarewellCard`、导航或重置逻辑，未提交、上传或发布。
+
+
+## 正式接入结果（2026-12-31）
+
+B 版已从本设计稿进入正式 `DemoEndingExperience`／`DemoFarewellCard`，并新增只承担旅程选择的 `DemoJourneyDialog`。正式实现没有复制预览中的第二层重置确认：重开只调用现有 `DogGame` 确认；继续只复用现有保存与导航。
+
+P0 告别页遮挡也在同批完成结构化修复。真实 Demo 四尺寸、长名字、日夜、减少动态效果、失败回退、纪念图和重开流程均通过，完整版结局未接入 Demo 流程。
+
+最终证据：`docs/demo-ending-player-fix-review.md` 与 `docs/screenshots/demo-ending-player-fix/`。素材库正式组件预览：`http://127.0.0.1:4175/art/game-assets/demo-ending.html`。A／C 保留历史对照，未接入生产。

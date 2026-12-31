@@ -26,6 +26,7 @@ npm run export:art
 - `keepsake-motions.html`：四件新回忆物的真实详情与单次动效预览，不读写玩家存档。
 - `manifest.json`：名称、性格、毛色、文件路径与 `animationPreviews` 动画预览清单。
 - `index.html`：可直接浏览的总览页。
+- `../story-scenes/index.html`：诊所、新窝与三地洗澡的 13 个中性场景差分 × 4 种毛色，共 52 张原生像素 PNG；含 PixelSpec 与 QA。仅为候选，未接入剧情。
 - `full-version/`：3 张完整版内容信息卡，分别为版本差异、两岁后主线、两岁内新增内容。
 - `full-version.html`：完整版信息卡独立预览与 SVG 下载页。
 
@@ -42,6 +43,7 @@ npm run export:art
 - `AchievementBadge.tsx`：五段年龄成就勋章及两种解锁状态。
 - `AvatarFrameArt.tsx`：五款成就头像框。
 - `CompanionPropArt.tsx`：猫伙伴布偶和小鱼干；旧互动与主线场景共用。
+- `StorySceneArt.tsx` 与 `pixel-story-scenes.ts`：三组中性剧情场景候选；`scripts/export-story-scenes.tsx` 同步生成 PNG、PixelSpec、筛选页与 QA。
 
 导出文件也可用于设计评审、后续新场景组合和外部美术工具。新增素材必须同步更新导出脚本、清单和总览页，不维护第二份独立原图。
 
@@ -49,8 +51,10 @@ npm run export:art
 
 主视觉已选择**像素伙伴风**：正式组件使用 `src/game/pixel-*.ts` 的原生网格。`../pixel-game-assets/index.html` 提供 102 张原生像素 PNG＋3 张中文信息卡、原稿对照和逐张 PixelSpec／QA。原矢量组件以 `*.vector.tsx` 备份，原素材保存在 `../game-assets-legacy/`。
 
-主角精修：`../protagonist-refinement/index.html` 提供四毛色、坐姿／站姿／邀请玩耍素材与真实对照。完整版已接头像和非幼犬静态场景，幼犬、Demo 与连续拔河动画保留原素材。运行时文件位于 `public/protagonist/`，不随 `art/` 评审目录排除；不调用图片生成。
+颗粒后处理试验：`../cg-archive/grain-study/index.html` 保留原图与三档后处理对比、拖动分割线和 PNG 下载。只做有限色板与邻近放大，不用于正式素材。
 
-出生背景：`../birth-scenes/index.html` 提供用户提供的三地出生 CG 与真实开场组件预览；原图位于 `docs/design-previews/birth-scenes/original/`。完整版第一幕使用，Demo 保持原像素画面，玩耍与章节资源不变。
+即梦主角归档：`../cg-archive/protagonist/index.html` 提供四毛色与三姿态对照，只作参考。正式游戏已恢复原生像素主角与场景；运行备份位于 `../cg-archive/protagonist-runtime/`，不再由正式游戏加载。
+
+即梦出生归档：`../cg-archive/birth-scenes/index.html` 保留三地出生 CG 与对照预览；原图位于 `docs/design-previews/birth-scenes/original/`。正式开场已恢复原生像素，Demo 内容不变。
 
 界面系统：`../ui-system-studies/index.html` 保留三套可交互提案，**B 口袋犬舍已选定为后续接入方向**，当前评审柔雾苔绿日间与松烟色夜间。标题栏、设置和网页工具栏均可切换昼夜。源组件与样式位于 `src/components/design/`，19 个像素 UI 图标位于 `src/game/pixel-ui.ts`，由 `export:art` 持续同步。**尚未接入正式游戏，不计入上述正式素材数量。**

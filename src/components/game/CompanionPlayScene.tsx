@@ -16,10 +16,10 @@ interface CompanionPlaySceneProps {
   toyId?: string
   age?: number
   animate?: boolean
-  detailed?: boolean
+  archive?: boolean
 }
 
-export default function CompanionPlayScene({ game, companion, actionId = 'play', toyId, age, animate = false, detailed = true }: CompanionPlaySceneProps) {
+export default function CompanionPlayScene({ game, companion, actionId = 'play', toyId, age, animate = false, archive = false }: CompanionPlaySceneProps) {
   const actualToyId = toyId ?? 'blue-bone'
   const toyDefinition = companion.species === 'dog' ? toyDefinitionFor(actualToyId) : undefined
   const stageAge = age ?? currentEvent(game).age
@@ -28,7 +28,7 @@ export default function CompanionPlayScene({ game, companion, actionId = 'play',
   return (
     <section className={`companion-play-scene ${game.home} ${companion.species} ${actionId} ${animate ? 'is-playing' : ''}`} aria-label={`${game.name}和${companion.name}在${game.home === 'city' ? '客厅' : game.home === 'country' ? '院子' : '牧场'}的相处画面`}>
       <svg className="companion-play-landscape" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <CompanionPlayLandscape home={game.home} detailed={detailed} />
+        <CompanionPlayLandscape home={game.home} archive={archive} />
       </svg>
       <div className="companion-play-actor player-actor">
         <DogFigure name={game.name} coat={game.coat} stage={stage} pose={actionId === 'play' ? animate ? 'tug' : 'play' : 'sit'} playDirection="right" contextLabel={`和${companion.name}一起玩耍的插画`} />

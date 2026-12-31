@@ -1,0 +1,291 @@
+{
+  "url": "http://127.0.0.1:4175/demo.html",
+  "measurements": [
+    {
+      "size": [
+        390,
+        844
+      ],
+      "text": {
+        "top": 607.375,
+        "bottom": 628.375,
+        "left": 30,
+        "right": 360,
+        "width": 330,
+        "height": 21
+      },
+      "scroll": {
+        "top": 274,
+        "bottom": 673,
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 399
+      },
+      "actions": {
+        "top": 684,
+        "bottom": 758,
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 74
+      },
+      "card": {
+        "top": 224,
+        "bottom": 780,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 556
+      },
+      "nav": {
+        "top": 780,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 64
+      },
+      "initialTextVisible": true,
+      "overlapTextActions": 0,
+      "textHitIsButton": false,
+      "memoryVisible": true,
+      "memoryHitIsButton": true,
+      "actionsWithinCard": true,
+      "scrollClient": 399,
+      "scrollHeight": 411,
+      "scrollTop": 12,
+      "horizontal": true
+    },
+    {
+      "size": [
+        375,
+        667
+      ],
+      "text": {
+        "top": 479.390625,
+        "bottom": 498.359375,
+        "left": 22,
+        "right": 353,
+        "width": 331,
+        "height": 18.96875
+      },
+      "scroll": {
+        "top": 260,
+        "bottom": 516,
+        "left": 16,
+        "right": 359,
+        "width": 343,
+        "height": 256
+      },
+      "actions": {
+        "top": 524,
+        "bottom": 590,
+        "left": 16,
+        "right": 359,
+        "width": 343,
+        "height": 66
+      },
+      "card": {
+        "top": 224,
+        "bottom": 603,
+        "left": 0,
+        "right": 375,
+        "width": 375,
+        "height": 379
+      },
+      "nav": {
+        "top": 603,
+        "bottom": 667,
+        "left": 0,
+        "right": 375,
+        "width": 375,
+        "height": 64
+      },
+      "initialTextVisible": true,
+      "overlapTextActions": 0,
+      "textHitIsButton": false,
+      "memoryVisible": true,
+      "memoryHitIsButton": true,
+      "actionsWithinCard": true,
+      "scrollClient": 256,
+      "scrollHeight": 307,
+      "scrollTop": 51,
+      "horizontal": true
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "text": {
+        "top": 366.703125,
+        "bottom": 404.640625,
+        "left": 20,
+        "right": 300,
+        "width": 280,
+        "height": 37.9375
+      },
+      "scroll": {
+        "top": 260,
+        "bottom": 417,
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 157
+      },
+      "actions": {
+        "top": 425,
+        "bottom": 491,
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 66
+      },
+      "card": {
+        "top": 224,
+        "bottom": 504,
+        "left": 0,
+        "right": 320,
+        "width": 320,
+        "height": 280
+      },
+      "nav": {
+        "top": 504,
+        "bottom": 568,
+        "left": 0,
+        "right": 320,
+        "width": 320,
+        "height": 64
+      },
+      "initialTextVisible": true,
+      "overlapTextActions": 0,
+      "textHitIsButton": false,
+      "memoryVisible": true,
+      "memoryHitIsButton": true,
+      "actionsWithinCard": true,
+      "scrollClient": 157,
+      "scrollHeight": 303,
+      "scrollTop": 146,
+      "horizontal": true
+    },
+    {
+      "size": [
+        1280,
+        900
+      ],
+      "text": {
+        "top": 630.1875,
+        "bottom": 651.1875,
+        "left": 413,
+        "right": 803,
+        "width": 390,
+        "height": 21
+      },
+      "scroll": {
+        "top": 300,
+        "bottom": 708,
+        "left": 407,
+        "right": 873,
+        "width": 466,
+        "height": 408
+      },
+      "actions": {
+        "top": 719,
+        "bottom": 793,
+        "left": 407,
+        "right": 873,
+        "width": 466,
+        "height": 74
+      },
+      "card": {
+        "top": 250,
+        "bottom": 815,
+        "left": 383,
+        "right": 897,
+        "width": 514,
+        "height": 565
+      },
+      "nav": {
+        "top": 815,
+        "bottom": 879,
+        "left": 383,
+        "right": 897,
+        "width": 514,
+        "height": 64
+      },
+      "initialTextVisible": true,
+      "overlapTextActions": 0,
+      "textHitIsButton": false,
+      "memoryVisible": true,
+      "memoryHitIsButton": true,
+      "actionsWithinCard": true,
+      "scrollClient": 408,
+      "scrollHeight": 418,
+      "scrollTop": 10,
+      "horizontal": true
+    }
+  ],
+  "longMeasurements": [
+    {
+      "size": [
+        320,
+        568
+      ],
+      "text": {
+        "top": 358.703125,
+        "bottom": 396.640625,
+        "left": 20,
+        "right": 300,
+        "width": 280,
+        "height": 37.9375
+      },
+      "scroll": {
+        "top": 261,
+        "bottom": 408.5,
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 147.5
+      },
+      "actions": {
+        "top": 416.5,
+        "bottom": 491,
+        "left": 14,
+        "right": 306,
+        "width": 292,
+        "height": 74.5
+      },
+      "card": {
+        "top": 225,
+        "bottom": 504,
+        "left": 0,
+        "right": 320,
+        "width": 320,
+        "height": 279
+      },
+      "nav": {
+        "top": 504,
+        "bottom": 568,
+        "left": 0,
+        "right": 320,
+        "width": 320,
+        "height": 64
+      },
+      "initialTextVisible": true,
+      "overlapTextActions": 0,
+      "textHitIsButton": false,
+      "memoryVisible": true,
+      "memoryHitIsButton": true,
+      "actionsWithinCard": true,
+      "scrollClient": 148,
+      "scrollHeight": 303,
+      "scrollTop": 155,
+      "horizontal": true
+    }
+  ],
+  "demoHistory": 20,
+  "fullVersionUnchanged": true,
+  "errors": [],
+  "badResponses": []
+}

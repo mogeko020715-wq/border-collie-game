@@ -1,0 +1,66 @@
+{
+  "status": "archive-reference-only",
+  "art_source": "existing-image-processing",
+  "generation": false,
+  "source": "docs/design-previews/cg-grain-study/original/portrait.png",
+  "source_sha256": "162900a90066af5e67bb7b5c68e9761fae70a6816c074336a0e75d4b5cd3f4ef",
+  "process": [
+    "resize with Lanczos",
+    "reduce saturation slightly",
+    "warm colour balance",
+    "median-cut palette",
+    "nearest-neighbour enlargement"
+  ],
+  "dither": "none",
+  "scanlines": false,
+  "variants": [
+    {
+      "id": "fine",
+      "grid": 192,
+      "colors": 32,
+      "saturation": 0.9,
+      "blue": 0.96,
+      "label": "轻度颗粒",
+      "file": "grain-192.png",
+      "bytes": 52154,
+      "resampling": "nearest",
+      "dither": "none",
+      "canvas": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "classic",
+      "grid": 128,
+      "colors": 28,
+      "saturation": 0.86,
+      "blue": 0.92,
+      "label": "标准颗粒",
+      "file": "grain-128.png",
+      "bytes": 29027,
+      "resampling": "nearest",
+      "dither": "none",
+      "canvas": [
+        768,
+        768
+      ]
+    },
+    {
+      "id": "bold",
+      "grid": 96,
+      "colors": 20,
+      "saturation": 0.8,
+      "blue": 0.88,
+      "label": "强颗粒",
+      "file": "grain-96.png",
+      "bytes": 17879,
+      "resampling": "nearest",
+      "dither": "none",
+      "canvas": [
+        768,
+        768
+      ]
+    }
+  ]
+}

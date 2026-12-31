@@ -1,0 +1,31 @@
+{
+  "status": "archive-reference-only",
+  "source": "user-provided-pixel-cg",
+  "demo": "original-pixel-scene",
+  "assets": [
+    {
+      "home": "city",
+      "file": "city.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 311092,
+      "original": "docs/design-previews/birth-scenes/original/city.png"
+    },
+    {
+      "home": "country",
+      "file": "country.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 397886,
+      "original": "docs/design-previews/birth-scenes/original/country.png"
+    },
+    {
+      "home": "grassland",
+      "file": "grassland.webp",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 283578,
+      "original": "docs/design-previews/birth-scenes/original/grassland.png"
+    }
+  ]
+}

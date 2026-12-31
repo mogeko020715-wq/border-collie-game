@@ -1,0 +1,240 @@
+{
+  "status": "archive-reference-only",
+  "art_source": "existing",
+  "route": "user-provided-reference-local-processing",
+  "generation": false,
+  "estimateUsd": 0,
+  "finish": "HD pixel-like reference, not a native 48px sprite",
+  "identity": "黑白边牧，半折耳、白色面纹与围脖、深棕眼睛、自然鼻口比例",
+  "remaining": [
+    "幼犬独立体型",
+    "性格与连续互动帧",
+    "夜间专用光影"
+  ],
+  "variant_method": "逐像素明度映射保留毛层；蓝陨叠加低频云斑，非独立重新绘制",
+  "variants": [
+    {
+      "coat": "black-white",
+      "pose": "portrait",
+      "file": "portrait.webp",
+      "runtime": "cg-archive/protagonist-runtime/portrait.webp",
+      "bytes": 324834
+    },
+    {
+      "coat": "black-white",
+      "pose": "sit",
+      "file": "sit.webp",
+      "runtime": "cg-archive/protagonist-runtime/sit.webp",
+      "bytes": 165608
+    },
+    {
+      "coat": "black-white",
+      "pose": "stand",
+      "file": "stand.webp",
+      "runtime": "cg-archive/protagonist-runtime/stand.webp",
+      "bytes": 178354
+    },
+    {
+      "coat": "black-white",
+      "pose": "play",
+      "file": "play.webp",
+      "runtime": "cg-archive/protagonist-runtime/play.webp",
+      "bytes": 164026
+    },
+    {
+      "coat": "red-white",
+      "pose": "portrait",
+      "file": "red-white/portrait.webp",
+      "runtime": "cg-archive/protagonist-runtime/red-white/portrait.webp",
+      "bytes": 333486
+    },
+    {
+      "coat": "red-white",
+      "pose": "sit",
+      "file": "red-white/sit.webp",
+      "runtime": "cg-archive/protagonist-runtime/red-white/sit.webp",
+      "bytes": 165880
+    },
+    {
+      "coat": "red-white",
+      "pose": "stand",
+      "file": "red-white/stand.webp",
+      "runtime": "cg-archive/protagonist-runtime/red-white/stand.webp",
+      "bytes": 182596
+    },
+    {
+      "coat": "red-white",
+      "pose": "play",
+      "file": "red-white/play.webp",
+      "runtime": "cg-archive/protagonist-runtime/red-white/play.webp",
+      "bytes": 160560
+    },
+    {
+      "coat": "blue-merle",
+      "pose": "portrait",
+      "file": "blue-merle/portrait.webp",
+      "runtime": "cg-archive/protagonist-runtime/blue-merle/portrait.webp",
+      "bytes": 333648
+    },
+    {
+      "coat": "blue-merle",
+      "pose": "sit",
+      "file": "blue-merle/sit.webp",
+      "runtime": "cg-archive/protagonist-runtime/blue-merle/sit.webp",
+      "bytes": 164098
+    },
+    {
+      "coat": "blue-merle",
+      "pose": "stand",
+      "file": "blue-merle/stand.webp",
+      "runtime": "cg-archive/protagonist-runtime/blue-merle/stand.webp",
+      "bytes": 181136
+    },
+    {
+      "coat": "blue-merle",
+      "pose": "play",
+      "file": "blue-merle/play.webp",
+      "runtime": "cg-archive/protagonist-runtime/blue-merle/play.webp",
+      "bytes": 159604
+    },
+    {
+      "coat": "golden",
+      "pose": "portrait",
+      "file": "golden/portrait.webp",
+      "runtime": "cg-archive/protagonist-runtime/golden/portrait.webp",
+      "bytes": 352438
+    },
+    {
+      "coat": "golden",
+      "pose": "sit",
+      "file": "golden/sit.webp",
+      "runtime": "cg-archive/protagonist-runtime/golden/sit.webp",
+      "bytes": 172016
+    },
+    {
+      "coat": "golden",
+      "pose": "stand",
+      "file": "golden/stand.webp",
+      "runtime": "cg-archive/protagonist-runtime/golden/stand.webp",
+      "bytes": 190792
+    },
+    {
+      "coat": "golden",
+      "pose": "play",
+      "file": "golden/play.webp",
+      "runtime": "cg-archive/protagonist-runtime/golden/play.webp",
+      "bytes": 167936
+    }
+  ],
+  "pipeline_note": "Forge Python 3.12 dependencies unavailable; existing local Pillow/SciPy used. No generated image or Forge approval is claimed.",
+  "assets": [
+    {
+      "pose": "portrait",
+      "art_source": "existing",
+      "source": "docs/design-previews/protagonist-refinement/original/portrait.png",
+      "file": "portrait.webp",
+      "size": [
+        710,
+        692
+      ],
+      "bytes": 324834,
+      "alpha_coverage": 0.5823289792262389,
+      "crop_box": [
+        58,
+        76,
+        768,
+        768
+      ],
+      "matte": "local Pillow/SciPy border-surface matte",
+      "display": {
+        "avatar_css_px": [
+          48,
+          96,
+          192
+        ],
+        "scene_max_css_px": 360
+      }
+    },
+    {
+      "pose": "sit",
+      "art_source": "existing",
+      "source": "docs/design-previews/protagonist-refinement/original/sit.png",
+      "file": "sit.webp",
+      "size": [
+        497,
+        587
+      ],
+      "bytes": 165608,
+      "alpha_coverage": 0.34707367231470154,
+      "crop_box": [
+        62,
+        91,
+        559,
+        678
+      ],
+      "matte": "local Pillow/SciPy border-surface matte",
+      "display": {
+        "avatar_css_px": [
+          48,
+          96,
+          192
+        ],
+        "scene_max_css_px": 360
+      }
+    },
+    {
+      "pose": "stand",
+      "art_source": "existing",
+      "source": "docs/design-previews/protagonist-refinement/original/stand.png",
+      "file": "stand.webp",
+      "size": [
+        508,
+        596
+      ],
+      "bytes": 178354,
+      "alpha_coverage": 0.3780004918272286,
+      "crop_box": [
+        45,
+        91,
+        553,
+        687
+      ],
+      "matte": "local Pillow/SciPy border-surface matte",
+      "display": {
+        "avatar_css_px": [
+          48,
+          96,
+          192
+        ],
+        "scene_max_css_px": 360
+      }
+    },
+    {
+      "pose": "play",
+      "art_source": "existing",
+      "source": "docs/design-previews/protagonist-refinement/original/play.png",
+      "file": "play.webp",
+      "size": [
+        514,
+        567
+      ],
+      "bytes": 164026,
+      "alpha_coverage": 0.327225996916417,
+      "crop_box": [
+        29,
+        103,
+        543,
+        670
+      ],
+      "matte": "local Pillow/SciPy border-surface matte",
+      "display": {
+        "avatar_css_px": [
+          48,
+          96,
+          192
+        ],
+        "scene_max_css_px": 360
+      }
+    }
+  ]
+}

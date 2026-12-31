@@ -1452,12 +1452,6 @@ html[data-edition="demo"] .ending-moment p { font-size: 9px; line-height: 1.55; 
 .demo-ending-ritual .opening-visual { min-height: 0; }
 .demo-ending-ritual .opening-scene-copy p { font-size: 11px; line-height: 1.65; }
 .ending-full-record-link { align-self: center; margin-top: 12px; padding: 5px 8px; border: 0; color: var(--dog-muted); background: transparent; font-size: 10.5px; text-decoration: underline; text-decoration-color: var(--dog-line); text-underline-offset: 4px; cursor: pointer; }
-.demo-farewell-next { display: flex; justify-content: center; gap: 22px; margin-top: 13px; }
-.no-flex-gap .demo-farewell-next > * + * {
-    margin-left: 22px; }
-.demo-farewell-next button { padding: 4px 0; border: 0; color: var(--dog-muted); background: transparent; font-size: 10.5px; cursor: pointer; }
-.demo-farewell-next .secondary-button { min-height: 44px; padding: 8px 14px; border-radius: 12px; }
-.demo-farewell-next button:hover { color: var(--dog-green-dark); }
 .demo-ending-full-record { position: relative; }
 .ending-ritual-return { display: flex; align-items: center; gap: 4px; margin: 10px 16px 0; padding: 7px 0; border: 0; color: var(--dog-muted); background: transparent; font-size: 11px; cursor: pointer; }
 .no-flex-gap .ending-ritual-return > * + * {
@@ -1467,7 +1461,6 @@ html[data-edition="demo"] .ending-moment p { font-size: 9px; line-height: 1.55; 
   .ending-ritual-heading { margin-bottom: 12px; }
   .ending-ritual-heading h2 { margin-top: 4px; font-size: 21px; }
   .ending-ritual-heading p { font-size: 11px; }
-  .demo-farewell-next { margin-top: 8px; }
 }
 
 .dog-game-shell[data-story-scene="mentor"] .dog-profile-summary,
@@ -3091,3 +3084,155 @@ html[data-edition="demo"] .ending-moment p { font-size: 9px; line-height: 1.55; 
 .dog-game.ui-theme-pocket .demo-keepsake-modal .modal-close { border-color: #c9c3b2; color: #566f56; background: rgba(255, 253, 247, .94); }
 .dog-game.ui-theme-pocket .demo-keepsake-modal .secondary-button { border-color: #c9c3b2; color: #3d5541; background: #fffdf7; box-shadow: 2px 2px 0 #ddd5c4; }
 .dog-game.ui-theme-pocket .demo-keepsake-modal .demo-keepsake-note { color: #686c61; }
+
+.demo-farewell-card { justify-content: flex-start; overflow: hidden; }
+.demo-farewell-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 2px 3px 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--dog-line) transparent;
+  animation: opening-scene-in .42s ease both;
+}
+.demo-farewell-card .opening-visual {
+  flex: none;
+  width: 100%;
+  height: clamp(170px, 30dvh, 260px);
+  min-height: 0;
+  max-height: none;
+}
+.demo-farewell-card .opening-scene-copy { padding: 13px 3px 0; }
+.demo-farewell-card .opening-scene-copy h2,
+.demo-farewell-card .opening-scene-copy p { overflow-wrap: anywhere; }
+.demo-farewell-memory {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 7px;
+  padding: 8px 12px;
+  border: 0;
+  border-top: 1px dashed var(--dog-line);
+  color: var(--dog-green-dark);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+.no-flex-gap .demo-farewell-memory > * + * {
+    margin-left: 6px;
+}
+.demo-farewell-memory:hover { background: var(--dog-green-soft); }
+.demo-farewell-action-area {
+  display: grid;
+  flex: none;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 2px solid var(--dog-line);
+}
+.demo-farewell-back { min-width: 0; min-height: 62px; padding: 8px 6px; }
+.demo-journey-open { min-width: 0; min-height: 62px; padding: 8px 12px; text-align: left; }
+.demo-journey-open > span { flex: 1; min-width: 0; }
+.demo-journey-open strong,
+.demo-journey-open small { display: block; overflow-wrap: anywhere; }
+.demo-journey-open strong { font-size: 13.5px; }
+.demo-journey-open small { margin-top: 4px; color: inherit; font-size: 9.5px; line-height: 1.45; letter-spacing: 0; }
+.demo-journey-open > svg { flex: none; }
+.demo-journey-backdrop {
+  place-items: end center;
+  padding: 0 0 calc(64px + env(safe-area-inset-bottom));
+  background: rgba(39, 48, 41, .48);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.demo-journey-dialog {
+  width: min(100%, 520px);
+  max-width: 520px;
+  max-height: calc(100dvh - 88px - env(safe-area-inset-bottom));
+  padding: 24px 20px 18px;
+  overflow-y: auto;
+  border-radius: 6px 6px 0 0;
+  text-align: center;
+}
+.demo-journey-dialog::before { content: ''; display: block; width: 38px; height: 4px; margin: -12px auto 13px; border-radius: 0; background: var(--dog-line); }
+.demo-journey-dialog > .modal-close { top: 10px; right: 12px; width: 44px; height: 44px; }
+.demo-journey-dialog > h2 { margin: 0 38px 8px; font-size: 22px; line-height: 1.4; overflow-wrap: anywhere; }
+.demo-journey-dialog > p { max-width: 390px; margin: 0 auto; color: var(--dog-muted); font-size: 11.5px; line-height: 1.75; }
+.demo-journey-options { display: grid; gap: 11px; margin-top: 18px; }
+.demo-journey-option {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 72px;
+  padding: 11px 12px;
+  border: 2px solid var(--dog-line);
+  border-radius: 2px;
+  color: var(--dog-copy);
+  background: var(--dog-paper-light);
+  box-shadow: 3px 3px 0 var(--pixel-shadow, #d5d9cd);
+  text-align: left;
+  cursor: pointer;
+}
+.demo-journey-option:hover { border-color: var(--dog-green); background: var(--dog-green-soft); }
+.demo-journey-option:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--pixel-shadow, #d5d9cd); }
+.demo-journey-option.continue { border-color: var(--accent-shadow, #45594d); color: var(--on-accent, #fbfaf0); background: var(--dog-green); }
+.demo-journey-option.continue:hover { background: var(--dog-green-dark); }
+.demo-journey-option.restart { background: var(--pixel-gold-soft, var(--dog-paper-light)); }
+.demo-journey-option-icon { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--dog-line); color: var(--dog-green-dark); background: var(--dog-green-soft); }
+.demo-journey-option.continue .demo-journey-option-icon { color: var(--on-accent, #fbfaf0); background: rgba(255, 255, 255, .1); }
+.demo-journey-option > span:nth-child(2) { min-width: 0; }
+.demo-journey-option strong,
+.demo-journey-option small { display: block; overflow-wrap: anywhere; }
+.demo-journey-option strong { font-size: 14px; }
+.demo-journey-option small { margin-top: 5px; color: var(--dog-muted); font-size: 10.5px; line-height: 1.55; }
+.demo-journey-option.continue small { color: var(--on-accent, #fbfaf0); }
+.demo-journey-option > svg { color: currentColor; }
+.demo-journey-dialog .demo-journey-dog { position: static; bottom: auto; left: auto; display: block; width: 92px; height: 92px; max-width: none; margin: 3px auto 10px; object-fit: contain; filter: none; transform: none; }
+.demo-journey-values { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 15px; }
+.no-flex-gap .demo-journey-values > * + * {
+    margin-left: 6px;
+    margin-top: 6px; }
+.demo-journey-values span { padding: 5px 7px; border: 1px solid var(--dog-line); border-radius: 2px; color: var(--dog-green-dark); background: var(--dog-green-soft); font-size: 9.5px; }
+.demo-journey-dialog > .demo-journey-price { margin-bottom: 14px; font-size: 10px; }
+.demo-journey-secondary { width: 100%; min-height: 44px; margin-top: 10px; border: 2px solid var(--dog-line); border-radius: 0; color: var(--dog-green-dark); background: var(--dog-paper-light); cursor: pointer; }
+@media (min-width: 640px) {
+  .demo-journey-backdrop { padding-bottom: 82px; }
+}
+@media (max-height: 700px) {
+  .demo-farewell-card { padding: 12px 16px 13px; }
+  .demo-farewell-card .opening-progress { margin-bottom: 8px; }
+  .demo-farewell-card .opening-visual { height: clamp(100px, 24dvh, 160px); }
+  .demo-farewell-card .opening-scene-copy { padding-top: 9px; }
+  .demo-farewell-card .opening-scene-copy h2 { margin: 4px 0 5px; font-size: 21px; }
+  .demo-farewell-card .opening-scene-copy p { font-size: 11.5px; line-height: 1.65; }
+  .demo-farewell-action-area { grid-template-columns: 68px minmax(0, 1fr); gap: 8px; margin-top: 8px; padding-top: 8px; }
+  .demo-farewell-back { min-height: 56px; }
+  .demo-journey-open { min-height: 56px; padding: 7px 10px; }
+  .demo-journey-open strong { font-size: 12.5px; }
+  .demo-journey-open small { font-size: 9px; }
+  .demo-journey-dialog { padding-top: 20px; }
+  .demo-journey-dialog > h2 { font-size: 20px; }
+  .demo-journey-dialog > p { font-size: 11px; }
+  .demo-journey-option { min-height: 66px; }
+  .demo-journey-dialog .demo-journey-dog { width: 74px; height: 74px; }
+}
+@media (max-width: 350px) {
+  .demo-farewell-card { padding-right: 14px; padding-left: 14px; }
+  .demo-farewell-action-area { grid-template-columns: 62px minmax(0, 1fr); gap: 7px; }
+  .demo-farewell-back { padding: 6px 4px; font-size: 11px; }
+  .demo-journey-open { padding-right: 8px; padding-left: 9px; }
+  .demo-journey-open strong { font-size: 12px; }
+  .demo-journey-open small { font-size: 8.8px; }
+  .demo-journey-dialog { padding-right: 15px; padding-left: 15px; }
+  .demo-journey-option { grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 8px; padding-right: 9px; padding-left: 9px; }
+  .demo-journey-option-icon { width: 32px; height: 32px; }
+}

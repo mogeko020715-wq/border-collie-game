@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Download } from 'lucide-react'
 import DemoFarewellCard from './DemoFarewellCard'
+import DemoJourneyDialog from './DemoJourneyDialog'
+import type { DemoJourneyDialogMode } from './DemoJourneyDialog'
 import DemoKeepsakeDialog from './DemoKeepsakeDialog'
 import EndingCard from './EndingCard'
 import EndingMomentArt from './EndingMomentArt'
@@ -39,6 +41,7 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
   const [fullVersionOpen, setFullVersionOpen] = useState(false)
   const [fullVersionError, setFullVersionError] = useState('')
   const [fullRecordOpen, setFullRecordOpen] = useState(false)
+  const [journeyDialog, setJourneyDialog] = useState<DemoJourneyDialogMode | null>(null)
   const presentation = endingPresentationFor(game, legacy)
 
   const requestFullVersion = async (entry: 'demo-ending' | 'demo-full-record') => {
@@ -47,6 +50,12 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
       setFullVersionError(fullVersionErrorMessage(result))
       setFullVersionOpen(true)
     }
+  }
+
+  const continueFullVersion = async () => {
+    if (fullVersionOpening) return
+    setJourneyDialog(null)
+    await requestFullVersion('demo-ending')
   }
 
   if (fullRecordOpen) {
@@ -66,13 +75,9 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
           progress={<RitualProgress step={step} />}
           actionLabel="查看两岁纪念图"
           onBack={() => setStep(1)}
+          onChooseJourney={() => setJourneyDialog('choice')}
           onContinue={() => setKeepsakeOpen(true)}
-        >
-          <div className="demo-farewell-next">
-            <button type="button" className="secondary-button" onClick={() => { void requestFullVersion('demo-ending') }} disabled={fullVersionOpening}>{fullVersionOpening ? '正在打开完整版…' : '继续陪它长大'}</button>
-            <button type="button" onClick={onRestart}>重新开始</button>
-          </div>
-        </DemoFarewellCard>
+        />
       ) : (
         <section className="opening-card demo-ending-ritual" aria-label="两岁旅程仪式">
           <RitualProgress step={step} />
@@ -116,6 +121,16 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
             </>
           )}
         </section>
+      )}
+      {journeyDialog && (
+        <DemoJourneyDialog
+          game={game}
+          mode={journeyDialog}
+          fullVersionOpening={fullVersionOpening}
+          onModeChange={setJourneyDialog}
+          onContinue={() => { void continueFullVersion() }}
+          onRestart={() => { setJourneyDialog(null); onRestart() }}
+        />
       )}
       {keepsakeOpen && <DemoKeepsakeDialog game={game} legacy={legacy} onClose={() => setKeepsakeOpen(false)} onExport={onExport} />}
       {fullVersionOpen && (
