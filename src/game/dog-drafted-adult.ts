@@ -10,9 +10,9 @@ function birthdayBoxContents(game: GameState) {
 }
 
 function birthdayMemory(game: GameState) {
-  if (game.home === 'city') return '第一次听见车笛时一起嗷呜'
-  if (game.home === 'country') return '第一次在村口遇见大鹅'
-  return '第一次在草坡上追着风跑'
+  if (game.home === 'city' && game.history.some(entry => entry.eventId === 'howl')) return '第一次听见车笛时一起嗷呜'
+  if (game.home === 'country' && game.history.some(entry => entry.eventId === 'mischief')) return '第一次在村口遇见大鹅'
+  if (game.home === 'grassland' && game.history.some(entry => entry.eventId === 'outing')) return '第一次在草坡上追着风跑'
 }
 
 export const DRAFTED_ADULT_EVENTS: StoryEvent[] = [
@@ -80,7 +80,10 @@ export const DRAFTED_ADULT_EVENTS: StoryEvent[] = [
     choices: () => [
       {
         id: 'photos', label: '先陪主人看旧照片', hint: '以后的故事，也都要有主人', icon: 'heart', effect: { bond: 10, mood: 6 },
-        result: (game) => `你趴在主人身边，听主人把每张照片讲了一遍：第一次打针、${birthdayMemory(game)}。讲到打针那张，主人指了指照片里的手：那天我紧张得连肉干袋都撕不开。你凑过去闻了闻，那只手现在只有晚饭的香味。主人把盒子收好，顺手拿起你的饭盆：照片看了这么久，先吃饭。`,
+        result: (game) => {
+          const memory = birthdayMemory(game)
+          return `你趴在主人身边，听主人把每张照片讲了一遍${memory ? `：第一次打针、${memory}` : ''}。讲到打针那张，主人指了指照片里的手：那天我紧张得连肉干袋都撕不开。你凑过去闻了闻，那只手有晚饭的香味。主人把盒子收好，顺手拿起你的饭盆：照片看了这么久，先吃饭。`
+        },
       },
       {
         id: 'run', label: '跑完再回来吃蛋糕', hint: '跑得动远方，也找得到家', icon: 'wind', effect: { mood: 9, courage: 5, bond: 3 },

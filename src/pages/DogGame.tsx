@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import {
-  Award, ChevronRight, Dices, MapPin, PawPrint, RotateCcw, Settings,
-} from 'lucide-react'
 import BorderColliePortrait from '../components/BorderColliePortrait'
 import CelebrationDialog from '../components/game/CelebrationDialog'
 import Collection from '../components/game/Collection'
 import DemoEndingExperience from '../components/game/DemoEndingExperience'
 import EndingCard from '../components/game/EndingCard'
 import GameDialog from '../components/game/GameDialog'
+import PixelUiIcon from '../components/game/PixelUiIcon'
 import GrowthTrail from '../components/game/GrowthTrail'
 import Journal from '../components/game/Journal'
 import NamingCard from '../components/game/NamingCard'
@@ -16,7 +14,7 @@ import OpeningCard from '../components/game/OpeningCard'
 import Profile from '../components/game/Profile'
 import ResultCard from '../components/game/ResultCard'
 import RegionChapterCover from '../components/game/RegionChapterCover'
-import SaveManager from '../components/game/SaveManager'
+import SettingsPanel from '../components/game/SettingsPanel'
 import StoryScene from '../components/game/StoryScene'
 import { DogTugControls, DogTugNarrative, DogTugScene } from '../components/game/DogTugActivity'
 import { nextDogTugVisualState, stopDogTugVisualState } from '../components/game/dog-tug-visual-state'
@@ -24,7 +22,8 @@ import { SimpleActivityControls, SimpleActivityNarrative, SimpleActivityScene } 
 import { initialSimpleActivityState, nextSimpleActivityState } from '../components/game/simple-activity-state'
 import type { SimpleActivityAction, SimpleActivityVisualState } from '../components/game/simple-activity-state'
 import type { DogTugAction, DogTugVisualState } from '../components/game/dog-tug-visual-state'
-import { HOME_ICONS, ICONS, NAV_ITEMS, VITAL_ICONS } from '../components/game/game-meta'
+import { NAV_ITEMS, pixelStoryIcon } from '../components/game/game-meta'
+import type { UiIconName } from '../game/pixel-ui'
 import type { JournalSection } from '../components/game/Journal'
 import type { CelebrationType } from '../components/game/ResultCard'
 import type { Tab } from '../components/game/game-meta'
@@ -34,10 +33,16 @@ import {
 } from '../game/dog-story'
 import { EDITION, IS_DEMO } from '../game/edition'
 import { activityForChoice, completeActivity, skipActivity } from '../game/dog-activities'
+import { FULL_VERSION_APP_ID, navigateToMiniTool } from '../game/dog-full-version-navigation'
+import type { FullVersionEntry, OpenFullVersionResult } from '../game/dog-full-version-navigation'
 import type { CompanionActivityOutcomeId } from '../game/dog-activity-data'
 import { DOG_MENTOR_EVENT_IDS, relationshipNoteFor } from '../game/dog-relationships'
 import { regionCoverForEvent } from '../game/story-visuals'
 import { trackExperienceEvent } from '../game/dog-experience'
+import { gameAudio, loadAudioSettings, saveAudioSettings } from '../game/game-audio'
+import { loadAppearanceMode, saveAppearanceMode } from '../game/game-appearance'
+import type { AppearanceMode } from '../game/game-appearance'
+import { musicForGame, resultFeedbackFor, simpleActivitySfx } from '../game/audio-feedback'
 import type { GamePhase, GameState, HomeKey, StatKey } from '../game/dog-story'
 import { LEGACY_STORAGE_KEY, mergeGameIntoLegacy, parseLegacy } from '../game/dog-progress'
 import type { LegacyState } from '../game/dog-progress'
@@ -46,9 +51,14 @@ import { createSaveBundle, loadSaveSlots, parseSaveBundle, SAVE_SLOTS_STORAGE_KE
 import type { SaveBundle, SaveSlotId, SaveSlots } from '../game/dog-saves'
 import './DogGame.css'
 import './DogGame.compat.css'
+import '../components/design/ui-system-pocket.css'
+
+const PIXEL_NAV_ICONS: Record<Tab, UiIconName> = { life: 'paw', journal: 'journal', collection: 'collection', profile: 'profile' }
+const PIXEL_VITAL_ICONS: Record<string, UiIconName> = { health: 'health', mood: 'mood', bond: 'bond' }
 
 const STORAGE_KEY = GAME_STORAGE_KEY
 const PREVIOUS_STORAGE_KEYS = PREVIOUS_GAME_STORAGE_KEYS
+const CHOICE_HINT_DURATION_MS = 900
 
 function initialGame(legacy: LegacyState) {
   const current = parseSavedGame(readStorage(STORAGE_KEY))
@@ -95,19 +105,63 @@ export default function DogGame() {
   const [dogTug, setDogTug] = useState<(DogTugVisualState & { sourceEventId: string; sourceChoiceId: string }) | null>(null)
   const [simpleActivity, setSimpleActivity] = useState<(SimpleActivityVisualState & { sourceEventId: string; sourceChoiceId: string }) | null>(null)
   const activitySettling = useRef(false)
+  const [choiceHint, setChoiceHint] = useState<{ eventId: string; choiceId: string; hint: string } | null>(null)
+  const choiceHintTimer = useRef<number | null>(null)
+  const choiceHintPending = useRef(false)
+  const [fullVersionOpening, setFullVersionOpening] = useState(false)
+  const fullVersionOpeningRef = useRef(false)
+  const [audioSettings, setAudioSettings] = useState(loadAudioSettings)
+  const [appearanceMode, setAppearanceMode] = useState<AppearanceMode>(loadAppearanceMode)
+  const [audioSnapshot, setAudioSnapshot] = useState(() => gameAudio.snapshot())
   const event = currentEvent(game)
   const activeDogTug = !IS_DEMO && game.phase === 'story' && dogTug?.sourceEventId === event.id ? dogTug : null
   const activeSimpleActivity = !IS_DEMO && game.phase === 'story' && simpleActivity?.sourceEventId === event.id ? simpleActivity : null
-  const HomeIcon = HOME_ICONS[game.home]
-  const EventIcon = ICONS[event.icon] ?? PawPrint
+  const activeChoiceHint = game.phase === 'story' && choiceHint?.eventId === event.id ? choiceHint : null
   const growthGoals = growthGoalsFor(game)
   const completedGoals = growthGoals.filter((goal) => goal.complete).length
   const hasStoryScene = !IS_DEMO && DOG_MENTOR_EVENT_IDS.includes(event.id as typeof DOG_MENTOR_EVENT_IDS[number])
   const regionCover = !IS_DEMO && !hasStoryScene ? regionCoverForEvent(event.id) : undefined
   const hasStoryVisual = hasStoryScene || Boolean(regionCover)
   const relationshipNote = hasStoryScene ? relationshipNoteFor(game, event.id) : undefined
+  const musicId = musicForGame(game, Boolean(activeDogTug))
 
   useEffect(() => subscribeToStorageErrors(setAutoSaveFailed), [])
+
+  useEffect(() => gameAudio.subscribe(setAudioSnapshot), [])
+
+  useEffect(() => {
+    gameAudio.configure(audioSettings)
+  }, [audioSettings])
+
+  useEffect(() => {
+    gameAudio.setMusic(musicId)
+  }, [musicId])
+
+  useEffect(() => {
+    const unlock = () => gameAudio.unlock()
+    const visibility = () => gameAudio.setPageVisible(document.visibilityState !== 'hidden')
+    window.addEventListener('pointerdown', unlock, { passive: true })
+    window.addEventListener('keydown', unlock)
+    window.addEventListener('click', unlock, true)
+    document.addEventListener('visibilitychange', visibility)
+    return () => {
+      window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('keydown', unlock)
+      window.removeEventListener('click', unlock, true)
+      document.removeEventListener('visibilitychange', visibility)
+    }
+  }, [])
+
+  useEffect(() => () => {
+    if (choiceHintTimer.current !== null) window.clearTimeout(choiceHintTimer.current)
+  }, [])
+
+  const clearChoiceHint = () => {
+    if (choiceHintTimer.current !== null) window.clearTimeout(choiceHintTimer.current)
+    choiceHintTimer.current = null
+    choiceHintPending.current = false
+    setChoiceHint(null)
+  }
 
   useEffect(() => {
     const flushBeforeLeaving = () => {
@@ -134,6 +188,23 @@ export default function DogGame() {
     const gameSaved = writeStorage(STORAGE_KEY, JSON.stringify(nextGame))
     const legacySaved = writeStorage(LEGACY_STORAGE_KEY, JSON.stringify(nextLegacy))
     setAutoSaveFailed(!gameSaved || !legacySaved)
+    return gameSaved && legacySaved
+  }
+
+  const openFullVersion = async (entry: FullVersionEntry): Promise<OpenFullVersionResult> => {
+    if (fullVersionOpeningRef.current) return { status: 'busy' }
+    fullVersionOpeningRef.current = true
+    setFullVersionOpening(true)
+    try {
+      if (!persistSession(game, legacy)) return { status: 'storage-failed' }
+      if (!await flushStorage()) return { status: 'storage-failed' }
+      return await navigateToMiniTool(entry)
+    } catch (error) {
+      return { status: 'failed', appId: FULL_VERSION_APP_ID, entry, error }
+    } finally {
+      fullVersionOpeningRef.current = false
+      setFullVersionOpening(false)
+    }
   }
 
   const commitGame = (nextGame: GameState) => {
@@ -141,12 +212,25 @@ export default function DogGame() {
     if (game.phase === 'naming' && nextGame.phase !== 'naming') trackExperienceEvent('named')
     if (game.history.length === 0 && nextGame.history.length === 1) trackExperienceEvent('first-choice')
     if (game.phase !== 'ending' && nextGame.phase === 'ending') trackExperienceEvent('ending')
+    const feedback = resultFeedbackFor(game, nextGame)
+    if (feedback) gameAudio.playSfx(feedback, nextGame.phase === 'result' ? 120 : 0)
     setGame(nextGame)
     setLegacy(nextLegacy)
     persistSession(nextGame, nextLegacy)
   }
 
+  const changeAudioSettings = (settings: typeof audioSettings) => {
+    setAudioSettings(settings)
+    saveAudioSettings(settings)
+  }
+
+  const changeAppearanceMode = (mode: AppearanceMode) => {
+    setAppearanceMode(mode)
+    saveAppearanceMode(mode)
+  }
+
   const restart = () => {
+    clearChoiceHint()
     setDogTug(null)
     setSimpleActivity(null)
     activitySettling.current = false
@@ -175,10 +259,11 @@ export default function DogGame() {
   const saveToSlot = async (slotId: SaveSlotId) => {
     if (saveSlots[slotId] && !window.confirm('这个存档位已有内容，确定用当前进度覆盖吗？')) return
     const nextSlots = { ...saveSlots, [slotId]: createSaveBundle(game, legacy) }
-    await storeSlots(nextSlots, '当前进度和图鉴都存好了。')
+    if (await storeSlots(nextSlots, '当前进度和图鉴都存好了。')) gameAudio.playSfx('save-success')
   }
 
   const restoreSave = (bundle: SaveBundle) => {
+    clearChoiceHint()
     setDogTug(null)
     setSimpleActivity(null)
     activitySettling.current = false
@@ -208,6 +293,7 @@ export default function DogGame() {
       setCelebration(null)
       setSaveNotice('体验存档已继承，故事从两岁后继续。')
       trackExperienceEvent('upgrade')
+      gameAudio.playSfx('save-success')
       return
     }
     if (EDITION === 'full') {
@@ -224,6 +310,7 @@ export default function DogGame() {
     setSettingsOpen(false)
     setCelebration(null)
     setSaveNotice(fullSaveUpgraded ? '旧完整版进度已续接，名字、历史、性格和回忆物都已保留。' : '存档读取成功，回到了保存时的那一天。')
+    gameAudio.playSfx('save-success')
   }
 
   const deleteSlot = async (slotId: SaveSlotId) => {
@@ -251,6 +338,7 @@ export default function DogGame() {
     anchor.remove()
     window.setTimeout(() => URL.revokeObjectURL(url), 0)
     setSaveNotice('备份文件已导出，可在更新或换浏览器后重新导入。')
+    gameAudio.playSfx('save-success')
   }
 
   const importSave = async (changeEvent: ChangeEvent<HTMLInputElement>) => {
@@ -290,6 +378,7 @@ export default function DogGame() {
   }
 
   const selectTab = (nextTab: Tab) => {
+    clearChoiceHint()
     setDogTug(null)
     setSimpleActivity(null)
     activitySettling.current = false
@@ -297,7 +386,7 @@ export default function DogGame() {
     if (nextTab === 'journal') setJournalSection('memories')
   }
 
-  const handleStoryChoice = (choiceId: string) => {
+  const settleStoryChoice = (choiceId: string) => {
     const activityId = IS_DEMO ? undefined : activityForChoice(event.id, choiceId)
     if (activityId === 'dog-tug') {
       activitySettling.current = false
@@ -309,12 +398,37 @@ export default function DogGame() {
       setSimpleActivity({ ...initialSimpleActivityState(activityId), sourceEventId: event.id, sourceChoiceId: choiceId })
       return
     }
-    commitGame(makeChoice(game, choiceId))
+    const nextGame = makeChoice(game, choiceId)
+    if (nextGame === game) return
+    gameAudio.playSfx('ui-choice')
+    commitGame(nextGame)
+  }
+
+  const advanceStory = () => {
+    const nextGame = continueStory(game)
+    if (nextGame === game) return
+    if (nextGame.phase === 'story') gameAudio.playSfx('story-page')
+    commitGame(nextGame)
+  }
+
+  const handleStoryChoice = (choiceId: string) => {
+    if (choiceHintPending.current) return
+    const choice = event.choices(game).find(item => item.id === choiceId)
+    if (!choice) return
+    choiceHintPending.current = true
+    setChoiceHint({ eventId: event.id, choiceId, hint: choice.hint })
+    choiceHintTimer.current = window.setTimeout(() => {
+      choiceHintTimer.current = null
+      choiceHintPending.current = false
+      setChoiceHint(null)
+      settleStoryChoice(choiceId)
+    }, CHOICE_HINT_DURATION_MS)
   }
 
   const handleDogTugAction = (action: DogTugAction) => {
     if (!activeDogTug || activitySettling.current || activeDogTug.released || activeDogTug.round >= 2) return
     if (action === 'release' && activeDogTug.round === 0) return
+    gameAudio.playSfx(action === 'pull' ? 'tug-pull' : 'tug-release')
     setDogTug(current => current ? { ...current, ...nextDogTugVisualState(current, action) } : current)
   }
 
@@ -340,6 +454,8 @@ export default function DogGame() {
 
   const handleSimpleActivityAction = (action: SimpleActivityAction) => {
     if (!activeSimpleActivity || activitySettling.current) return
+    const sfx = simpleActivitySfx(activeSimpleActivity.activityId, action)
+    if (sfx) gameAudio.playSfx(sfx)
     setSimpleActivity(current => current ? { ...current, ...nextSimpleActivityState(current, action) } : current)
   }
 
@@ -355,17 +471,28 @@ export default function DogGame() {
   }
 
   return (
-    <div className="dog-game">
+    <div className="dog-game ui-theme-pocket" data-mode={appearanceMode}>
       <div className="dog-game-shell" data-phase={game.phase} data-activity={activeDogTug ? 'dog-tug' : activeSimpleActivity?.activityId} data-story-scene={hasStoryScene ? 'mentor' : undefined} data-avatar-frame={game.avatarFrameId} data-opening-story={openingStory ? 'true' : undefined} inert={settingsOpen || resetOpen || celebration !== null || transferMode !== null ? true : undefined}>
         <header className="dog-game-header">
           <div className="dog-topbar">
             <div className="dog-brand">
-              <span className="dog-brand-mark"><PawPrint size={16} strokeWidth={1.8} /></span>
+              <span className="dog-brand-mark"><PixelUiIcon name="paw" size={16} /></span>
               <span>小狗在人间</span>
               <span className="dog-brand-divider" />
               <span className="dog-brand-subtitle">{IS_DEMO ? '免费体验版 · 精选剧情' : '边牧成长手记'}</span>
             </div>
-            {(game.phase === 'naming' || game.phase === 'intro') && <span className="dog-new-life">新的故事</span>}
+            <div className="dog-topbar-actions">
+              {(game.phase === 'naming' || game.phase === 'intro') && <span className="dog-new-life">新的故事</span>}
+              <button
+                type="button"
+                className="dog-appearance-toggle"
+                data-appearance-toggle
+                onClick={() => changeAppearanceMode(appearanceMode === 'day' ? 'night' : 'day')}
+                aria-label={appearanceMode === 'day' ? '切换到夜间模式' : '切换到日间模式'}
+                aria-pressed={appearanceMode === 'night'}
+                title={appearanceMode === 'day' ? '切换到夜间模式' : '切换到日间模式'}
+              ><PixelUiIcon name={appearanceMode === 'day' ? 'moon' : 'mood'} size={17} /></button>
+            </div>
           </div>
 
           {autoSaveFailed && (
@@ -380,14 +507,14 @@ export default function DogGame() {
               <div className="dog-profile-summary">
                 <div className="dog-portrait-wrap">
                   <BorderColliePortrait name={game.name} coat={game.coat} frameId={game.avatarFrameId} />
-                  {!game.avatarFrameId && <span className="dog-portrait-badge"><PawPrint size={11} strokeWidth={2.2} /></span>}
+                  {!game.avatarFrameId && <span className="dog-portrait-badge"><PixelUiIcon name="paw" size={11} /></span>}
                 </div>
                 <div className="dog-identity">
                   <div className="dog-name-line">
                     <h1>{game.name}</h1>
                     <span className="dog-breed-badge">边境牧羊犬</span>
                   </div>
-                  <p className="dog-home"><MapPin size={13} />{HOME_META[game.home].label}</p>
+                  <p className="dog-home"><PixelUiIcon name="location" size={13} />{HOME_META[game.home].label}</p>
                 </div>
                 <div className="dog-age-stamp">
                   <strong className="age-value" key={ageLabel(event.age)}>{ageLabel(event.age)}</strong>
@@ -396,30 +523,27 @@ export default function DogGame() {
               </div>
 
               <div className="dog-vitals" aria-label="狗狗状态">
-                {(['health', 'mood', 'bond'] as StatKey[]).map((key) => {
-                  const VitalIcon = VITAL_ICONS[key]
-                  return (
-                    <div className="vital" key={key}>
-                      <div className="vital-label">
-                        <span><VitalIcon size={12} strokeWidth={1.8} />{STAT_META[key].label}</span>
-                        <strong className="vital-value" key={`${key}-${game.stats[key]}`}>{game.stats[key]}</strong>
-                      </div>
-                      <div className="vital-track"><span style={{ width: `${game.stats[key]}%`, backgroundColor: STAT_META[key].color }} /></div>
+                {(['health', 'mood', 'bond'] as StatKey[]).map((key) => (
+                  <div className="vital" key={key}>
+                    <div className="vital-label">
+                      <span><PixelUiIcon name={PIXEL_VITAL_ICONS[key]} size={12} />{STAT_META[key].label}</span>
+                      <strong className="vital-value" key={`${key}-${game.stats[key]}`}>{game.stats[key]}</strong>
                     </div>
-                  )
-                })}
+                    <div className="vital-track"><span style={{ width: `${game.stats[key]}%`, backgroundColor: STAT_META[key].color }} /></div>
+                  </div>
+                ))}
               </div>
 
               <button className="growth-plan" onClick={() => { setJournalSection('goals'); setTab('journal') }}>
-                <span className="growth-plan-title"><Award size={15} />成长小目标</span>
+                <span className="growth-plan-title"><PixelUiIcon name="award" size={15} />成长小目标</span>
                 <span>成长目标 <b>{completedGoals}/{growthGoals.length}</b></span>
                 <span>{IS_DEMO ? '预防针' : growthGoals[0].title} <b>{growthGoals[0].value}/{IS_DEMO ? 2 : growthGoals[0].target}</b></span>
-                <ChevronRight size={15} />
+                <PixelUiIcon name="arrow" size={15} />
               </button>
             </div>
           ) : (
             <div className="dog-compact-summary">
-              <span><PawPrint size={13} />{game.name} · 边境牧羊犬</span>
+              <span><PixelUiIcon name="paw" size={13} />{game.name} · 边境牧羊犬</span>
               <strong>{ageLabel(event.age)}</strong>
             </div>
           ))}
@@ -435,14 +559,14 @@ export default function DogGame() {
               onConfirm={(name) => commitGame(confirmName(game, name))}
             />
           )}
-          {tab === 'life' && game.phase === 'intro' && <OpeningCard game={game} onContinue={() => commitGame(continueStory(game))} />}
+          {tab === 'life' && game.phase === 'intro' && <OpeningCard game={game} onContinue={() => commitGame(continueStory(game))} onPage={() => gameAudio.playSfx('story-page')} />}
           {tab === 'life' && game.phase === 'story' && (
             <article className={`story-card ${hasStoryScene ? 'has-story-scene' : ''} ${relationshipNote ? 'has-history-note' : ''}`} key={event.id}>
-              <PawPrint className="story-watermark" aria-hidden="true" />
+              <PixelUiIcon name="paw" className="story-watermark" size={116} />
               <div className="story-chapter"><span />{event.kicker}<span /></div>
-              {!hasStoryVisual && <div className="story-event-mark"><EventIcon size={22} strokeWidth={1.5} /></div>}
+              {!hasStoryVisual && <div className="story-event-mark"><PixelUiIcon name={pixelStoryIcon(event.icon)} size={22} /></div>}
               <h2>{event.title(game)}</h2>
-              <div className="story-meta"><HomeIcon size={13} />{HOME_META[game.home].short}<i />第 {game.eventIndex + 1} / {game.deck.length} 段</div>
+              <div className="story-meta"><PixelUiIcon name="home" size={13} />{HOME_META[game.home].short}<i />第 {game.eventIndex + 1} / {game.deck.length} 段</div>
               {activeDogTug ? <>
                 <DogTugScene game={game} state={activeDogTug} onAction={handleDogTugAction} />
                 <DogTugNarrative game={game} state={activeDogTug} />
@@ -463,8 +587,8 @@ export default function DogGame() {
           {tab === 'life' && game.phase === 'result' && <ResultCard game={game} onCelebrate={setCelebration} />}
 
           {tab === 'life' && game.phase === 'ending' && (IS_DEMO
-            ? <DemoEndingExperience game={game} legacy={legacy} onRestart={() => setResetOpen(true)} onOpenJournal={() => selectTab('journal')} onExport={() => { trackExperienceEvent('full-save-export'); exportSave() }} />
-            : <EndingCard game={game} legacy={legacy} onRestart={() => setResetOpen(true)} onOpenJournal={() => selectTab('journal')} onExport={() => { trackExperienceEvent('full-save-export'); exportSave() }} />
+            ? <DemoEndingExperience game={game} legacy={legacy} onRestart={() => setResetOpen(true)} onOpenJournal={() => selectTab('journal')} onExport={() => { trackExperienceEvent('full-save-export'); exportSave() }} onOpenFullVersion={openFullVersion} fullVersionOpening={fullVersionOpening} />
+            : <EndingCard game={game} legacy={legacy} onRestart={() => setResetOpen(true)} onOpenJournal={() => selectTab('journal')} onExport={() => { trackExperienceEvent('full-save-export'); exportSave() }} onOpenFullVersion={openFullVersion} fullVersionOpening={fullVersionOpening} />
           )}
           {tab === 'journal' && <Journal game={game} section={journalSection} onSectionChange={setJournalSection} />}
           {tab === 'collection' && <Collection game={game} legacy={legacy} />}
@@ -492,12 +616,20 @@ export default function DogGame() {
             </div>
             <div className="choice-grid">
               {event.choices(game).map((choice) => {
-                const ChoiceIcon = ICONS[choice.icon] ?? PawPrint
+                const floatingHint = activeChoiceHint?.choiceId === choice.id ? activeChoiceHint.hint : undefined
                 return (
-                  <button className="choice-button" key={`${event.id}-${choice.id}`} onClick={() => handleStoryChoice(choice.id)}>
-                    <span className="choice-icon"><ChoiceIcon size={19} strokeWidth={1.6} /></span>
+                  <button
+                    className={`choice-button${floatingHint ? ' has-choice-hint' : ''}`}
+                    key={`${event.id}-${choice.id}`}
+                    onClick={() => handleStoryChoice(choice.id)}
+                    disabled={activeChoiceHint !== null}
+                    data-choice-hint={floatingHint ? choice.id : undefined}
+                    aria-describedby={floatingHint ? `choice-hint-${event.id}` : undefined}
+                  >
+                    <span className="choice-icon"><PixelUiIcon name={pixelStoryIcon(choice.icon)} size={19} /></span>
                     <span className="choice-copy"><strong>{choice.label}</strong><small>{choice.hint}</small></span>
-                    <ChevronRight className="choice-arrow" size={15} />
+                    <PixelUiIcon name="arrow" size={15} className="choice-arrow" />
+                    {floatingHint && <span id={`choice-hint-${event.id}`} className="choice-hint-float" role="status">{floatingHint}</span>}
                   </button>
                 )
               })}
@@ -507,9 +639,9 @@ export default function DogGame() {
 
         {tab === 'life' && game.phase === 'result' && (
           <section className="continue-panel">
-            <button className="continue-button" onClick={() => commitGame(continueStory(game))}>
+            <button className="continue-button" onClick={advanceStory}>
               {game.eventIndex === game.deck.length - 1 ? '查看成年结局' : '继续下一段故事'}
-              <ChevronRight size={18} />
+              <PixelUiIcon name="arrow" size={18} />
             </button>
           </section>
         )}
@@ -518,13 +650,13 @@ export default function DogGame() {
           <nav className="dog-bottom-nav" aria-label="游戏功能">
             {NAV_ITEMS.map((item) => (
               <button className={tab === item.id ? 'active' : ''} key={item.id} onClick={() => selectTab(item.id)} aria-current={tab === item.id ? 'page' : undefined}>
-                <item.icon size={20} strokeWidth={tab === item.id ? 2 : 1.6} />
+                <PixelUiIcon name={PIXEL_NAV_ICONS[item.id]} size={20} />
                 <span>{item.label}</span>
                 {item.id === 'journal' && game.history.length > 0 && <small>{game.history.length}</small>}
               </button>
             ))}
             <button className={settingsOpen ? 'active' : ''} onClick={() => setSettingsOpen(true)} aria-label="打开游戏设置" aria-haspopup="dialog" aria-expanded={settingsOpen}>
-              <Settings size={20} strokeWidth={settingsOpen ? 2 : 1.6} />
+              <PixelUiIcon name="settings" size={20} />
               <span>设置</span>
             </button>
           </nav>
@@ -535,22 +667,33 @@ export default function DogGame() {
         <GameDialog
           title="游戏设置"
           titleId="settings-title"
-          description="存好当前进度，也可以重新开始。"
-          icon={<Settings size={26} />}
+          description={`${game.name} · 当前进度自动保存`}
           className="settings-modal"
+          backdropClassName="settings-backdrop"
+          closeIcon={<PixelUiIcon name="close" size={18} />}
           onClose={() => setSettingsOpen(false)}
         >
-          <SaveManager
+          <SettingsPanel
+            gameName={game.name}
+            audioSettings={audioSettings}
+            audioUnlocked={audioSnapshot.unlocked}
+            playingMusic={audioSnapshot.playingMusic}
+            onAudioChange={changeAudioSettings}
+            appearanceMode={appearanceMode}
+            onAppearanceChange={changeAppearanceMode}
             slots={saveSlots}
-            notice={saveNotice}
+            saveNotice={saveNotice}
             onSave={saveToSlot}
             onLoad={restoreSave}
             onDelete={deleteSlot}
             onExport={exportSave}
             onImport={importSave}
             onImportText={openImportText}
+            onOpenFullVersion={openFullVersion}
+            fullVersionOpening={fullVersionOpening}
+            onClose={() => setSettingsOpen(false)}
+            onRestart={() => { setSettingsOpen(false); setResetOpen(true) }}
           />
-          <button className="restart-wide" onClick={() => { setSettingsOpen(false); setResetOpen(true) }}><RotateCcw size={16} />重新开始</button>
         </GameDialog>
       )}
 
@@ -559,7 +702,7 @@ export default function DogGame() {
           title="要重新开始吗？"
           titleId="restart-title"
           description="重新开始后，出生地、性别、毛色、同窝排行和家庭伙伴会重新随机。当前成长册会重置，图鉴、性格标签和成年称号继续保留。"
-          icon={<Dices size={28} />}
+          icon={<PixelUiIcon name="restart" size={28} />}
           onClose={() => setResetOpen(false)}
         >
           {legacy.endings.length > 0 && (
@@ -567,10 +710,9 @@ export default function DogGame() {
               <span>下次出生地</span>
               <div role="group" aria-label="选择下次出生地">
                 <button className={nextHome === 'random' ? 'selected' : ''} onClick={() => setNextHome('random')} aria-pressed={nextHome === 'random'}>随机</button>
-                {(['city', 'country', 'grassland'] as HomeKey[]).map((home) => {
-                  const Icon = HOME_ICONS[home]
-                  return <button className={nextHome === home ? 'selected' : ''} key={home} onClick={() => setNextHome(home)} aria-pressed={nextHome === home}><Icon size={13} />{HOME_META[home].short}</button>
-                })}
+                {(['city', 'country', 'grassland'] as HomeKey[]).map((home) => (
+                  <button className={nextHome === home ? 'selected' : ''} key={home} onClick={() => setNextHome(home)} aria-pressed={nextHome === home}><PixelUiIcon name="home" size={13} />{HOME_META[home].short}</button>
+                ))}
               </div>
               <small>未见过的剧情会更常出现。</small>
             </div>

@@ -74,7 +74,6 @@ export function performCompanionInteraction(game: GameState, companion: Househol
   let toys = game.toys
   let toyId: string | undefined
   if (companion.species === 'dog' && actionId === 'play') toyId = 'blue-bone'
-  if (companion.species === 'cat' && actionId === 'play') toyId = 'yellow-duck'
   if (companion.species === 'dog' && actionId === 'gift') toyId = game.favoriteToyId ?? game.toys[0]?.toyId
 
   if (toyId && actionId === 'gift') {
@@ -95,7 +94,7 @@ export function performCompanionInteraction(game: GameState, companion: Househol
 }
 
 export function companionInteractionResult(game: GameState, interaction: CompanionInteraction) {
-  const companion = householdCompanionsFor(game).find((item) => item.id === interaction.companionId)
+  const companion = householdCompanionsFor(game, true).find((item) => item.id === interaction.companionId)
   if (!companion) return '这段相处已经好好收起来了。'
   if (companion.species === 'dog') {
     if (interaction.actionId === 'play') return `${companion.name}咬住塑料骨头的另一头，你往后一拉，它就往前送。玩到后来，它把骨头放在你们中间，等着你开始下一回合。`
@@ -103,7 +102,7 @@ export function companionInteractionResult(game: GameState, interaction: Compani
     const toy = interaction.toyId ? toyDefinitionFor(interaction.toyId) : undefined
     return `你把${toy?.name ?? '喜欢的玩具'}推给${companion.name}。它闻了闻，又轻轻推回你这边，最后你们把玩具放在中间，谁想玩了就一起凑过来。`
   }
-  if (interaction.actionId === 'play') return `你把小黄鸭在窗台上慢慢拖了一小段，${companion.name}盯着看了几眼，伸爪按住鸭子的翅膀。你停一下，它也停一下，游戏节奏刚好。`
+  if (interaction.actionId === 'play') return `你把布偶在窗台上慢慢拖了一小段，${companion.name}盯着看了几眼，伸爪按住布偶。你停一下，它也停一下，游戏节奏刚好。`
   if (interaction.actionId === 'accompany') return `你在窗台边坐下，没有伸手去抱。过了一会儿，${companion.name}自己挪近一点，尾巴在身后绕了个圈，陪你一起晒太阳。`
   return `你把小鱼干放在${companion.name}熟悉的碗边，退后半步。它先闻了闻，再抬头看你一眼，这才慢慢吃起来。`
 }

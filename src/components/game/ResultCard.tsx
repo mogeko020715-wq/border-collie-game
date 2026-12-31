@@ -1,4 +1,5 @@
-import { ChevronRight, Gift } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import BorderColliePortrait from '../BorderColliePortrait'
 import PersonalitySymbol from './PersonalitySymbol'
 import { PERSONALITY_META, STAT_META } from '../../game/dog-story'
@@ -40,7 +41,7 @@ export default function ResultCard({ game, onCelebrate }: ResultCardProps) {
           )}
           {game.lastKeepsake && (
             <button type="button" className="result-reward keepsake" onClick={() => onCelebrate('keepsake')} aria-label={`查看纪念物：${game.lastKeepsake}`}>
-              <Gift size={19} />
+              <PixelUiIcon name="gift" size={19} />
               <div><span>收藏回忆物</span><strong>{game.lastKeepsake}</strong><span className="result-reward-action">看看纪念<ChevronRight size={13} /></span></div>
             </button>
           )}

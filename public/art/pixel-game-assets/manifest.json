@@ -1,0 +1,1100 @@
+{
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "status": "production-pixel-illustrations",
+  "total": 105,
+  "originalAssets": 97,
+  "additionalUiArt": 8,
+  "nativePixelAssets": 102,
+  "layoutCards": 3,
+  "filters": [
+    {
+      "id": "all",
+      "label": "全部插画",
+      "count": 105
+    },
+    {
+      "id": "characters",
+      "label": "角色与伙伴",
+      "count": 54
+    },
+    {
+      "id": "keepsakes",
+      "label": "回忆物",
+      "count": 17
+    },
+    {
+      "id": "scenes",
+      "label": "场景",
+      "count": 6
+    },
+    {
+      "id": "collectibles",
+      "label": "勋章与收藏",
+      "count": 17
+    },
+    {
+      "id": "details",
+      "label": "界面细节",
+      "count": 8
+    },
+    {
+      "id": "layouts",
+      "label": "信息卡",
+      "count": 3
+    }
+  ],
+  "assets": [
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/tooth.png",
+      "title": "一颗小小的乳牙",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/tooth.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/spring-fur.png",
+      "title": "一小袋春天的绒毛",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/spring-fur.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/lamb-wool.png",
+      "title": "一撮初春的羊毛",
+      "subtitle": "家乡 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/lamb-wool.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/duck.png",
+      "title": "第一只小黄鸭",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/duck.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/food-ball.png",
+      "title": "第一只漏食球",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/food-ball.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/shared-plastic-bone.png",
+      "title": "和前辈共享的塑料骨头",
+      "subtitle": "伙伴 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/shared-plastic-bone.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/branch.png",
+      "title": "好朋狗送的树枝",
+      "subtitle": "伙伴 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/branch.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/feather.png",
+      "title": "一根大鹅的羽毛",
+      "subtitle": "家乡 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/feather.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/apprentice-badge.png",
+      "title": "牧场学徒牌",
+      "subtitle": "工作 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/apprentice-badge.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/blue-merle-photo.png",
+      "title": "蓝陨云朵照片",
+      "subtitle": "毛色 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/blue-merle-photo.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/chocolate-nose-photo.png",
+      "title": "巧克力鼻子特写",
+      "subtitle": "毛色 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/chocolate-nose-photo.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/golden-corgi-photo.png",
+      "title": "“金色柯基”认证照",
+      "subtitle": "毛色 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/golden-corgi-photo.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/panda-drawing.png",
+      "title": "熊猫狗画像",
+      "subtitle": "毛色 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/panda-drawing.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/green-dino.png",
+      "title": "会响的绿恐龙",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/green-dino.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/elbow-jacket.png",
+      "title": "软软的护肘衣",
+      "subtitle": "成长 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/elbow-jacket.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/off-duty-tennis.png",
+      "title": "下班后的旧网球",
+      "subtitle": "工作 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/off-duty-tennis.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "keepsakes",
+      "category": "keepsakes",
+      "file": "assets/keepsakes/bag-raincoat.png",
+      "title": "塑料雨衣",
+      "subtitle": "家乡 · 32×32",
+      "legacy": "../game-assets-legacy/keepsakes/bag-raincoat.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/careful-black-white.png",
+      "title": "谨慎小观察家",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/careful-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/careful-red-white.png",
+      "title": "谨慎小观察家",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/careful-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/careful-blue-merle.png",
+      "title": "谨慎小观察家",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/careful-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/careful-golden.png",
+      "title": "谨慎小观察家",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/careful-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/foodie-black-white.png",
+      "title": "快乐小吃货",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/foodie-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/foodie-red-white.png",
+      "title": "快乐小吃货",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/foodie-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/foodie-blue-merle.png",
+      "title": "快乐小吃货",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/foodie-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/foodie-golden.png",
+      "title": "快乐小吃货",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/foodie-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/smart-black-white.png",
+      "title": "智多星",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/smart-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/smart-red-white.png",
+      "title": "智多星",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/smart-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/smart-blue-merle.png",
+      "title": "智多星",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/smart-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/smart-golden.png",
+      "title": "智多星",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/smart-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/playful-black-white.png",
+      "title": "快乐显眼包",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/playful-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/playful-red-white.png",
+      "title": "快乐显眼包",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/playful-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/playful-blue-merle.png",
+      "title": "快乐显眼包",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/playful-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/playful-golden.png",
+      "title": "快乐显眼包",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/playful-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/attached-black-white.png",
+      "title": "黏人小暖炉",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/attached-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/attached-red-white.png",
+      "title": "黏人小暖炉",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/attached-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/attached-blue-merle.png",
+      "title": "黏人小暖炉",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/attached-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/attached-golden.png",
+      "title": "黏人小暖炉",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/attached-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/social-black-white.png",
+      "title": "汪汪外交官",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/social-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/social-red-white.png",
+      "title": "汪汪外交官",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/social-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/social-blue-merle.png",
+      "title": "汪汪外交官",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/social-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/social-golden.png",
+      "title": "汪汪外交官",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/social-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/brave-black-white.png",
+      "title": "无畏小探险家",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/brave-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/brave-red-white.png",
+      "title": "无畏小探险家",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/brave-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/brave-blue-merle.png",
+      "title": "无畏小探险家",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/brave-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/brave-golden.png",
+      "title": "无畏小探险家",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/brave-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/happy-black-white.png",
+      "title": "快乐永动机",
+      "subtitle": "经典黑白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/happy-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/happy-red-white.png",
+      "title": "快乐永动机",
+      "subtitle": "咖啡白 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/happy-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/happy-blue-merle.png",
+      "title": "快乐永动机",
+      "subtitle": "蓝陨 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/happy-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "personalities",
+      "category": "characters",
+      "file": "assets/personalities/happy-golden.png",
+      "title": "快乐永动机",
+      "subtitle": "金色 · 64×64",
+      "legacy": "../game-assets-legacy/personalities/happy-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "dogs",
+      "category": "characters",
+      "file": "assets/dogs/black-white.png",
+      "title": "经典黑白边牧",
+      "subtitle": "成年 · 64×64",
+      "legacy": "../game-assets-legacy/dogs/black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "dogs",
+      "category": "characters",
+      "file": "assets/dogs/red-white.png",
+      "title": "咖啡白边牧",
+      "subtitle": "成年 · 64×64",
+      "legacy": "../game-assets-legacy/dogs/red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "dogs",
+      "category": "characters",
+      "file": "assets/dogs/blue-merle.png",
+      "title": "蓝陨边牧",
+      "subtitle": "成年 · 64×64",
+      "legacy": "../game-assets-legacy/dogs/blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "dogs",
+      "category": "characters",
+      "file": "assets/dogs/golden.png",
+      "title": "金色边牧",
+      "subtitle": "成年 · 64×64",
+      "legacy": "../game-assets-legacy/dogs/golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/puppy-black-white.png",
+      "title": "奶狗 · 经典黑白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/puppy-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/puppy-red-white.png",
+      "title": "奶狗 · 咖啡白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/puppy-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/puppy-blue-merle.png",
+      "title": "奶狗 · 蓝陨",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/puppy-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/puppy-golden.png",
+      "title": "奶狗 · 金色",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/puppy-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/young-black-white.png",
+      "title": "幼犬 · 经典黑白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/young-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/young-red-white.png",
+      "title": "幼犬 · 咖啡白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/young-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/young-blue-merle.png",
+      "title": "幼犬 · 蓝陨",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/young-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/young-golden.png",
+      "title": "幼犬 · 金色",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/young-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/adult-black-white.png",
+      "title": "成年 · 经典黑白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/adult-black-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/adult-red-white.png",
+      "title": "成年 · 咖啡白",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/adult-red-white.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/adult-blue-merle.png",
+      "title": "成年 · 蓝陨",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/adult-blue-merle.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "growth",
+      "category": "characters",
+      "file": "assets/growth/adult-golden.png",
+      "title": "成年 · 金色",
+      "subtitle": "成长形象 · 64×64",
+      "legacy": "../game-assets-legacy/growth/adult-golden.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/beagle.png",
+      "title": "比格",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/beagle.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/native-dog.png",
+      "title": "田园犬",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/native-dog.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/border-collie.png",
+      "title": "边境牧羊犬",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/border-collie.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/ragdoll.png",
+      "title": "布偶",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/ragdoll.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/silver-cat.png",
+      "title": "银渐层",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/silver-cat.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "companions",
+      "category": "characters",
+      "file": "assets/companions/white-cat.png",
+      "title": "中华田园大白猫",
+      "subtitle": "同住伙伴 · 48×48",
+      "legacy": "../game-assets-legacy/companions/white-cat.svg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "group": "scenes",
+      "category": "scenes",
+      "file": "assets/scenes/city.png",
+      "title": "市中心 · 梧桐里",
+      "subtitle": "出生地 · 96×64",
+      "legacy": "../game-assets-legacy/scenes/city.svg",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "group": "scenes",
+      "category": "scenes",
+      "file": "assets/scenes/country.png",
+      "title": "乡村 · 稻香村",
+      "subtitle": "出生地 · 96×64",
+      "legacy": "../game-assets-legacy/scenes/country.svg",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "group": "scenes",
+      "category": "scenes",
+      "file": "assets/scenes/grassland.png",
+      "title": "草原 · 风口牧场",
+      "subtitle": "出生地 · 96×64",
+      "legacy": "../game-assets-legacy/scenes/grassland.svg",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "group": "play-scenes",
+      "category": "scenes",
+      "file": "assets/play-scenes/city.png",
+      "title": "市中心的玩耍地点",
+      "subtitle": "互动场景 · 96×48",
+      "legacy": "../game-assets-legacy/play-scenes/city.svg",
+      "width": 192,
+      "height": 96
+    },
+    {
+      "group": "play-scenes",
+      "category": "scenes",
+      "file": "assets/play-scenes/country.png",
+      "title": "乡村的玩耍地点",
+      "subtitle": "互动场景 · 96×48",
+      "legacy": "../game-assets-legacy/play-scenes/country.svg",
+      "width": 192,
+      "height": 96
+    },
+    {
+      "group": "play-scenes",
+      "category": "scenes",
+      "file": "assets/play-scenes/grassland.png",
+      "title": "草原的玩耍地点",
+      "subtitle": "互动场景 · 96×48",
+      "legacy": "../game-assets-legacy/play-scenes/grassland.svg",
+      "width": 192,
+      "height": 96
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/puppy-unlocked.png",
+      "title": "奶狗毕业章",
+      "subtitle": "幼年起步 · 已解锁",
+      "legacy": "../game-assets-legacy/achievements/puppy-unlocked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/puppy-locked.png",
+      "title": "奶狗毕业章",
+      "subtitle": "幼年起步 · 未解锁",
+      "legacy": "../game-assets-legacy/achievements/puppy-locked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/first-year-unlocked.png",
+      "title": "一岁探索章",
+      "subtitle": "一岁探索 · 已解锁",
+      "legacy": "../game-assets-legacy/achievements/first-year-unlocked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/first-year-locked.png",
+      "title": "一岁探索章",
+      "subtitle": "一岁探索 · 未解锁",
+      "legacy": "../game-assets-legacy/achievements/first-year-locked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/young-adult-unlocked.png",
+      "title": "两岁成长章",
+      "subtitle": "两岁成长 · 已解锁",
+      "legacy": "../game-assets-legacy/achievements/young-adult-unlocked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/young-adult-locked.png",
+      "title": "两岁成长章",
+      "subtitle": "两岁成长 · 未解锁",
+      "legacy": "../game-assets-legacy/achievements/young-adult-locked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/responsibility-unlocked.png",
+      "title": "可靠担当章",
+      "subtitle": "责任与担当 · 已解锁",
+      "legacy": "../game-assets-legacy/achievements/responsibility-unlocked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/responsibility-locked.png",
+      "title": "可靠担当章",
+      "subtitle": "责任与担当 · 未解锁",
+      "legacy": "../game-assets-legacy/achievements/responsibility-locked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/companionship-unlocked.png",
+      "title": "岁月同行章",
+      "subtitle": "岁月同行 · 已解锁",
+      "legacy": "../game-assets-legacy/achievements/companionship-unlocked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "achievements",
+      "category": "collectibles",
+      "file": "assets/achievements/companionship-locked.png",
+      "title": "岁月同行章",
+      "subtitle": "岁月同行 · 未解锁",
+      "legacy": "../game-assets-legacy/achievements/companionship-locked.svg",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "group": "avatar-frames",
+      "category": "collectibles",
+      "file": "assets/avatar-frames/puppy-graduate.png",
+      "title": "幼年头像框",
+      "subtitle": "像素细环 · 64×64",
+      "legacy": "../game-assets-legacy/avatar-frames/puppy-graduate.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "avatar-frames",
+      "category": "collectibles",
+      "file": "assets/avatar-frames/first-year-explorer.png",
+      "title": "一岁头像框",
+      "subtitle": "像素细环 · 64×64",
+      "legacy": "../game-assets-legacy/avatar-frames/first-year-explorer.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "avatar-frames",
+      "category": "collectibles",
+      "file": "assets/avatar-frames/young-adult-graduate.png",
+      "title": "两岁头像框",
+      "subtitle": "像素细环 · 64×64",
+      "legacy": "../game-assets-legacy/avatar-frames/young-adult-graduate.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "avatar-frames",
+      "category": "collectibles",
+      "file": "assets/avatar-frames/responsibility-graduate.png",
+      "title": "担当头像框",
+      "subtitle": "像素细环 · 64×64",
+      "legacy": "../game-assets-legacy/avatar-frames/responsibility-graduate.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "avatar-frames",
+      "category": "collectibles",
+      "file": "assets/avatar-frames/companionship-graduate.png",
+      "title": "同行头像框",
+      "subtitle": "像素细环 · 64×64",
+      "legacy": "../game-assets-legacy/avatar-frames/companionship-graduate.svg",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "group": "props",
+      "category": "collectibles",
+      "file": "assets/props/cloth-doll.png",
+      "title": "猫伙伴的布偶",
+      "subtitle": "伙伴道具 · 32×32",
+      "legacy": "../game-assets-legacy/props/cloth-doll.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "props",
+      "category": "collectibles",
+      "file": "assets/props/fish.png",
+      "title": "一碗小鱼干",
+      "subtitle": "伙伴道具 · 32×32",
+      "legacy": "../game-assets-legacy/props/fish.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-vaccine.png",
+      "title": "预防针章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-vaccine.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-slipper.png",
+      "title": "拖鞋章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-slipper.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-disc.png",
+      "title": "玩具章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-disc.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-birthday.png",
+      "title": "生日章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-birthday.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-duty.png",
+      "title": "责任章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-duty.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/chapter-sun.png",
+      "title": "天气章节标记",
+      "subtitle": "地区章节 · 32×32",
+      "legacy": "../game-assets-legacy/ui-details/chapter-sun.svg",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/memory-box.png",
+      "title": "结局回忆盒",
+      "subtitle": "结局插画 · 96×64",
+      "legacy": "../game-assets-legacy/ui-details/memory-box.svg",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "group": "ui-details",
+      "category": "details",
+      "file": "assets/ui-details/owner-hand.png",
+      "title": "主人的手",
+      "subtitle": "抚摸互动 · 32×16",
+      "legacy": "../game-assets-legacy/ui-details/owner-hand.svg",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "group": "full-version",
+      "category": "layouts",
+      "file": "assets/full-version/overview.svg",
+      "legacy": "../game-assets-legacy/full-version/overview.svg",
+      "title": "版本差异",
+      "subtitle": "清晰中文排版 · 像素插画",
+      "width": 360,
+      "height": 480
+    },
+    {
+      "group": "full-version",
+      "category": "layouts",
+      "file": "assets/full-version/journey.svg",
+      "legacy": "../game-assets-legacy/full-version/journey.svg",
+      "title": "两岁后主线",
+      "subtitle": "清晰中文排版 · 像素插画",
+      "width": 360,
+      "height": 480
+    },
+    {
+      "group": "full-version",
+      "category": "layouts",
+      "file": "assets/full-version/early-stories.svg",
+      "legacy": "../game-assets-legacy/full-version/early-stories.svg",
+      "title": "两岁内新增内容",
+      "subtitle": "清晰中文排版 · 像素插画",
+      "width": 360,
+      "height": 480
+    }
+  ]
+}

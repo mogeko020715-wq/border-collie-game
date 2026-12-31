@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Award, Check, LockKeyhole } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import AchievementBadge from './AchievementBadge'
 import GameDialog from './GameDialog'
 import { currentEvent, growthGoalsFor } from '../../game/dog-story'
@@ -49,13 +49,13 @@ export default function AchievementCollection({ game }: AchievementCollectionPro
 
       <article className="achievement-current-goals">
         <div className="achievement-current-heading">
-          <span><Award size={16} />{IS_DEMO ? '两岁精选 · 成长目标' : `${currentStage.label} · 当前目标`}</span>
+          <span><PixelUiIcon name="award" size={16} />{IS_DEMO ? '两岁精选 · 成长目标' : `${currentStage.label} · 当前目标`}</span>
           <strong>{completedGoals}/{goals.length}</strong>
         </div>
         <div className="achievement-goal-list">
           {goals.map(goal => (
             <div className={`achievement-goal ${goal.complete ? 'complete' : ''}`} key={goal.id}>
-              <span>{goal.complete ? <Check size={13} /> : <LockKeyhole size={12} />}</span>
+              <span>{goal.complete ? <PixelUiIcon name="check" size={13} /> : <PixelUiIcon name="lock" size={12} />}</span>
               <div><strong>{goal.title}</strong><p>{goal.description}</p></div>
               <small>{goal.complete ? '完成' : `${goal.value}/${goal.target}`}</small>
             </div>

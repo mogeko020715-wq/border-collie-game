@@ -6,6 +6,8 @@ import { GAME_STORAGE_KEY, PREVIOUS_GAME_STORAGE_KEYS, hydrateStorage } from './
 import { LEGACY_STORAGE_KEY } from './game/dog-progress'
 import { SAVE_SLOTS_STORAGE_KEY } from './game/dog-saves'
 import { EXPERIENCE_STORAGE_KEY } from './game/dog-experience'
+import { AUDIO_SETTINGS_STORAGE_KEY } from './game/game-audio'
+import { APPEARANCE_STORAGE_KEY } from './game/game-appearance'
 
 async function bootstrap() {
   await hydrateStorage([
@@ -14,6 +16,8 @@ async function bootstrap() {
     LEGACY_STORAGE_KEY,
     SAVE_SLOTS_STORAGE_KEY,
     EXPERIENCE_STORAGE_KEY,
+    AUDIO_SETTINGS_STORAGE_KEY,
+    APPEARANCE_STORAGE_KEY,
   ])
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

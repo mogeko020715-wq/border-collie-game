@@ -197,6 +197,17 @@ try {
       }
     }
 
+    if (event.id === 'mentor-rhythm') {
+      for (const household of playableHouseholds) {
+        const game = {
+          ...base, ...household, name: '豆包', litterSize: 4,
+          history: [{ eventId: 'mentor-reunion', age: 34, title: '关系回忆', choice: '和前辈拔河', result: '关系回忆' }],
+        }
+        const variant = readVariant(event, game)
+        variants.set(variant.signature, { ...variant, variantLabel: `${household.label}·重逢时拔河` })
+      }
+    }
+
     let variantIndex = 0
     for (const [signature, variant] of variants) {
       variantIndex += 1

@@ -64,8 +64,8 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
     ],
     choices: () => [
       {
-        id: 'toys', label: '整理玩具再休息', hint: '球在左边，鸭子在右边', icon: 'gift', effect: { wit: 8, mood: 6 },
-        result: '你把球推到左边，把小黄鸭摆到右边，又在中间给自己留了一个位置。做完这些，你抱着漏食球睡着了。主人回来时，你先伸了个懒腰，才跑去门口。',
+        id: 'toys', label: '整理玩具再休息', hint: '球在左边，我的位置也留好了', icon: 'gift', effect: { wit: 8, mood: 6 },
+        result: '你把喜欢的玩具推到左边，又在旁边给自己留了一个位置。做完这些，你抱着漏食球睡着了。主人回来时，你先伸了个懒腰，才跑去门口。',
       },
       {
         id: 'rest', label: '晒着太阳睡觉', hint: '今天的任务，就是好好休息', icon: 'sun', effect: { health: 7, mood: 7 },
@@ -183,7 +183,7 @@ export const MATURE_CORE_EVENTS: StoryEvent[] = [
       },
       {
         id: 'move', label: '把玩具搬过去', hint: '玩具到了，这里就是新窝', icon: 'gift', effect: { mood: 7, bond: 6 },
-        result: '你把小黄鸭和漏食球陆续叼进新窝，再趴到它们中间。主人把最后一件东西摆好，又替你把毯子边角铺平。',
+        result: '你把找到的玩具陆续叼进新窝，再趴到它们中间。主人把最后一件东西摆好，又替你把毯子边角铺平。',
       },
     ],
   },

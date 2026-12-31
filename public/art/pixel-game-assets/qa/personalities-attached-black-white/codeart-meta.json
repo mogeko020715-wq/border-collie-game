@@ -1,0 +1,129 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "5966181a0397ff914fa4a2d95ad6b4569663b11de73c2319d5432877f7cae4a5",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#353a36",
+      "w": "#faf7ed",
+      "a": "#a45242",
+      "m": "#353a36",
+      "k": "#28322e",
+      "p": "#d9928c",
+      "c": "#a45242",
+      "b": "#edd9d3",
+      "s": "#f7f0df"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/attached-black-white.png",
+      "sha256": "8c99c119e28d4665aa6b196002480af4f666820664c2aa7bd6913fdeb78d705a",
+      "bytes": 903
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/personalities-attached-black-white.pixelspec.json",
+        "sha256": "5966181a0397ff914fa4a2d95ad6b4569663b11de73c2319d5432877f7cae4a5",
+        "bytes": 5390
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/attached-black-white.png",
+        "sha256": "8c99c119e28d4665aa6b196002480af4f666820664c2aa7bd6913fdeb78d705a",
+        "bytes": 903
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/attached-black-white.png",
+        "variant": "base",
+        "frame": "attached-black-white",
+        "visible": 3703,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 7,
+        "orphans": 5,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          63,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "attached-black-white",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/attached-black-white.png"
+      }
+    ]
+  }
+}

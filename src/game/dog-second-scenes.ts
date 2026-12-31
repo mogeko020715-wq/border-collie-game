@@ -45,7 +45,7 @@ export const SECOND_SCENE_EVENTS: StoryEvent[] = [
   },
   {
     id: 'village-cat-kittens', age: 15, kicker: '柴堆后的小奶猫', icon: 'paw', pool: 'random', season: '全年', weight: 4, tags: ['乡村', '猫', '好奇'], condition: { homes: ['country'] },
-    title: () => '小猫崽前面，有一道猫妈妈',
+    title: () => '小猫崽前面，猫妈妈先到了',
     paragraphs: () => [
       '柴堆后传来几声细细的喵。你拨开草叶，看见几只小猫挤在一起，奶味和干柴味一起飘过来。你的鼻子已经凑近了，尾巴也摇得很快。',
       '猫妈妈从旁边走过来，挡在你和小猫中间。它的背慢慢弓起，尾巴尖拍了一下地面。主人站在你身后，轻轻捏住了牵引绳。',

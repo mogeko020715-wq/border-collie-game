@@ -1,0 +1,532 @@
+{
+  "source": "src/components/game/",
+  "keepsakes": [
+    {
+      "id": "一颗小小的乳牙",
+      "file": "keepsakes/tooth.svg"
+    },
+    {
+      "id": "一小袋春天的绒毛",
+      "file": "keepsakes/spring-fur.svg"
+    },
+    {
+      "id": "一撮初春的羊毛",
+      "file": "keepsakes/lamb-wool.svg"
+    },
+    {
+      "id": "第一只小黄鸭",
+      "file": "keepsakes/duck.svg"
+    },
+    {
+      "id": "第一只漏食球",
+      "file": "keepsakes/food-ball.svg"
+    },
+    {
+      "id": "和前辈共享的塑料骨头",
+      "file": "keepsakes/shared-plastic-bone.svg"
+    },
+    {
+      "id": "好朋狗送的树枝",
+      "file": "keepsakes/branch.svg"
+    },
+    {
+      "id": "一根大鹅的羽毛",
+      "file": "keepsakes/feather.svg"
+    },
+    {
+      "id": "牧场学徒牌",
+      "file": "keepsakes/apprentice-badge.svg"
+    },
+    {
+      "id": "蓝陨云朵照片",
+      "file": "keepsakes/blue-merle-photo.svg"
+    },
+    {
+      "id": "巧克力鼻子特写",
+      "file": "keepsakes/chocolate-nose-photo.svg"
+    },
+    {
+      "id": "“金色柯基”认证照",
+      "file": "keepsakes/golden-corgi-photo.svg"
+    },
+    {
+      "id": "熊猫狗画像",
+      "file": "keepsakes/panda-drawing.svg"
+    },
+    {
+      "id": "会响的绿恐龙",
+      "file": "keepsakes/green-dino.svg"
+    },
+    {
+      "id": "软软的护肘衣",
+      "file": "keepsakes/elbow-jacket.svg"
+    },
+    {
+      "id": "下班后的旧网球",
+      "file": "keepsakes/off-duty-tennis.svg"
+    },
+    {
+      "id": "塑料雨衣",
+      "file": "keepsakes/bag-raincoat.svg"
+    }
+  ],
+  "personalities": [
+    {
+      "personality": "careful",
+      "coat": "black-white",
+      "file": "personalities/careful-black-white.svg"
+    },
+    {
+      "personality": "careful",
+      "coat": "red-white",
+      "file": "personalities/careful-red-white.svg"
+    },
+    {
+      "personality": "careful",
+      "coat": "blue-merle",
+      "file": "personalities/careful-blue-merle.svg"
+    },
+    {
+      "personality": "careful",
+      "coat": "golden",
+      "file": "personalities/careful-golden.svg"
+    },
+    {
+      "personality": "foodie",
+      "coat": "black-white",
+      "file": "personalities/foodie-black-white.svg"
+    },
+    {
+      "personality": "foodie",
+      "coat": "red-white",
+      "file": "personalities/foodie-red-white.svg"
+    },
+    {
+      "personality": "foodie",
+      "coat": "blue-merle",
+      "file": "personalities/foodie-blue-merle.svg"
+    },
+    {
+      "personality": "foodie",
+      "coat": "golden",
+      "file": "personalities/foodie-golden.svg"
+    },
+    {
+      "personality": "smart",
+      "coat": "black-white",
+      "file": "personalities/smart-black-white.svg"
+    },
+    {
+      "personality": "smart",
+      "coat": "red-white",
+      "file": "personalities/smart-red-white.svg"
+    },
+    {
+      "personality": "smart",
+      "coat": "blue-merle",
+      "file": "personalities/smart-blue-merle.svg"
+    },
+    {
+      "personality": "smart",
+      "coat": "golden",
+      "file": "personalities/smart-golden.svg"
+    },
+    {
+      "personality": "playful",
+      "coat": "black-white",
+      "file": "personalities/playful-black-white.svg"
+    },
+    {
+      "personality": "playful",
+      "coat": "red-white",
+      "file": "personalities/playful-red-white.svg"
+    },
+    {
+      "personality": "playful",
+      "coat": "blue-merle",
+      "file": "personalities/playful-blue-merle.svg"
+    },
+    {
+      "personality": "playful",
+      "coat": "golden",
+      "file": "personalities/playful-golden.svg"
+    },
+    {
+      "personality": "attached",
+      "coat": "black-white",
+      "file": "personalities/attached-black-white.svg"
+    },
+    {
+      "personality": "attached",
+      "coat": "red-white",
+      "file": "personalities/attached-red-white.svg"
+    },
+    {
+      "personality": "attached",
+      "coat": "blue-merle",
+      "file": "personalities/attached-blue-merle.svg"
+    },
+    {
+      "personality": "attached",
+      "coat": "golden",
+      "file": "personalities/attached-golden.svg"
+    },
+    {
+      "personality": "social",
+      "coat": "black-white",
+      "file": "personalities/social-black-white.svg"
+    },
+    {
+      "personality": "social",
+      "coat": "red-white",
+      "file": "personalities/social-red-white.svg"
+    },
+    {
+      "personality": "social",
+      "coat": "blue-merle",
+      "file": "personalities/social-blue-merle.svg"
+    },
+    {
+      "personality": "social",
+      "coat": "golden",
+      "file": "personalities/social-golden.svg"
+    },
+    {
+      "personality": "brave",
+      "coat": "black-white",
+      "file": "personalities/brave-black-white.svg"
+    },
+    {
+      "personality": "brave",
+      "coat": "red-white",
+      "file": "personalities/brave-red-white.svg"
+    },
+    {
+      "personality": "brave",
+      "coat": "blue-merle",
+      "file": "personalities/brave-blue-merle.svg"
+    },
+    {
+      "personality": "brave",
+      "coat": "golden",
+      "file": "personalities/brave-golden.svg"
+    },
+    {
+      "personality": "happy",
+      "coat": "black-white",
+      "file": "personalities/happy-black-white.svg"
+    },
+    {
+      "personality": "happy",
+      "coat": "red-white",
+      "file": "personalities/happy-red-white.svg"
+    },
+    {
+      "personality": "happy",
+      "coat": "blue-merle",
+      "file": "personalities/happy-blue-merle.svg"
+    },
+    {
+      "personality": "happy",
+      "coat": "golden",
+      "file": "personalities/happy-golden.svg"
+    }
+  ],
+  "dogs": [
+    {
+      "coat": "black-white",
+      "file": "dogs/black-white.svg"
+    },
+    {
+      "coat": "red-white",
+      "file": "dogs/red-white.svg"
+    },
+    {
+      "coat": "blue-merle",
+      "file": "dogs/blue-merle.svg"
+    },
+    {
+      "coat": "golden",
+      "file": "dogs/golden.svg"
+    }
+  ],
+  "growth": [
+    {
+      "stage": "puppy",
+      "coat": "black-white",
+      "file": "growth/puppy-black-white.svg"
+    },
+    {
+      "stage": "puppy",
+      "coat": "red-white",
+      "file": "growth/puppy-red-white.svg"
+    },
+    {
+      "stage": "puppy",
+      "coat": "blue-merle",
+      "file": "growth/puppy-blue-merle.svg"
+    },
+    {
+      "stage": "puppy",
+      "coat": "golden",
+      "file": "growth/puppy-golden.svg"
+    },
+    {
+      "stage": "young",
+      "coat": "black-white",
+      "file": "growth/young-black-white.svg"
+    },
+    {
+      "stage": "young",
+      "coat": "red-white",
+      "file": "growth/young-red-white.svg"
+    },
+    {
+      "stage": "young",
+      "coat": "blue-merle",
+      "file": "growth/young-blue-merle.svg"
+    },
+    {
+      "stage": "young",
+      "coat": "golden",
+      "file": "growth/young-golden.svg"
+    },
+    {
+      "stage": "adult",
+      "coat": "black-white",
+      "file": "growth/adult-black-white.svg"
+    },
+    {
+      "stage": "adult",
+      "coat": "red-white",
+      "file": "growth/adult-red-white.svg"
+    },
+    {
+      "stage": "adult",
+      "coat": "blue-merle",
+      "file": "growth/adult-blue-merle.svg"
+    },
+    {
+      "stage": "adult",
+      "coat": "golden",
+      "file": "growth/adult-golden.svg"
+    }
+  ],
+  "companions": [
+    {
+      "breed": "比格",
+      "file": "companions/beagle.svg"
+    },
+    {
+      "breed": "田园犬",
+      "file": "companions/native-dog.svg"
+    },
+    {
+      "breed": "边境牧羊犬",
+      "file": "companions/border-collie.svg"
+    },
+    {
+      "breed": "布偶",
+      "file": "companions/ragdoll.svg"
+    },
+    {
+      "breed": "银渐层",
+      "file": "companions/silver-cat.svg"
+    },
+    {
+      "breed": "中华田园大白猫",
+      "file": "companions/white-cat.svg"
+    }
+  ],
+  "scenes": [
+    {
+      "home": "city",
+      "file": "scenes/city.svg"
+    },
+    {
+      "home": "country",
+      "file": "scenes/country.svg"
+    },
+    {
+      "home": "grassland",
+      "file": "scenes/grassland.svg"
+    }
+  ],
+  "playScenes": [
+    {
+      "home": "city",
+      "file": "play-scenes/city.svg"
+    },
+    {
+      "home": "country",
+      "file": "play-scenes/country.svg"
+    },
+    {
+      "home": "grassland",
+      "file": "play-scenes/grassland.svg"
+    }
+  ],
+  "fullVersionInfo": [
+    {
+      "id": "overview",
+      "file": "full-version/overview.svg"
+    },
+    {
+      "id": "journey",
+      "file": "full-version/journey.svg"
+    },
+    {
+      "id": "early-stories",
+      "file": "full-version/early-stories.svg"
+    }
+  ],
+  "achievements": [
+    {
+      "stage": "puppy",
+      "unlocked": true,
+      "file": "achievements/puppy-unlocked.svg"
+    },
+    {
+      "stage": "puppy",
+      "unlocked": false,
+      "file": "achievements/puppy-locked.svg"
+    },
+    {
+      "stage": "first-year",
+      "unlocked": true,
+      "file": "achievements/first-year-unlocked.svg"
+    },
+    {
+      "stage": "first-year",
+      "unlocked": false,
+      "file": "achievements/first-year-locked.svg"
+    },
+    {
+      "stage": "young-adult",
+      "unlocked": true,
+      "file": "achievements/young-adult-unlocked.svg"
+    },
+    {
+      "stage": "young-adult",
+      "unlocked": false,
+      "file": "achievements/young-adult-locked.svg"
+    },
+    {
+      "stage": "responsibility",
+      "unlocked": true,
+      "file": "achievements/responsibility-unlocked.svg"
+    },
+    {
+      "stage": "responsibility",
+      "unlocked": false,
+      "file": "achievements/responsibility-locked.svg"
+    },
+    {
+      "stage": "companionship",
+      "unlocked": true,
+      "file": "achievements/companionship-unlocked.svg"
+    },
+    {
+      "stage": "companionship",
+      "unlocked": false,
+      "file": "achievements/companionship-locked.svg"
+    }
+  ],
+  "avatarFrames": [
+    {
+      "id": "puppy-graduate",
+      "file": "avatar-frames/puppy-graduate.svg"
+    },
+    {
+      "id": "first-year-explorer",
+      "file": "avatar-frames/first-year-explorer.svg"
+    },
+    {
+      "id": "young-adult-graduate",
+      "file": "avatar-frames/young-adult-graduate.svg"
+    },
+    {
+      "id": "responsibility-graduate",
+      "file": "avatar-frames/responsibility-graduate.svg"
+    },
+    {
+      "id": "companionship-graduate",
+      "file": "avatar-frames/companionship-graduate.svg"
+    }
+  ],
+  "companionProps": [
+    {
+      "id": "cloth-doll",
+      "file": "props/cloth-doll.svg"
+    },
+    {
+      "id": "fish",
+      "file": "props/fish.svg"
+    }
+  ],
+  "animationPreviews": [
+    {
+      "id": "dog-tug-activity",
+      "title": "狗前辈 · 一起拔河",
+      "category": "主线互动",
+      "file": "dog-tug-activity.html",
+      "description": "拖拽骨头或使用按钮，体验拉扯、松手和收尾。"
+    },
+    {
+      "id": "name-wait",
+      "title": "同住伙伴 · 等名字",
+      "category": "主线互动",
+      "file": "name-wait-activity.html",
+      "description": "在软垫上等名字，或先玩漏食玩具。"
+    },
+    {
+      "id": "cat-approach",
+      "title": "猫伙伴 · 安静接近",
+      "category": "主线互动",
+      "file": "cat-approach-activity.html",
+      "description": "调整布偶和距离，让猫自己决定靠近或留在高处。"
+    },
+    {
+      "id": "owner-touch",
+      "title": "独宠日常 · 摸摸的位置",
+      "category": "主线互动",
+      "file": "owner-touch-activity.html",
+      "description": "选择下巴、耳后、背部，或随时停止。"
+    },
+    {
+      "id": "companion-props",
+      "title": "猫伙伴 · 布偶与小鱼干",
+      "category": "伙伴道具",
+      "file": "companion-props.html",
+      "description": "切换互动与照片月龄，检查真实道具、历史体型和照片背面。"
+    },
+    {
+      "id": "keepsake-motions",
+      "title": "回忆物 · 四位新成员",
+      "category": "回忆物动效",
+      "file": "keepsake-motions.html",
+      "description": "点击绿恐龙、护肘衣、旧网球和塑料雨衣，查看独立原画与单次小动作。"
+    },
+    {
+      "id": "playground-city",
+      "title": "市中心 · 玩耍与照片",
+      "category": "场景动效",
+      "file": "playground-city.html",
+      "description": "播放双方拉扯，点击照片查看背面。"
+    },
+    {
+      "id": "playground-country",
+      "title": "乡村 · 玩耍与照片",
+      "category": "场景动效",
+      "file": "playground-country.html",
+      "description": "播放双方拉扯，点击照片查看背面。"
+    },
+    {
+      "id": "playground-grassland",
+      "title": "草原 · 玩耍与照片",
+      "category": "场景动效",
+      "file": "playground-grassland.html",
+      "description": "播放双方拉扯，点击照片查看背面。"
+    }
+  ]
+}

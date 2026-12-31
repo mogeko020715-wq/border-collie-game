@@ -1,0 +1,69 @@
+[
+  {
+    "label": "black-white-profile",
+    "avatar": "http://127.0.0.1:4185/protagonist/portrait.webp",
+    "body": "http://127.0.0.1:4185/protagonist/sit.webp",
+    "width": 390
+  },
+  {
+    "label": "red-white-profile",
+    "avatar": "http://127.0.0.1:4185/protagonist/red-white/portrait.webp",
+    "body": "http://127.0.0.1:4185/protagonist/red-white/sit.webp",
+    "width": 390
+  },
+  {
+    "label": "blue-merle-profile",
+    "avatar": "http://127.0.0.1:4185/protagonist/blue-merle/portrait.webp",
+    "body": "http://127.0.0.1:4185/protagonist/blue-merle/sit.webp",
+    "width": 390
+  },
+  {
+    "label": "golden-profile",
+    "avatar": "http://127.0.0.1:4185/protagonist/golden/portrait.webp",
+    "body": "http://127.0.0.1:4185/protagonist/golden/sit.webp",
+    "width": 390
+  },
+  {
+    "label": "story-stand",
+    "src": "http://127.0.0.1:4185/protagonist/stand.webp",
+    "width": 390
+  },
+  {
+    "label": "companion-actions",
+    "actions": [
+      "邀请它拔河塑料骨头一人一头",
+      "靠着它歇一会儿今天不比赛",
+      "分享一件玩具把自己喜欢的也分给它"
+    ]
+  },
+  {
+    "label": "tug-original-animation",
+    "pixelTug": true,
+    "referencePlay": false
+  },
+  {
+    "label": "invite-play-reference",
+    "src": "http://127.0.0.1:4185/protagonist/play.webp",
+    "width": 390
+  },
+  {
+    "label": "puppy-fallback",
+    "reference": false,
+    "original": true
+  },
+  {
+    "label": "demo-isolation",
+    "reference": false,
+    "original": true
+  },
+  {
+    "label": "variant-gallery",
+    "families": 4,
+    "width": 1280,
+    "broken": 0
+  },
+  {
+    "label": "runtime-errors",
+    "errors": []
+  }
+]

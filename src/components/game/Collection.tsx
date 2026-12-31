@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BookOpen, Dices, LockKeyhole, Sparkles } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import {
   COAT_META, EDITION_EVENTS, HOME_META, PERSONALITY_KEYS, PERSONALITY_META, SEX_META, ageLabel,
 } from '../../game/dog-story'
@@ -9,7 +9,7 @@ import { KEEPSAKES } from '../../game/dog-keepsakes'
 import KeepsakePersonalityArt from './KeepsakePersonalityArt'
 import AchievementCollection from './AchievementCollection'
 import KeepsakeCollection from './KeepsakeCollection'
-import { ICONS } from './game-meta'
+import { pixelStoryIcon } from './game-meta'
 import { DEMO_FULL_ONLY_EVENT_IDS, IS_DEMO } from '../../game/edition'
 import { displayAchievementIdsFor } from '../../game/dog-growth'
 
@@ -105,12 +105,11 @@ export default function Collection({ game, legacy }: CollectionProps) {
             {visibleEvents.map((event) => {
               const isUnlocked = unlocked.has(event.id)
               const fullOnly = IS_DEMO && DEMO_FULL_ONLY_EVENT_IDS.has(event.id)
-              const Icon = ICONS[event.icon] ?? BookOpen
               const hint = lockedEventHint(event)
               const description = lockedEventDescription(event)
               return (
                 <article className={`collection-item ${isUnlocked ? 'unlocked' : 'locked'}`} key={event.id}>
-                  <div className="collection-icon">{isUnlocked ? <Icon size={23} /> : <LockKeyhole size={19} />}</div>
+                  <div className="collection-icon"><PixelUiIcon name={isUnlocked ? pixelStoryIcon(event.icon) : 'lock'} size={23} /></div>
                   <span>{ageLabel(event.age)} · {event.pool === 'random' ? '随机剧情' : '成长主线'}{event.season && event.season !== '全年' ? ` · ${event.season}` : ''}</span>
                   <h3>{isUnlocked || fullOnly ? (event.collectionTitle ?? event.title(game)) : '尚未遇见'}</h3>
                   <p>{isUnlocked ? event.kicker : fullOnly ? '完整版限定 · 解锁后遇见' : hint}</p>
@@ -121,16 +120,16 @@ export default function Collection({ game, legacy }: CollectionProps) {
               )
             })}
           </div>
-          {visibleEvents.length === 0 && <div className="empty-state"><BookOpen size={30} /><h3>这一页还空着</h3><p>回到生活里走几步，遇见的事会自己留在这里。</p></div>}
+          {visibleEvents.length === 0 && <div className="empty-state"><PixelUiIcon name="collection" size={30} /><h3>这一页还空着</h3><p>回到生活里走几步，遇见的事会自己留在这里。</p></div>}
           {remainingEvents > 0 && <button className="collection-more" onClick={() => setVisibleLimit((limit) => limit + EVENT_PAGE_SIZE)}>再看一些 <span>还有 {remainingEvents} 段</span></button>}
-          <p className="collection-tip"><Dices size={15} />重新开始不会清空图鉴 · 已保存 {legacy.endings.length} 个成年结局</p>
+          <p className="collection-tip"><PixelUiIcon name="sparkles" size={15} />重新开始不会清空图鉴 · 已保存 {legacy.endings.length} 个成年结局</p>
         </>
       )}
 
       {section === 'personalities' && (
         <section className="personality-collection" aria-label="性格图鉴">
           <div className="personality-collection-heading">
-            <span><Sparkles size={15} />性格图鉴</span>
+            <span><PixelUiIcon name="sparkles" size={15} />性格图鉴</span>
             <div><strong>{legacy.personalities.length}/{PERSONALITY_KEYS.length}</strong>
               {legacy.personalities.length > 0 && <button className="personality-toggle" onClick={() => setShowAllPersonalities((visible) => !visible)} aria-expanded={showAllPersonalities}>{showAllPersonalities ? '收起' : '查看全部'}</button>}
             </div>
@@ -144,7 +143,7 @@ export default function Collection({ game, legacy }: CollectionProps) {
                 return (
                   <article className={`personality-collection-card ${isUnlocked ? 'unlocked' : 'locked'}`} key={tag}>
                     <div className="personality-collection-art">
-                      {isUnlocked ? <KeepsakePersonalityArt name={game.name} coat={game.coat} personality={tag} /> : <LockKeyhole size={22} />}
+                      {isUnlocked ? <KeepsakePersonalityArt name={game.name} coat={game.coat} personality={tag} /> : <PixelUiIcon name="lock" size={22} />}
                     </div>
                     <div className="personality-collection-caption">
                       <h3>{isUnlocked ? PERSONALITY_META[tag].title : '待形成'}</h3>

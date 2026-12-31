@@ -16,7 +16,7 @@ export const ADULT_LIFE_CORE_EVENTS: StoryEvent[] = [
     choices: () => [
       {
         id: 'stand', label: '四只爪子都站好', hint: '称一称，不捉迷藏', icon: 'check', effect: { health: 4, bond: 5 },
-        result: '数字停住时，你的尾巴也在毛巾上扫了一下。医生把体重写给主人，又递来一小块肉干。你跳下来时带走了毛巾一角，主人跟在后面捡了起来。',
+        result: '数字停住时，你的尾巴也在毛巾上扫了一下。医生记下体重，又递来一小块肉干。你跳下来时带走了毛巾一角，主人跟在后面捡了起来。',
       },
       {
         id: 'chin', label: '先把下巴搁好', hint: '这条毛巾，我认得', icon: 'heart', effect: { health: 3, bond: 6 },
@@ -263,7 +263,7 @@ export const ADULT_LIFE_CORE_EVENTS: StoryEvent[] = [
     title: () => '大圈小圈，都能到位',
     paragraphs: (game) => [
       `主人把一小群羊留在草坡上，你和${mentorName(game)}分别在两边等。以前你们各自练过这样的路，今天主人只给你们一小段，口令也一个一个叫。`,
-      `${mentorName(game)}准备往左，你在这边闻着风。绕行大的那只先走，绕行小的那只慢半拍，谁也不用追着谁的脚后跟。到羊群后面以后，你们得各守一边。`,
+      `${mentorName(game)}准备往左，你在这边闻着风。绕大圈的先走，绕小圈的慢半拍，谁也不用追着谁的脚后跟。到羊群后面以后，你们得各守一边。`,
     ],
     choices: () => [
       {

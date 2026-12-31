@@ -1,0 +1,101 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "smart-golden",
+  "canvas": [
+    64,
+    64
+  ],
+  "palette": {
+    "d": "#c59a56",
+    "w": "#fff7e5",
+    "a": "#4d6f68",
+    "m": "#c59a56",
+    "k": "#28322e",
+    "p": "#d9928c",
+    "c": "#4d6f68",
+    "b": "#dce6da",
+    "s": "#f7f0df"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................................................",
+        ".......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.......",
+        ".......bbbssssssssssssssssssssssssssssdsssssssssssssssbbb.......",
+        ".......bbbsssssssssssssssssssssssssssddsssssssssssssssbbb.......",
+        ".bbbbbbbbbssssssssssssssssssssssssssddddssssssssssssssbbbbbbbbb.",
+        ".bbbbbbbbbsssssssssssssssssssssssssdddddssssssssssssssbbabbbbbb.",
+        ".bbbbbbbbbssssssssssssssssssssssssdddddddsssssssssssssaaaaabbbb.",
+        ".bbbbsssddssssssssssssssdssssssssddddadddsssssssssssssssassbbbb.",
+        ".bbbbssdddddssssssdddddwwwdddddsddddaadddsssssssaaaassssassbbbb.",
+        ".bbbbssdddddddssdddddddwwwdddddddddaaaddddsssssaaaaaassssssbbbb.",
+        ".bbbbsdddddddddddddddddwwwddddddddaaaaadddsssssaaaaaassssssbbbb.",
+        ".bbbbddddddddddddddddddwwwdddddddaaaaaaddddssssaaaaaassssssbbbb.",
+        ".bbbbddddaaddddddddddddwwwddddddddddaaaddddssssaaaaaassssssbbbb.",
+        ".bbbdddddaaaaddddddddddwwwdddddddddddddddddssssaaaaaassssssbbbb.",
+        ".bbdddddaaaddddddddddddwwwdddddddddddddddddssssssssssasssssbbbb.",
+        ".bbbddddaddddddddddddddwwwddddddddddddddddssssssssssssassssbbbb.",
+        ".bbbbddddddddddddddddddwwwdddddddddddddddssssssssssssssasssbbbb.",
+        ".bbbbdddddddddddddddddwwwwdddddddddddddddsssssssssssssssassbbbb.",
+        ".bbbbsddddddddddddddddwwwwwddddddddddddddssssssssssssssssasbbbb.",
+        ".bbbbsddddddddddddddddwwwwwdddddddddddddddsssssssssssssssssbbbb.",
+        ".bbbbssdddddddwkkdddddwwwwwddddwkkddddddddsssssssssssssssssbbbb.",
+        ".bbbbssdddddddkkkdddddwwwwwddddkkkddddddddsssssssssssssssssbbbb.",
+        ".bbbbssdddddddkkkdddddwwwwwddddkkkddddddddsssssssssssssssssbbbb.",
+        ".bbbbssdddddddkkkddddwwwwwwwdddkkkddddddddsssssssssssssssssbbbb.",
+        ".bbbbsddddddddddddddwwwwwwwwwddddddddddddddssssssssssssssssbbbb.",
+        ".bbbbssdddddddwdddwwwwwwwwwwwwwdddwdddddddsssssssssssssssssbbbb.",
+        ".bbbbssddddwwwwwwwwwwwwwwwwwwwwwwwwwwwddddsssssssssssssssssbbbb.",
+        ".bbbbssdddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdddsssssssssssssssssbbbb.",
+        ".bbbbssddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddsssssssssssssssssbbbb.",
+        ".bbbbssddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddsssssssssssssssssbbbb.",
+        ".bbbbssswwwwwwwwwwwwkkkkkkkkwwwwwwwwwwwwwssssssssssssssssssbbbb.",
+        ".bbbbsssdwwwwwwwwwwwwkkkkkkkwwwwwwwwwwwwdssssssssssssssssssbbbb.",
+        ".bbbbsssswwwwwwwwwwwwkkkkkkkwwwwwwwwwwwwsssssssssssssssssssbbbb.",
+        ".bbbbssssdwwwwwwwwwwwwwwkwwwwwwwwwwwwwwdsssssssssssssssssssbbbb.",
+        ".bbbbssssddwwwwwwwwwwwwwpwwwwwwwwwwwwwddsssssssssssssssssssbbbb.",
+        ".bbbbsssssddddwdwwwwwwwpppwwwwwwwdwddddssssssssssssssssssssbbbb.",
+        ".bbbbssssssddddddwwwwwpppppwwwwwddddddsssssssssssssssssssssbbbb.",
+        ".bbbbsssssssddddddwwwwwpppwwwwwddddddssssssssssssssssssssssbbbb.",
+        ".bbbbssssssssdddddddwwwwpwwwwdddddddsssssssssssssssssssssssbbbb.",
+        ".bbbbssssssssssdddddddddwdddddddddsssssssssssssssssssssssssbbbb.",
+        ".bbbbssssssssssssdddddddddddddddsssssssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssssssccccccccdccccccccssssssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssssddcccccccccccccccccddssssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssssdddddddwwwwwwwdddddddssssssssssssssssssssssssbbbb.",
+        ".bbbbssssssssdddddddwwwwwwwwwdddddddsssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssddddddddwwwwwwwwwddddddddssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssdddddddwwwwwwwwwwwdddddddssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssdddddddwwwwwwwwwwwdddddddssssssssssssssssssssssbbbb.",
+        ".bbbbsssssssdddddddwwwwwwwwwwwdddddddssssssssssssssssssssssbbbb.",
+        ".bbbbssssssddddddddwwwwwwwwwwwddddddddsssssssssssssssssssssbbbb.",
+        ".bbbbsssssssddddddwwwwwwwwwwwwwddddddssssssssssssssssssssssbbbb.",
+        ".bbbbbbbbbssdddddddwwwwwwwwwwwdddddddsssssssssssssssssbbbbbbbbb.",
+        ".bbbbbbbbbssdddddddwwwwwwwwwwwdddddddsssssssssssssssssbbbbbbbbb.",
+        ".bbbbbbbbbssdddddddwwwwwwwwwwwdddddddsssssssssssssssssbbbbbbbbb.",
+        ".......bbbsssdddwddwwwwwwwwwwwddwdddssssssssssssssssssbbb.......",
+        ".......bbbsswwwwwwwwwwwwwwwwwwwwwwwwwsssssssssssssssssbbb.......",
+        ".......bbbbwwwwwwwwwwwwwwwwwwwwwwwwwwwsssssssssssssbbbbbb.......",
+        ".......bbbwwwwwwwwwwwwwwwwwwwwwwwwwwwwwssssssssbbbbbbbbbb.......",
+        ".......bbbbwwwwwwwwwwwwwwwwwwwwwwwwwwwbbbbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbwwwwwwwwwdddwdddwwwwwwwwwbbbbbbbbbbbbbbbbbbbb.......",
+        "................w.......d.......w..............................."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "3de0343ed4f6cd045c1c7f87818dc2c546e2c9e851b57597107a84162abd6d23",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "c": "#d8c8b4",
+      "d": "#a99984",
+      "o": "#9c7044",
+      "a": "#c79558",
+      "w": "#eee4d4",
+      "p": "#8f766c"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/fish.png",
+      "sha256": "0aef296c79d4af7fee693f7019df5116519cb6eab74857d689e0f38f24710116",
+      "bytes": 391
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/props-fish.pixelspec.json",
+        "sha256": "3de0343ed4f6cd045c1c7f87818dc2c546e2c9e851b57597107a84162abd6d23",
+        "bytes": 1878
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/fish.png",
+        "sha256": "0aef296c79d4af7fee693f7019df5116519cb6eab74857d689e0f38f24710116",
+        "bytes": 391
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/fish.png",
+        "variant": "base",
+        "frame": "fish",
+        "visible": 709,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 5,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "fish",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/fish.png"
+      }
+    ]
+  }
+}

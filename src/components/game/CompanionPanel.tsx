@@ -24,7 +24,7 @@ interface CompanionPanelProps {
 }
 
 export default function CompanionPanel({ game, onGameChange }: CompanionPanelProps) {
-  const companions = householdCompanionsFor(game)
+  const companions = householdCompanionsFor(game, true)
   const [selectedCompanionId, setSelectedCompanionId] = useState(companions[0]?.id)
   const [selectedActionId, setSelectedActionId] = useState<CompanionActionId>()
   const [animateScene, setAnimateScene] = useState(false)
@@ -42,7 +42,7 @@ export default function CompanionPanel({ game, onGameChange }: CompanionPanelPro
     const firstInteraction = !companionInteractionFor(game, interactionId)
     if (firstInteraction) onGameChange(performCompanionInteraction(game, companion, actionId))
     setSelectedActionId(actionId)
-    setAnimateScene(firstInteraction && actionId === 'play')
+    setAnimateScene(firstInteraction && actionId !== 'accompany')
   }
 
   return (

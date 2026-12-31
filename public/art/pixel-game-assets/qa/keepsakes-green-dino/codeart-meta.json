@@ -1,0 +1,128 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "f2272752e20ae7c88acfddb8c47a261f35976e5c2aa24d4fd089ed123047f1a7",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "o": "#766f55",
+      "w": "#fff8e8",
+      "a": "#c7aa72",
+      "d": "#4e5c4a",
+      "p": "#d9928c",
+      "g": "#91ad79",
+      "y": "#ded18a"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/green-dino.png",
+      "sha256": "1c75b0943b7161a033a2416b168cce00b3b79df4b5e11d5d611af3e7ce29db5f",
+      "bytes": 381
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/keepsakes-green-dino.pixelspec.json",
+        "sha256": "f2272752e20ae7c88acfddb8c47a261f35976e5c2aa24d4fd089ed123047f1a7",
+        "bytes": 1904
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/green-dino.png",
+        "sha256": "1c75b0943b7161a033a2416b168cce00b3b79df4b5e11d5d611af3e7ce29db5f",
+        "bytes": 381
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/green-dino.png",
+        "variant": "base",
+        "frame": "green-dino",
+        "visible": 711,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 3,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "green-dino",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/green-dino.png"
+      }
+    ]
+  }
+}

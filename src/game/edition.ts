@@ -38,6 +38,7 @@ export const DEMO_FULL_ONLY_EVENT_IDS: ReadonlySet<string> = new Set([
 
 export const DEMO_FULL_ONLY_KEEPSAKE_IDS: ReadonlySet<string> = new Set([
   '一撮初春的羊毛', '第一只漏食球',
+  '会响的绿恐龙', '软软的护肘衣', '下班后的旧网球', '塑料雨衣',
 ])
 
 export const DEMO_RANDOM_EVENT_IDS = [

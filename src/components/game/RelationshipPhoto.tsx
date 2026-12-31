@@ -11,9 +11,10 @@ interface RelationshipPhotoProps {
   companion: HouseholdCompanion
   interaction: CompanionInteraction
   animate: boolean
+  detailed?: boolean
 }
 
-export default function RelationshipPhoto({ game, companion, interaction, animate }: RelationshipPhotoProps) {
+export default function RelationshipPhoto({ game, companion, interaction, animate, detailed = true }: RelationshipPhotoProps) {
   const [flipped, setFlipped] = useState(false)
   const action = companionActionFor(companion, interaction.actionId)
 
@@ -28,7 +29,7 @@ export default function RelationshipPhoto({ game, companion, interaction, animat
       >
         <span className="relationship-photo-inner">
           <span className="relationship-photo-front">
-            <CompanionPlayScene game={game} companion={companion} actionId={interaction.actionId} toyId={interaction.toyId} animate={animate && !flipped} />
+            <CompanionPlayScene game={game} companion={companion} actionId={interaction.actionId} toyId={interaction.toyId} age={interaction.age} animate={animate && !flipped} detailed={detailed} />
           </span>
           <span className="relationship-photo-back">
             <small>照片背面 · {ageLabel(interaction.age)}</small>

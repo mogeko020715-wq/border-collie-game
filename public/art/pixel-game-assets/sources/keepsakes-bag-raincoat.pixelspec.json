@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "bag-raincoat",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "o": "#766f55",
+    "w": "#e3e1ce",
+    "a": "#c7aa72",
+    "d": "#4e5c4a",
+    "p": "#d9928c",
+    "c": "#d8ddcb"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................b...............",
+        "...........bbbbbbaaaab..........",
+        ".........bbbbbbaaaaaabbb........",
+        ".......bbbbbbbbaabbbbbbbbb......",
+        "......bbbbbbbbbaabbbbbbbbbb.....",
+        ".....bbbbbbbbbbaabbbbbbbbbbb....",
+        "....bbbbbbbbbbbaabbbbbbbbbbbb...",
+        "....bbbbbbbbbbbaabbbbbbbbbbbb...",
+        "...bbbbbbbbbccccccccobbbbbbbbb..",
+        "...bbbbbbbboccccccccwobbbbbbbb..",
+        "..bbbbbbbbboccccccccwobbbbbbbbb.",
+        "..bbbbbbbbowwwwwwwwwwwobbbbbbbb.",
+        "..bbbbbbbbowwwwwwwwwwwobbbbbbbb.",
+        "..bbbbbbbowwwwwwwwwwwwwobbbbbbb.",
+        "..bbbbbbbowawwwwwwwwwawobbbbbbb.",
+        ".bbbbbbbowwawwwwwwwwwawwobbbbbbb",
+        "..bbbbbbowwawwwwwwwwwawwobbbbbb.",
+        "..bbbbbbowwawwwwwwwwwawwobbbbbb.",
+        "..bbbbbbowawwwwwwwwwwwawwobbbbb.",
+        "..bbbbbowwawwwwwwwwwwwawwobbbbb.",
+        "..bbbbbowwawwwwwwwwwwwawwobbbbb.",
+        "...bbbbowwawwwwwwwwwwwawwobbbb..",
+        "...bbbowwwwwwwwwwwwwwwwwwwobbb..",
+        "....bboowwcwwwwwwwwwwwcwwoobb...",
+        "....bbbboocowwwwwwwwwwcoobbbb...",
+        ".....bbbbbcboooowwwwoocbbbbb....",
+        "......bbbbcbbbbboooobbcbbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b..............."
+      ]
+    }
+  ]
+}

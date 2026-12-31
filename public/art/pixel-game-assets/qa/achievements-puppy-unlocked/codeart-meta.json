@@ -1,0 +1,126 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "7ac9aaee896e1bb86126e32e12486ed03b56fd989461fc1ae7c7dd6980bd700f",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "m": "#8a9b79",
+      "d": "#596d50",
+      "s": "#e9eddc",
+      "w": "#fffaf0",
+      "l": "#8e8b81",
+      "a": "#596d50"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/puppy-unlocked.png",
+      "sha256": "b594a3a49ca1c297c0b88d5257bc4c2c40a33b5b3321cd63a90c5027a64a0305",
+      "bytes": 501
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/achievements-puppy-unlocked.pixelspec.json",
+        "sha256": "7ac9aaee896e1bb86126e32e12486ed03b56fd989461fc1ae7c7dd6980bd700f",
+        "bytes": 2540
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/puppy-unlocked.png",
+        "sha256": "b594a3a49ca1c297c0b88d5257bc4c2c40a33b5b3321cd63a90c5027a64a0305",
+        "bytes": 501
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/puppy-unlocked.png",
+        "variant": "base",
+        "frame": "puppy-unlocked",
+        "visible": 808,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 2,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          5,
+          2,
+          36,
+          39
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "puppy-unlocked",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      40,
+      40
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/puppy-unlocked.png"
+      }
+    ]
+  }
+}

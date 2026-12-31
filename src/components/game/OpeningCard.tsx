@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import KeepsakeIllustration from './KeepsakeIllustration'
 import KeepsakePersonalityArt from './KeepsakePersonalityArt'
 import OpeningCompanions from './OpeningCompanions'
@@ -9,6 +9,7 @@ import { householdCompanionsFor } from '../../game/dog-companions'
 interface OpeningCardProps {
   game: GameState
   onContinue: () => void
+  onPage: () => void
 }
 
 const HOME_COPY = {
@@ -17,9 +18,11 @@ const HOME_COPY = {
   grassland: '风从草坡上吹过来。这个小窝，以后就是你的安心角落。',
 }
 
-export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
+const COMPANION_COUNT_LABELS = ['', '一', '两', '三', '四']
+
+export default function OpeningCard({ game, onContinue, onPage }: OpeningCardProps) {
   const [step, setStep] = useState(0)
-  const companions = householdCompanionsFor(game)
+  const companions = householdCompanionsFor(game, true)
   const scenes = [
     {
       id: 'home',
@@ -31,7 +34,7 @@ export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
     {
       id: 'family',
       kicker: '第二幕 · 陪伴',
-      title: companions.length > 0 ? `家里还有${companions.length === 1 ? '一位' : '两位'}毛茸茸的住客` : '这一份陪伴，先都给你',
+      title: companions.length > 0 ? `家里还有${COMPANION_COUNT_LABELS[companions.length] ?? companions.length}位毛茸茸的住客` : '这一份陪伴，先都给你',
       text: companions.length > 0 ? '先从名字认识吧。以后，还有很多时间慢慢熟悉。' : '家里暂时没有别的毛孩子。主人的怀抱和目光，会陪你熟悉这里。',
       action: '一起开始成长',
     },
@@ -39,6 +42,7 @@ export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
   const scene = scenes[step]
 
   const advance = () => {
+    onPage()
     if (step === scenes.length - 1) onContinue()
     else setStep((current) => current + 1)
   }
@@ -53,7 +57,7 @@ export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
 
       <div className="opening-scene-content" key={scene.id}>
         <div className="opening-visual">
-          {step === 0 && <KeepsakeIllustration name={game.name} home={game.home} coat={game.coat} />}
+          {step === 0 && <KeepsakeIllustration name={game.name} home={game.home} coat={game.coat} stage="puppy" scene="birth" />}
           {step === 1 && (companions.length > 0
             ? <OpeningCompanions companions={companions} />
             : <KeepsakePersonalityArt name={game.name} coat={game.coat} personality="attached" />)}
@@ -66,8 +70,8 @@ export default function OpeningCard({ game, onContinue }: OpeningCardProps) {
       </div>
 
       <div className={`opening-actions ${step > 0 ? 'has-back' : ''}`}>
-        {step > 0 && <button type="button" className="opening-back" onClick={() => setStep((current) => current - 1)}><ChevronLeft size={16} />上一幕</button>}
-        <button type="button" className="continue-button" onClick={advance}>{scene.action}<ChevronRight size={18} /></button>
+        {step > 0 && <button type="button" className="opening-back" onClick={() => setStep((current) => current - 1)}><PixelUiIcon name="back" size={16} />上一幕</button>}
+        <button type="button" className="continue-button" onClick={advance}>{scene.action}<PixelUiIcon name="arrow" size={18} /></button>
       </div>
     </section>
   )

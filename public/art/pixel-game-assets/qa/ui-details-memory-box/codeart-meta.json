@@ -1,0 +1,126 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "26220eb664356451ea1ee7a078527145cf55695bdd64f242f78bbffa74ba2dda",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "s": "#e9dfc7",
+      "b": "#a9875d",
+      "l": "#c2a375",
+      "d": "#806747",
+      "m": "#d4bd8e",
+      "p": "#b6a784"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/memory-box.png",
+      "sha256": "404bb17185ebeeb305f87fefca5d6eece16abc7da327f9b880c172f52c79dcd4",
+      "bytes": 350
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/ui-details-memory-box.pixelspec.json",
+        "sha256": "26220eb664356451ea1ee7a078527145cf55695bdd64f242f78bbffa74ba2dda",
+        "bytes": 7368
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/memory-box.png",
+        "sha256": "404bb17185ebeeb305f87fefca5d6eece16abc7da327f9b880c172f52c79dcd4",
+        "bytes": 350
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/memory-box.png",
+        "variant": "base",
+        "frame": "memory-box",
+        "visible": 6144,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 6,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          0,
+          0,
+          96,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "memory-box",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      96,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/memory-box.png"
+      }
+    ]
+  }
+}

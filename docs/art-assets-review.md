@@ -159,3 +159,228 @@ npm run export:art
 - 动画页分为 4 组主线互动与 3 组地区动效；三新预览使用真实组件、正式文本和当前 CSS。
 - 实测三预览存档不变、真实伙伴名与人工耳后修改正确，重播可还原。
 - 实图：`name-wait-activity.png`、`cat-approach-activity.png`、`owner-touch-activity.png`、`animations-library-four-routes.png`。
+
+
+## 猫伙伴布偶、小鱼干与素材完整性补全
+
+- 新增 `CompanionPropArt` 布偶／鱼干独立 SVG，旧猫互动、猫主线、照片与素材页共用；旧鸭子记录不改数据也能显示正确布偶。
+- 首次送礼新增递出与闻一下短动效，回看不重播，减少动态效果可完成；晒太阳不出错误道具。
+- 成长名片从只显示小黄鸭改为本世最爱／最近真实玩具，蓝色骨头不再空白。
+- 新增 `companion-props.html` 互动预览与 `props/` 两张原图；动画总览加入伙伴道具分组。
+- 修正素材总数漏算 3 张完整版信息卡：最终目录与清单 93 张，分类首页 90 张全部实际加载成功，无空图或无效 SVG。
+- 实图：`47-cat-cloth-doll-play.png` 至 `51-profile-blue-bone.png`，以及 `companion-props-fish.png`、`companion-props-gallery.png`。
+- 最终 `export:art`、`check`、`lint`、双版本构建通过；未提交、打包或部署。
+
+
+## 历史照片月龄进入素材预览
+
+- `companion-props.html` 新增 6 月龄／2 岁／5 岁切换，真实验证 RelationshipPhoto 按互动年龄绘制，不改变当前游戏年龄。
+- 三档体型、背面年龄、减少动态效果和存档不变均通过。
+- 实图：`screenshots/art-assets/history-photo-age-preview.png`。
+- 当前素材库 97 张 SVG，本项只更新互动预览，没有新增独立原图。
+
+
+## 四件新回忆物：独立原画、真实解锁与手机详情
+
+- 新增会响的绿恐龙、软软的护肘衣、下班后的旧网球、塑料雨衣，保留用户提供的名称、分类和描述，不添加升华文案。
+- 实际来源选项依次为 `green-dino-tug#share`、`elbow-jacket#try`、`adult-off-duty-ball#bring`、`village-bag-raincoat#patrol`。真实 `makeChoice` 验证目标选项各只获得一件正确物品，另一分支均不解锁，重复结算不追加，存档往返保留。
+- 绿恐龙有软胶凹痕和叫声线，护肘衣有软袖口与放松的松紧带，旧网球有磨毛与草渍，雨衣有袋料折痕、修改领口及原文“尿素”。17 件回忆物均为独立插画，没有退回通用照片。
+- 新增 `squeak`、`fold` 短动效，旧网球复用滚动，雨衣复用轻摆。实测绿恐龙动画和叫声提示均只播放一次并结束，减少动态效果模式取消位移。
+- 素材库现有 97 张 SVG，其中回忆物 17 件；`keepsake-motions.html` 已汇入 `animations.html`，复用真实图鉴与详情组件，点击可重播，不读写玩家存档。
+- 实图发现图鉴页动画的 transform 让嵌套弹窗以内容区域而非屏幕定位，导致 `375×667` 下越界。`GameDialog` 已统一通过 portal 挂到 `.dog-game` 根节点，保留原动画和样式；四件详情在 375×667／390×844 下均通过边界和全文检查，设置弹窗也通过真实备份导入路径验证。
+
+实图：
+
+- `screenshots/art-assets/new-keepsakes-art-library.png`
+- `screenshots/art-assets/new-keepsakes-gallery-390.png`
+- `screenshots/art-assets/green-dino-celebration-390.png`
+- `screenshots/art-assets/green-dino-detail-390.png`
+- `screenshots/art-assets/elbow-jacket-detail-375.png`
+- `screenshots/art-assets/off-duty-tennis-detail-375.png`
+- `screenshots/art-assets/bag-raincoat-detail-390.png`
+- `screenshots/art-assets/demo-new-keepsakes-full-only-390.png`
+- `screenshots/art-assets/keepsake-motions-library-390.png`
+
+验证：`export:art`、`compat:css`、`check`、`lint`、双版本构建通过；Demo 100 次组牌不含新事件，实机只有原小黄鸭收藏，四件新物品在“查看全部”中标为完整版限定。独立测试浏览器与临时存档验证，未读取或清空玩家存档。未提交、打包或发布。
+
+
+## 2026-12-30 · 四件回忆物二次修订：完整轮廓与去除印字
+
+- 根据用户指出的“像剪碎又被打乱”，减少游离色块、断线及外部毛刺，不再以拼接细节表现使用痕迹。
+- 绿恐龙改为一条连续外轮廓，背刺、四肢、头部与身体相连；护肘衣的放松松紧带直接连接衣摆；旧网球只保留球面内部少量磨损；塑料雨衣改为袋料罩衣、细领口和清晰衣架。
+- 雨衣插画的“尿素”印字已去掉。图鉴描述同步改为：“主人用干净袋料改的，领口改了两回。你穿着它巡完村，它被挂到门后，等下一次去地里。”剧情事件原文未修改。
+- 旧版 `new-keepsakes-*` 截图保留作对照，新版为 `refined-keepsakes-*`。素材仍为 97 张 SVG／17 件回忆物，真实组件和动画预览同步更新。
+- 新版四件详情在真实 375×667 视口逐一点击检查，弹窗边界、雨衣无印字、描述和零存档写入均通过；浏览器无脚本异常。图库为 `refined-keepsakes-gallery-390.png`，四件详情为 `refined-*-detail-375.png`。
+- `export:art`、`compat:css`、`check`、`lint`、双版本构建通过。临时预览与浏览器资料已清理，未提交、打包或发布。
+
+
+## 2026-12-31 · 头像风格研究室：四个新视觉方向
+
+- 独立网页：`public/art/avatar-style-studies/index.html`，本机入口 `http://127.0.0.1:4184/art/avatar-style-studies/index.html`。现有素材库首页已增加入口，但明确标注“设计提案，未接入游戏”。
+- 现有手绘直接复用 `BorderColliePortrait`，另外制作像素伙伴、剪纸手帖、淡彩绘本、陶土小像四款新方向。像素强调 48×48 网格和垂耳轮廓；剪纸使用纸形错位与镂空眼睛；淡彩使用笑眼与低饱和叠色；陶土使用短耳、光影与小脚掌，不是简单换色滤镜。
+- 每款均覆盖经典黑白、咖啡白、蓝陨、金色，共 20 张头像。网页支持四色联动、48px／96px 小尺寸对照、单张下载与完整四色矩阵。
+- 全部为代码绘制，无图片模型。淡彩与陶土是 SVG 质感示意，不冒充真实水彩或 3D；未修改生产头像、剧情、组件、存档或 Demo。
+- 源文件：`scripts/avatar-style-studies-art.ts`、`scripts/export-avatar-style-studies.tsx`。`export:art` 会一并导出该研究室，源 PixelSpec／SVG／调色板、独立素材和 QA 均保留在 `public/art/avatar-style-studies/`。
+
+质检与实机：
+
+- PixelSpec `partial_alpha=0`、`off_palette=0`，独立 `pixel_qa --strict` 为 `pass`，无 failed／warned。`outline_gaps`、`l_corners` 因本稿 `outline.mode = none` 为 skipped，不将其冒称为已测通过；已查看浅色、深色和棋盘背景的 1×／2×／4× 实图。
+- paper／watercolor／clay 的 SVG QA 均为 `pass`，Chrome 渲染 doctor 为 `pass`；当前 resvg-py、resvg-js CLI 不可用。Python 3.9 仅做新版参数兼容，不改源图、渲染或 QA 规则；网络安装未成功，实际使用本机已有 numpy／Pillow。
+- 独立 Chrome 实际点击四色按钮，15 张主展示图片同步切换，5 个下载链接同步更新。桌面 1440×1100、手机 390×844 均无横向溢出、无破图、无脚本异常、无 localStorage 写入。
+- 实图：`docs/screenshots/avatar-style-studies/desktop-overview.png`、`desktop-pixel-paper.png`、`desktop-four-coats.png`、`mobile-overview.png`、`mobile-pixel-paper.png`、`mobile-four-coats.png`，均已回读。
+- `compat:css`、`export:art`、`check`、`lint`、双版本构建通过。临时脚本、测试浏览器和依赖目录已清理，预览服务保留。未提交、打包或发布。
+
+
+## 2026-12-31 · 主视觉切换为像素伙伴风：完整插画迁移
+
+- 用户选定像素伙伴，并要求现有其他素材统一替换。正式游戏组件已使用原生像素插画，不再只是独立风格提案。中文正文与阅读布局保留，剧情、数值、存档结构、Demo 内容边界不变。
+- 共用数据位于 `src/game/pixel-sprites.ts`、`pixel-keepsakes.ts`、`pixel-scenes.ts`；`PixelSprite.tsx` 将网格输出为 crisp SVG，素材导出同时生成原生 PNG。没有使用图片滤镜、图片模型或旧图放大冒充重绘。
+- 原 97 项插画完整替换，另补齐结局回忆盒、主人的手与六类章节标记，共 **102 张原生像素 PNG＋3 张中文信息卡**。角色为 48／64px、物件为 32px、场景为 96px，四种毛色和性格均保留。
+- 已接入头像、成长形象、性格小像、猫狗伙伴、回忆物、三地场景、勋章、头像框、性格符号、地区章节、抚摸和结局内嵌插画。完整素材库 `public/art/pixel-game-assets/index.html` 支持分类筛选与原稿／像素切换。
+- 原矢量组件以 `*.vector.tsx` 备份，原素材保留在 `public/art/game-assets-legacy/`。头像风格研究室的“现有手绘”继续读取矢量备份，便于对照。
+
+### 实机修正与覆盖
+
+- 头像最初在头像框选项中过大，已改为服从原页面尺寸约束，不挤压按钮；最终默认、幼年、一岁、两岁等头像框均能独立排列，佩戴后的数据仍写回真实测试存档。
+- 雨衣在浅色弹窗中过淡，已补充像素外轮廓，保留无印字与袋料形状。
+- 保留渐进入场、月龄体型、拔河前爪和尾巴等互动语义；地区封面、主人的手与结局回忆盒均改为同一像素语言。
+- 素材库分类为角色与伙伴 54、回忆物 17、场景 6、勋章与收藏 17、界面细节 8、信息卡 3，全部合计 105 项，筛选数量与 manifest 一致。
+
+### 验证与证据
+
+- 102 份 PixelSpec 均通过 `render_pixelspec --strict-qc`，`qaNotPass=[]`。原生像素没有 outline 扩展圈，相关 outline 检查按实际源文件跳过，不冒称执行过描边验证。
+- 完整版与 Demo 各 30 个完整流程通过，Demo 全部固定 20 段、两岁结束；`export:art`、`check`、`lint`、双版本构建通过。
+- 独立 Chrome 验证 105 张图片加载、分类筛选、原稿切换、真实开场与剧情、手机档案、头像框佩戴、回忆物详情、伙伴照片与翻面、Demo 结果、主人的抚摸预览。无横向溢出、无破图、无脚本异常。
+- 实图：`docs/screenshots/pixel-migration/desktop-library.png`、`desktop-keepsakes.png`、`desktop-scenes.png`、`desktop-ui-details.png`、`desktop-profile.png`、`mobile-naming.png`、`mobile-opening.png`、`mobile-family.png`、`mobile-story.png`、`mobile-profile.png`、`mobile-avatar-frame.png`、`mobile-collection.png`、`mobile-dino-dialog.png`、`mobile-companion-play.png`、`mobile-raincoat-dialog.png`、`mobile-owner-touch.png`、`mobile-demo.png`、`mobile-library.png`、`mobile-keepsakes.png`，均已回读。
+- 本机素材入口：`http://127.0.0.1:4184/art/pixel-game-assets/index.html`；游戏预览：`http://127.0.0.1:4185/`。测试使用独立存档，不读取或覆盖玩家数据。临时脚本与浏览器资料已清理，预览服务保留。未提交、打包或发布。
+
+
+### 嵌套 SVG 导出截断修复
+
+- 用户实图反馈回忆物与性格小像无法加载。确认 `svgFrom` 原先使用非贪婪正则匹配第一个 `</svg>`，嵌套 `PixelSprite` 的闭合标签被误当作最外层结束，导致外层 SVG 未闭合，并非素材文件丢失。
+- `scripts/export-art-assets.tsx` 改为按 SVG 标签深度提取完整最外层节点，不改变像素源数据、组件或游戏页面。17 件回忆物与 32 张性格小像已重新导出。
+- 全部 97 个正式 SVG 通过 XML 解析；真实浏览器确认原图库 94 张、信息卡 3 张及像素库 105 张均正常加载，无脚本异常。`check`、`lint`、双版本构建通过。
+- 修复实图：`docs/screenshots/pixel-migration/fixed-keepsakes-desktop.png`、`fixed-personalities-desktop.png`、`fixed-personalities-mobile.png`，均已回读。临时测试文件已清理，未提交或发布。
+
+
+## 2026-12-31 · 三地细腻像素场景接入与测试
+
+- 用户提供的即梦城市公寓、乡村小院、草原牧场已接入真实场景组件。原始 PNG 保存在 `docs/design-previews/scene-plates/original/`；正式加载使用 `public/scene-plates/` 的 WebP，三张互动底板合计约 547KB，避免直接加载原始大图。
+- 城市使用完整客厅；乡村使用左侧院落裁切，避开原图奔跑的小狗；草原使用左侧牧场裁切，避开原图黑白小狗。章节封面使用三地完整构图。原图未被覆盖或改写。
+- `CompanionPlayLandscape`、`KeepsakeIllustration`、`RegionChapterCover` 在完整版接入新底板；Demo 保留原像素场景。角色、毛色、月龄、剧情、选项、数值与存档逻辑不变。
+- 新增 `ScenePlatePreview`：三地都可切换“细腻背景／原像素背景”，照片可翻面。预览与正式组件共用数据，不读取或写入玩家存档。原动画、月龄体型、拔河前爪、尾巴与按钮交互保留。
+- 素材预览的相对路径在嵌套页面中出现歧义，已统一浏览器端为 `/scene-plates`，并复验三地图片、切换与翻面；没有退回旧背景或隐藏错误。
+- 实图：`docs/screenshots/scene-plates/scene-index-desktop.png`、`scene-city-desktop.png`、`scene-city-mobile.png`、`scene-country-mobile.png`、`scene-grassland-mobile.png`、`scene-city-pixel-mobile.png`，以及三地 `game-*-opening.png`、`game-*-chapter.png`、`game-city-play.png`、`demo-opening-unchanged.png`。全部已回读。
+- 真实 Chrome 验证三地 WebP 请求、完整开场与章节、城市同住拔河、照片翻面、原像素切换和 Demo 背景不变；无脚本异常。`export:art`、`check`、`lint`、双版本构建通过。预览服务保留，未提交、打包或发布。
+
+
+
+## 2026-12-31 · 完整像素界面系统三案（待用户选择）
+
+- 本批只交付独立设计样板，没有替换正式游戏。入口：`http://127.0.0.1:4184/art/ui-system-studies/index.html`；原图素材库首页已同步链接，生成器为 `scripts/export-ui-system-studies.tsx`，统一由 `npm run export:art` 更新。
+- A「牧光手帐」保留细线纸卡与温柔阅读，加入像素缝线、轻量边框和按压反馈；B「口袋犬舍」使用深绿屏幕框、分段状态条与实体键反馈，游戏感最完整；C「四季小镇」使用窗景、路标和柔蓝杏色，更突出陪伴场景。
+- 三案均覆盖故事、成长册目标／记录、图鉴奇遇／性格／回忆盒／勋章、档案、回忆物详情、性格小像和设置。故事选项独立固定在底部，长文仅在阅读区滚动，不缩成难读像素字。
+- 新增 `src/game/pixel-ui.ts`：18 个 16×16 原生像素 UI 图标。角色、回忆物、勋章、性格与场景复用当前真实组件；示例剧情直接使用已有 `village-dew-mud`，没有新增剧情、机制、数值或存档字段。
+- 源组件：`src/components/design/UiSystemStudy.tsx`；源样式：`src/components/design/ui-system-studies.css`。`UiSystemGallery` 同步三台页面和内部页签，可单独细看任一方向。设置开关和选项只展示预览状态，不读写玩家存档或真实音频设置。
+- 预览脚本按内容哈希更新 URL，避免继续加载旧 JS。截图等待入场动画完成，未把过程帧作为最终效果。弹窗主按钮的文字颜色覆盖已修正，并加入真实计算样式检查。
+
+### 验证与证据
+
+- 独立 Chrome 验证桌面 1440px 与手机 390px：三款无横向溢出、无破图、无脚本异常，隔离浏览器 `localStorage` 始终为 0。
+- 已实际点击四大页面、四类图鉴页签、成长册页签、长名称回忆物、性格小像、设置开关和弹窗关闭。手机弹窗四边均在屏幕内；系统减少动态效果时页面与弹窗计算样式均为 `animation-name: none`。
+- 实图位于 `docs/screenshots/ui-system-studies/`：三案故事、图鉴、档案、目标、生活记录、回忆物、性格弹窗，以及三张独立手机实图、手机设置和回忆物弹窗。验证数据为同目录 `verification.json`。
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build`（完整版与 Demo）通过；仅有既有打包体积提示。并行存档／音频文件一度出现未收尾导入，保留对方修改、未代改，最终全量命令已复跑通过。
+- 未修改 `DogGame.tsx`、正式游戏 CSS、剧情、机制、数值、存档或 Demo。当前等待用户选择 A／B／C，未提交、打包、上传或发布；选定后再另行拆分生产接入和真实流程回归。
+
+
+
+## 2026-12-31 · B 口袋犬舍：柔雾苔绿与松烟夜间
+
+- 用户选定 B，并提出原绿色饱和度过高及夜间模式需求。新增 `src/components/design/ui-system-pocket.css`，不改变 A／C 的历史提案，也不覆盖旧实图。
+- 日间采用低饱和苔绿 `#65776c`、暖纸色 `#fcfbf1`、灰绿边框与较柔和的黄铜点缀；保留掌机框架与实体按压，不再使用高饱和深绿和黄绿色。
+- 夜间采用松烟色 `#252c28`、卡片 `#303934`、暖灰正文 `#c7cec0` 与浅苔绿主按钮 `#afc0a7`，不是纯白反色或纯黑背景。
+- 标题栏月亮／太阳、设置“夜间模式”和网页日间／夜间按钮共享同一预览状态。刷新预览可按 URL 的 `mode=night` 还原；不写 localStorage，不代表真实设置持久化已经完成。
+- 夜间仅对场景 `<image>` 使用 `brightness(.68) saturate(.72)`，角色的计算样式仍为 `filter: none`。回忆物、性格和勋章保持可辨识度，未给整个画面套暗色滤镜。
+- 新增第 19 个原生像素 UI 图标 `moon`。预览默认进入 B，A／C 可通过“三款并排”回看。脚本按内容哈希刷新，不沿用上版配色。
+
+### 验证与证据
+
+- 独立 Chrome 实际完成标题栏切夜间、设置切回日间、标题栏再切夜间；设置中的 `aria-checked` 与全局外观一致。
+- 390px 日间／夜间页面无横向溢出、无破图、无脚本异常，隔离浏览器存储为 0；320px 夜间长名称弹窗四边均在屏幕内，减少动态效果为 `none`。
+- 日间主按钮文字对比度 **4.54:1**，夜间主按钮 **6.85:1**，夜间设置标题 **16.94:1**，均达到普通文字 4.5:1 的验收线。
+- 新实图：`pocket-day-story-desktop.png`、`pocket-day-story-mobile.png`、`pocket-night-story-mobile.png`、`pocket-night-collection-mobile.png`、`pocket-night-profile-mobile.png`、`pocket-night-keepsake-mobile.png`、`pocket-night-settings-mobile.png`、`pocket-day-settings-mobile.png`，均已回读。数据：`pocket-appearance-verification.json`。
+- 这是**方向已选定、日夜效果待用户评审**的独立样板，不是正式游戏夜间模式上线。未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 三地出生背景 CG 接入真实开场
+
+- 用户补充梧桐里、稻香村、风口牧场三份出生像素 CG。原始 2560×1440 PNG 完整保存于 `docs/design-previews/birth-scenes/original/`，没有覆盖前三张玩耍原图。
+- `scripts/optimize-birth-scenes.py` 输出三张 1920×1080 WebP 至 `public/birth-scenes/`，文件分别为 311092、397886、283578 字节，合计 **992556 字节**。构图保持 16:9，无主体裁切。
+- `ScenePlate` 新增独立的 `birth` 资源模式：`/birth-scenes/{home}.webp`。原 `/scene-plates/{home}-play.webp` 与 `*-cover.webp` 路径不变。
+- `KeepsakeIllustration` 新增 `scene="birth"`；只有 `OpeningCard` 第一幕传入。档案、剧情场景、成长名片、结局纪念和伙伴玩耍继续使用原来的背景，不共用替换。
+- 幼犬只在出生画面缩小并调整站位：城市靠中下方，乡村与草原偏左，保留城市招牌、乡村池塘和草原小路。该样式只在非 Demo 的 `.birth-scene` 生效，Demo 保持原尺寸与原像素画面。
+- `public/birth-scenes/index.html` 使用同一真实组件展示三地，支持场景夜间压暗预览，角色不压暗；这不是正式外观设置，也不读写玩家存档。
+- `scripts/export-birth-scenes.tsx` 已接入 `npm run export:art`，素材库首页与 README 均增加出生背景入口。
+
+### 真实流程与验证
+
+- 独立 Chrome 使用三种由 `createNewGame({ preferredHome })` 创建的隔离测试存档，从命名进入真实开场。三张 `/birth-scenes/*.webp` 请求均为 200，路径与出生地一一对应，无脚本异常、无横向溢出。
+- 三地均完成“出生第一幕 → 伙伴第二幕 → 返回第一幕 → 第二幕 → 正式故事”，没有串用背景。
+- Demo 真实开场无 `.birth-scene`、无出生资源请求，仍显示原 `PixelSprite`，幼犬尺寸保持原样。
+- 系统减少动态效果下动画为 `none`；素材库夜间切换只压暗背景，角色保留原有阴影和无压暗显示。
+- `compat:css`、`export:art`、`check`、`lint`、双版本构建全部通过，仅有既有包体积提示。
+- 实图位于 `docs/screenshots/birth-scenes/`：三地手机开场、城市桌面、城市进入故事、三地素材库、素材库夜间及 Demo 原画面；加载与操作证据为 `verification.json`。
+- 本批为本地可验收接入，未提交、打包 ZIP、上传或发布。后续发布需将 `public/birth-scenes/` 三张运行时资源纳入文件与体积检查。
+
+
+
+## 2026-12-31 · 主角边牧参考精修候选（未接入）
+
+- 用户提供正面肖像、坐姿、站姿与邀请玩耍四张参考图，希望改善当前主角过度几何化的问题。候选保留半折耳、白色面纹与围脖、深棕眼睛和自然鼻口比例，不再以大方脸与大舌头为视觉中心。
+- 原图完整保存于 `docs/design-previews/protagonist-refinement/original/`。`scripts/refine-protagonist-art.py` 使用本机 Pillow／SciPy 清理中性灰底、保留主体与透明边缘，输出四张透明 WebP 至 `public/art/protagonist-refinement/`。
+- `art_source=existing`，没有调用图片生成、视频生成或付费 API，未覆盖原 48／64px 原生像素组件。高清像素画只按真实显示尺寸使用，不冒充原生小网格像素精灵。
+- 预览：`http://127.0.0.1:4184/art/protagonist-refinement/index.html`。包含当前／精修的 48、96、192px 头像对照、相同出生场景对照、三姿态原图下载，以及明暗背景切换。
+- `ReferenceProtagonist.tsx` 只服务设计预览；正式 `BorderColliePortrait`、`DogFigure` 和四毛色数据未替换。场景构图候选明确标注“非幼犬定稿”，不把成年参考姿态冒充幼犬体型。
+- `scripts/export-protagonist-refinement.tsx` 已纳入 `export:art`，原图素材库同步入口。肖像背景残留与预览过高空白已修正，角色在浅色、深色背景下均保留耳缘、白围脖与尾巴。
+
+### 验证与边界
+
+- 独立 Chrome 检查桌面 1280px 与手机 390px：无横向溢出、无破图、无脚本异常，7 张页面图片与出生背景请求均为 200，隔离浏览器存储为 0。
+- 明暗背景切换的 `aria-pressed` 已验证。实图位于 `docs/screenshots/protagonist-refinement/`，包括头像、场景、姿态、深色透明底与完整总览；验证数据为 `verification.json`。
+- `export:art`、`check`、`lint`、双版本构建通过，仅既有包体积提示。并行图标替换一度中断全量检查，未代改对方文件，最终检查已通过。
+- Forge 的 Python 3.12 图像依赖下载不可用，因此改用现有本地图像处理，**不宣称 Forge master 审批或完整管线 QA 已通过**。能力记录保存在 `docs/design-previews/protagonist-refinement/doctor*.json`；临时虚拟环境与测试资料已清理。
+- 当前只有经典黑白参考。咖啡白、蓝陨、金色，年龄体型、性格表情、拔河及连续互动帧仍需另行补齐；用户未确认前不进入正式游戏。未提交、打包、上传或发布。
+
+
+
+## 2026-12-31 · 主角精修实际接入：四毛色与三种姿态
+
+- 用户明确指出“只换头像没有其他内容”，本批将候选转为真实游戏接入，不再只做素材预览。
+- 新增 `public/protagonist/` 运行时目录：经典黑白、咖啡白、蓝陨、金色各 portrait／sit／stand／play 四张，共 **16 张 WebP**。资源独立于 `public/art/` 评审目录，不会被小工具的 `art/` 排除规则误删。
+- `refine-protagonist-art.py` 按逐像素明度映射生成毛色，保留毛层与眼睛；蓝陨另加低频云斑。派生图不冒充独立新绘，未调用图片生成。
+- `ProtagonistArt` 同时支持 HTML `<img>` 与 SVG `<image>`。`BorderColliePortrait` 在完整版读取精修头像；`DogFigure` 在非幼犬、非拔河场景按姿态读取对应毛色素材，幼犬与 Demo 回退原像素。
+- 真实姿态分工：档案／纪念使用坐姿，前辈剧情使用站姿，伙伴回看使用邀请玩耍；首次真正拔河仍用原 `PixelSprite` 和原动画，不用静态邀请图代替动作。
+
+### 真实验收
+
+- 使用四个真实成长函数流程到两岁，逐一验证四种毛色头像与坐姿 URL 正确，手机 390px 无横向溢出。
+- 前辈 `mentor-rhythm` 真实页面读取站姿；伙伴“邀请它拔河”首次显示原拔河动画，回看读取 `play.webp` 邀请姿态。
+- 幼犬出生场景保持原像素；Demo 没有精修主角元素，也没有 `/protagonist/` 资源请求。浏览器无脚本异常。
+- `compat:css`、`export:art`、`check`、`lint`、双版本构建全部通过。预览与实图均来自当前生产构建，不是另一份仿图。
+- 实图位于 `docs/screenshots/protagonist-live/`：四毛色档案、黑白桌面档案、剧情站姿、邀请玩耍、原拔河、幼犬回退、Demo 隔离及四毛色素材库；验证数据为 `verification.json`。
+- `AGENTS.md` 已同步新素材边界。未提交、打包、上传或发布。后续上线仍需检查 16 张运行时资源的实际包内容与手机加载。
+
+
+
+## 2026-12-31 · 原创 64px 幼犬像素头像（code-drawn）
+
+- 用户希望用自己的像素画风还原幼年边牧，而不是继续替换即梦原图。新增 `scripts/pixel-avatar-study.py`，直接生成可编辑 PixelSpec，不复制参考图、不缩小图片、不调用图片模型。
+- 头像为 **64×64 原生网格、15 色、透明背景**。保留半折耳、白色面纹、胸前毛层与深棕虹膜，加入双层眼神高光；鼻子和嘴线保持短小，去掉夸张舌头和胡须。
+- 与当前 48px 头像相比，重点改变轮廓与表情，而非增加无意义细节。低饱和耳内色、耳缘和脸颊毛簇继续使用项目原有简洁像素语言。
+- 预览：`http://127.0.0.1:4184/art/pixel-avatar-study/index.html`，并列当前头像、用户幼年参考与原创头像，覆盖 64／96／192px 三档显示。
+- 可下载文件：`public/art/pixel-avatar-study/puppy.pixelspec.json`、64px PNG、8 倍预览、`render-v1/codeart-meta.json` 与 `qa.json`。
+- 渲染 QA `status=pass`：`partial_alpha=0`、`off_palette=0`，`failed=[]`、`warned=[]`。未启用 outline 扩展，相关检查按源文件跳过，不冒称已执行。
+- 独立 Chrome 验证桌面 1280px、手机 390px，无破图、横向溢出、脚本异常或存储写入。实图位于 `docs/screenshots/pixel-avatar-study/`。
+- `scripts/export-pixel-avatar-study.tsx` 已接入 `export:art`。新稿先写入临时目录，strict QC 通过后才替换公开结果，不覆盖上一份验收结果。
+- 目前只有黑白幼犬头像，四毛色、表情与动作尚未扩展，也未接入正式游戏。待用户确认自己的画风方向后再继续。未提交、打包、上传或发布。

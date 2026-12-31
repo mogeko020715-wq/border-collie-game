@@ -1,0 +1,276 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "svg_render.py",
+  "spec_sha256": "ae07809006de5e820dab9b09585e5ce06e2299275c5af96512e847b631ffe422",
+  "renderer": {
+    "backend": "chrome",
+    "name": "google chrome",
+    "version": "159.0.8154.113",
+    "zoom": 2,
+    "size": [
+      640,
+      640
+    ]
+  },
+  "palette": {
+    "colors": {
+      "coat": "#353a36",
+      "coatLight": "#9b7d74",
+      "coatShade": "#282c29",
+      "cream": "#faf7ed",
+      "ear": "#9b7d74",
+      "ink": "#30352f",
+      "paper": "#e7ded3",
+      "wash": "#d2c2ad",
+      "blush": "#dca39a",
+      "shadow": "#c6b69e"
+    },
+    "variants": {
+      "black-white": {
+        "coat": "#353a36",
+        "coatLight": "#9b7d74",
+        "coatShade": "#282c29",
+        "cream": "#faf7ed",
+        "ear": "#9b7d74",
+        "ink": "#30352f",
+        "paper": "#e7ded3",
+        "wash": "#d2c2ad",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "red-white": {
+        "coat": "#76513d",
+        "coatLight": "#c28e7c",
+        "coatShade": "#5a3e2e",
+        "cream": "#fff5e5",
+        "ear": "#c28e7c",
+        "ink": "#30352f",
+        "paper": "#e7ded3",
+        "wash": "#d2c2ad",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "blue-merle": {
+        "coat": "#68747a",
+        "coatLight": "#a99ca4",
+        "coatShade": "#4f585d",
+        "cream": "#f4f3eb",
+        "ear": "#a99ca4",
+        "ink": "#30352f",
+        "paper": "#e7ded3",
+        "wash": "#d2c2ad",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "golden": {
+        "coat": "#c59a56",
+        "coatLight": "#a97738",
+        "coatShade": "#967541",
+        "cream": "#fff7e5",
+        "ear": "#a97738",
+        "ink": "#30352f",
+        "paper": "#e7ded3",
+        "wash": "#d2c2ad",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "black-white/clay.svg",
+      "sha256": "75f74da14f092a552eedf7527d98f4bbf41b6c081a07997baf0aec50231d62a5",
+      "bytes": 2914
+    },
+    {
+      "path": "black-white/clay.png",
+      "sha256": "c78d8c0452c9afc243a05fe2ef51513d7b3cff761abc48da73a66f5168e4f6da",
+      "bytes": 133547
+    },
+    {
+      "path": "red-white/clay.svg",
+      "sha256": "6ce8582acdc5b4643a357bc84e3a55383363964bfd0e44e281415dd0f1fb48e4",
+      "bytes": 3004
+    },
+    {
+      "path": "red-white/clay.png",
+      "sha256": "4f358c07d7069073de294900d3f2ad7d1b515d85ceb7dfb78c1ecf10d5beef1f",
+      "bytes": 136715
+    },
+    {
+      "path": "blue-merle/clay.svg",
+      "sha256": "79de13dd892388b234d61074ae22db4a08e9135eb2e7d85a6ad4d825b4e95bd5",
+      "bytes": 3005
+    },
+    {
+      "path": "blue-merle/clay.png",
+      "sha256": "852269f5ffe5ddda62a5d77b26ac287cc92fb770e8ff52606c7e3be58d77fe3a",
+      "bytes": 138504
+    },
+    {
+      "path": "golden/clay.svg",
+      "sha256": "2c86fbc10f8ac4e84ecfa6f3df3bc91ee87cac823fb859cd70f28f06a7567511",
+      "bytes": 3001
+    },
+    {
+      "path": "golden/clay.png",
+      "sha256": "9fe26f1e5abf5743a901b6e99d64c0e01002937a89bdad4edd5dc6d36cfa07bb",
+      "bytes": 138529
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+    "notProven": [
+      "Appearance, readability and appeal; look at the PNGs at game size.",
+      "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+      "That the art matches the brief and the intent of the SVG.",
+      "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+    ],
+    "checks": [
+      {
+        "id": "lint",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "profile": "portable"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/avatar-style-studies/sources/clay.svg",
+        "sha256": "ae07809006de5e820dab9b09585e5ce06e2299275c5af96512e847b631ffe422",
+        "bytes": 2782
+      },
+      {
+        "path": "../../../public/art/avatar-style-studies/sources/clay.palette.json",
+        "sha256": "4c0ec7565a173363f43149069dbdcec71ee76e3bbf91c5f68c8f2900a2382546",
+        "bytes": 1436
+      }
+    ],
+    "outputs": [
+      {
+        "path": "black-white/clay.svg",
+        "sha256": "75f74da14f092a552eedf7527d98f4bbf41b6c081a07997baf0aec50231d62a5",
+        "bytes": 2914
+      },
+      {
+        "path": "black-white/clay.png",
+        "sha256": "c78d8c0452c9afc243a05fe2ef51513d7b3cff761abc48da73a66f5168e4f6da",
+        "bytes": 133547
+      },
+      {
+        "path": "red-white/clay.svg",
+        "sha256": "6ce8582acdc5b4643a357bc84e3a55383363964bfd0e44e281415dd0f1fb48e4",
+        "bytes": 3004
+      },
+      {
+        "path": "red-white/clay.png",
+        "sha256": "4f358c07d7069073de294900d3f2ad7d1b515d85ceb7dfb78c1ecf10d5beef1f",
+        "bytes": 136715
+      },
+      {
+        "path": "blue-merle/clay.svg",
+        "sha256": "79de13dd892388b234d61074ae22db4a08e9135eb2e7d85a6ad4d825b4e95bd5",
+        "bytes": 3005
+      },
+      {
+        "path": "blue-merle/clay.png",
+        "sha256": "852269f5ffe5ddda62a5d77b26ac287cc92fb770e8ff52606c7e3be58d77fe3a",
+        "bytes": 138504
+      },
+      {
+        "path": "golden/clay.svg",
+        "sha256": "2c86fbc10f8ac4e84ecfa6f3df3bc91ee87cac823fb859cd70f28f06a7567511",
+        "bytes": 3001
+      },
+      {
+        "path": "golden/clay.png",
+        "sha256": "9fe26f1e5abf5743a901b6e99d64c0e01002937a89bdad4edd5dc6d36cfa07bb",
+        "bytes": 138529
+      }
+    ],
+    "tool": {
+      "name": "svg_render.py render",
+      "version": "0.6.0"
+    }
+  },
+  "svg": {
+    "mode": "vector",
+    "profile": "portable",
+    "zoom": 2,
+    "canvas": [
+      320,
+      320
+    ],
+    "anchor_px": null,
+    "palette_source": "file",
+    "variants": {
+      "black-white": "black-white",
+      "red-white": "red-white",
+      "blue-merle": "blue-merle",
+      "golden": "golden"
+    },
+    "images": [
+      {
+        "variant": "black-white",
+        "file": "black-white/clay.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 283731,
+        "partial_alpha": 2208,
+        "off_palette": 249280,
+        "colors": 4928
+      },
+      {
+        "variant": "red-white",
+        "file": "red-white/clay.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 283731,
+        "partial_alpha": 2208,
+        "off_palette": 251586,
+        "colors": 5143
+      },
+      {
+        "variant": "blue-merle",
+        "file": "blue-merle/clay.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 283731,
+        "partial_alpha": 2208,
+        "off_palette": 250982,
+        "colors": 5216
+      },
+      {
+        "variant": "golden",
+        "file": "golden/clay.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 283731,
+        "partial_alpha": 2208,
+        "off_palette": 251819,
+        "colors": 5376
+      }
+    ]
+  }
+}

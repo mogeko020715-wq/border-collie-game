@@ -1,0 +1,129 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "e05446a391ebe2876e5f6883b10d7494419a1b99c06c29244031217c91cd4411",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#68747a",
+      "w": "#f4f3eb",
+      "a": "#a26748",
+      "m": "#a99ca4",
+      "k": "#28322e",
+      "p": "#d9928c",
+      "c": "#a26748",
+      "b": "#edddca",
+      "s": "#f7f0df"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/playful-blue-merle.png",
+      "sha256": "d03df6f07896893809ea21b60b40d950fbc6f6f2f370a34ac12bc03197df5292",
+      "bytes": 988
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/personalities-playful-blue-merle.pixelspec.json",
+        "sha256": "e05446a391ebe2876e5f6883b10d7494419a1b99c06c29244031217c91cd4411",
+        "bytes": 5388
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/playful-blue-merle.png",
+        "sha256": "d03df6f07896893809ea21b60b40d950fbc6f6f2f370a34ac12bc03197df5292",
+        "bytes": 988
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/playful-blue-merle.png",
+        "variant": "base",
+        "frame": "playful-blue-merle",
+        "visible": 3703,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 7,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          63,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "playful-blue-merle",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/playful-blue-merle.png"
+      }
+    ]
+  }
+}

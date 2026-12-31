@@ -1,0 +1,128 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "82e6e6dbc2977004e2d8558de366f10d9900bdef69cdb731561ecf636dc8687d",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "r": "#a45242",
+      "s": "#b99872",
+      "d": "#566f56",
+      "a": "#d4b06d",
+      "w": "#f3e2b7",
+      "c": "#e7c7a5",
+      "o": "#c8a568"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/chapter-birthday.png",
+      "sha256": "587b41f4976dbeeccdc017493dbcec5437cd8f3dea55af1707a7dcbaab68fe19",
+      "bytes": 269
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/ui-details-chapter-birthday.pixelspec.json",
+        "sha256": "82e6e6dbc2977004e2d8558de366f10d9900bdef69cdb731561ecf636dc8687d",
+        "bytes": 1910
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/chapter-birthday.png",
+        "sha256": "587b41f4976dbeeccdc017493dbcec5437cd8f3dea55af1707a7dcbaab68fe19",
+        "bytes": 269
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/chapter-birthday.png",
+        "variant": "base",
+        "frame": "chapter-birthday",
+        "visible": 613,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          2,
+          2,
+          31,
+          31
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "chapter-birthday",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/chapter-birthday.png"
+      }
+    ]
+  }
+}

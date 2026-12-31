@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "59cdc7c6a2bda60e4497af1a0b6581869d101bd5c99e201e9eb753422c91d874",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "o": "#766f55",
+      "w": "#e3e1ce",
+      "a": "#c7aa72",
+      "d": "#4e5c4a",
+      "p": "#d9928c",
+      "c": "#d8ddcb"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/bag-raincoat.png",
+      "sha256": "3f34705cc778b45af6b197e08c6e983fd2dc75a66ffa6ef300facf6bf3d7a161",
+      "bytes": 409
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/keepsakes-bag-raincoat.pixelspec.json",
+        "sha256": "59cdc7c6a2bda60e4497af1a0b6581869d101bd5c99e201e9eb753422c91d874",
+        "bytes": 1886
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/bag-raincoat.png",
+        "sha256": "3f34705cc778b45af6b197e08c6e983fd2dc75a66ffa6ef300facf6bf3d7a161",
+        "bytes": 409
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/bag-raincoat.png",
+        "variant": "base",
+        "frame": "bag-raincoat",
+        "visible": 709,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 2,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "bag-raincoat",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/bag-raincoat.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "status": "design-study-not-integrated",
+  "styles": [
+    {
+      "id": "reference",
+      "index": "00",
+      "title": "现有手绘",
+      "subtitle": "我们熟悉的那只小狗",
+      "description": "保留现在的圆角线条、白色面纹和柔和纸色，作为所有新方案的辨识基准。",
+      "bestFor": "现有界面与头像识别",
+      "boundary": "对照基准，不是新方案",
+      "format": "svg",
+      "badge": "当前基准",
+      "file": "assets/reference/black-white.svg"
+    },
+    {
+      "id": "pixel",
+      "index": "01",
+      "title": "像素伙伴",
+      "subtitle": "每一格，都是小狗的小表情",
+      "description": "48×48 原生像素，保留尖耳、白色面纹和舌尖。只整数倍放大，不把小头像糊成普通圆角插画。",
+      "bestFor": "互动按钮、小头像、小型场景",
+      "boundary": "不让正文与整套 UI 都像素化",
+      "format": "png",
+      "badge": "新提案",
+      "file": "assets/pixel/black-white.png"
+    },
+    {
+      "id": "paper",
+      "index": "02",
+      "title": "剪纸手帖",
+      "subtitle": "把这一张脸，贴进回忆里",
+      "description": "几何纸形、清楚的前后层次与轻微错位，让小狗像被认真剪下、贴进手账的一页。",
+      "bestFor": "回忆盒、图鉴、剧情小卡",
+      "boundary": "先验证头像，不直接替换全部场景",
+      "format": "svg",
+      "badge": "新提案",
+      "file": "assets/paper/black-white.svg"
+    },
+    {
+      "id": "watercolor",
+      "index": "03",
+      "title": "淡彩绘本",
+      "subtitle": "安安静静，陪你翻过一页",
+      "description": "低饱和叠色、柔和轮廓和轻快的白色面纹，强调陪伴感，而不是增加细节和装饰。",
+      "bestFor": "开场、结局、纪念卡",
+      "boundary": "矢量淡彩提案，不是真实水彩纹理",
+      "format": "svg",
+      "badge": "新提案",
+      "file": "assets/watercolor/black-white.svg"
+    },
+    {
+      "id": "clay",
+      "index": "04",
+      "title": "陶土小像",
+      "subtitle": "一只可以放在掌心的小狗",
+      "description": "圆润体积、柔和高光和一点收藏玩具的感觉，让头像更像被捏出来的小纪念物。",
+      "bestFor": "勋章、收藏页、纪念图",
+      "boundary": "SVG 光影示意，不是 3D 模型",
+      "format": "svg",
+      "badge": "新提案",
+      "file": "assets/clay/black-white.svg"
+    }
+  ],
+  "coats": [
+    {
+      "id": "black-white",
+      "label": "经典黑白",
+      "color": "#353a36"
+    },
+    {
+      "id": "red-white",
+      "label": "咖啡白",
+      "color": "#76513d"
+    },
+    {
+      "id": "blue-merle",
+      "label": "蓝陨",
+      "color": "#68747a"
+    },
+    {
+      "id": "golden",
+      "label": "金色",
+      "color": "#c59a56"
+    }
+  ]
+}

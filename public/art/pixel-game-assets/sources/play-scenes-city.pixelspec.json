@@ -1,0 +1,84 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "city",
+  "canvas": [
+    96,
+    48
+  ],
+  "palette": {
+    "i": "#e5dfd2",
+    "p": "#d8c7a7",
+    "f": "#b7b9a4",
+    "s": "#f4efdf",
+    "m": "#a7b6a7",
+    "g": "#a4b09b",
+    "b": "#927959",
+    "r": "#c2aa85"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiifffffffffffffffffffffffffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiifffffffffffffffffffffffffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssssssssssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssssssssssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssssssssssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssssssssssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssssssssssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssssssssssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiifffffffffffffffffmmmmmmffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigiiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggiii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggggii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggggii",
+        "iiiiiiiffssmmmmmmssssfssmmmmmmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggggggi",
+        "gggggggggggggggggggggggggggggmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigggggggi",
+        "gggggggggggggggggggggggggggggmssssffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiggggggggg",
+        "gggggggggggggggggggggggggggggfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiibbbbbbbbb",
+        "gggggggggggggggggggggggggggggfffffffiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiibbbbbbbbb",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiibbbbbbbbb",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiirrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrriiibbbbbii",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiirrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrriiibbbbbii",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiirrpppppppppppppppppppppppppppppppppppppppppprriiibbbbbii",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiirrpppppppppppppppppppppppppppppppppppppppppprriiibbbbbii",
+        "gggggggggggggggggggggggggggggiiiiiiiiiiirrpprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrpprriiibbbbbii",
+        "gggggggggggggggggggggggggggggppppppppppprrpppppppppppppppppppppppppppppppppppppppppprrpppbbbbbpp",
+        "gggggggggggggggggggggggggggggppppppppppprrpppppppppppppppppppppppppppppppppppppppppprrpppbbbbbpp",
+        "gggggggggggggggggggggggggggggppppppppppprrpprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrpprrpppbbbbbpp",
+        "gggggggggggggggggggggggggggggppppppppppprrpppppppppppppppppppppppppppppppppppppppppprrpppbbbbbpp",
+        "gggggbbgggggggggggggggggbbgggppppppppppprrpppppppppppppppppppppppppppppppppppppppppprrpppppppppp",
+        "pppppbbpppppppppppppppppbbpppppppppppppprrpprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrpprrpppppppppp",
+        "pppppbbpppppppppppppppppbbpppppppppppppprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrpppppppppp",
+        "pppppbbpppppppppppppppppbbpppppppppppppprrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrpppppppppp",
+        "pppppbbpppppppppppppppppbbpppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+        "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "grassland",
+  "canvas": [
+    96,
+    48
+  ],
+  "palette": {
+    "s": "#ceddd7",
+    "m": "#9fb5aa",
+    "g": "#92a578",
+    "d": "#778e68",
+    "p": "#d7ceaa",
+    "w": "#f4f0df",
+    "b": "#60775f",
+    "r": "#a26748"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssswwwwwwwwwwwwwwwwwssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssssmsssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "sssssssssssssssssssssssssssssssssssssssssmmmssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssssmmmmmsssssssssssssssssssswwwwwwwwwwwwwwwwwwwwsssssssssss",
+        "sssssssssssssssssssssssssssssssssssssssmmmmmmmssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "sssssssssssssssmmmssssssssssssssssssssmmmmmmmmmsssssssssssssssssssssssssssssssssssbsssssssssssss",
+        "ssssssssssssssmmmmmssssssssssssssssssmmmmmmmmmmmssssssssssssssssssssssssssssssssssbsssssssssssss",
+        "sssssssssssssmmmmmmmssssssssssssssssmmmmmmmmmmmmmsssssssssssswwwwwwwwwwwwwwsssssssbrrrrsssssssss",
+        "ssssssssssssmmmmmmmmmmsssssssssssssmmmmmmmmmmmmmmmssssssssssssssssssssssssssssssssbrrrrrrrrsssss",
+        "sssssssssssmmmmmmmmmmmmsssssssssssmmmmmmmmmmmmmmmmmsssssssssssssssssssssssssssssssbrrrrrrsssssss",
+        "ssssssssssmmmmmmmmmmmmmmsssssssssmmmmmmmmmmmmmmmmmmmssssssssssssssssssssssssmmmsssbrrrssssssssss",
+        "sssssssssmmmmmmmmmmmmmmmmmssssssmmmmmmmmmmmmmmmmmmmmmssssssssssssssssssssssmmmmmssbsssssssssssss",
+        "ssssssssmmmmmmmmmmmmmmmmmmmssssmmmmmmmmmmmmmmmmmmmmmmmssssssssssssssssssssmmmmmmmmbsssssssssssss",
+        "sssssssmmmmmmmmmmmmmmmmmmmmmssmmmmmmmmmmmmmmmmmmmmmmmmmssssssssssssssssssmmmmmmmmmbsssssssssssss",
+        "ssssssmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmssssssssssssssssmmmmmmmmmmbmmsssssssssss",
+        "sssssmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmsssssssssssssmmmmmmmmmmmmbmmmssssssssss",
+        "ssssmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmsssssssssssppmmmmmmmmmmmbmmmmmssssssss",
+        "sssmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmssssssssspppmmmmmmmmmmmbmmmmmmsssssss",
+        "ssmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmsssssssppppmmmmmmmmmmmbmmmmmmmmsssss",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmssssspppppmmmmmmmmmmmbmmmmmmmmmssss",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmsssmpppppmmmmmmmmmmmbmmmmmmmmmmmss",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmppppppmmmmmmmmmmbmmmmmmmmmmmms",
+        "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmpppppppmmmmmmmmmmbmmmmmmmmmmmmm",
+        "mmmmmmmmmmmmmmmmmmmmggggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmpppppppmmmmmmmmmmbmmmmmmmmmmmmm",
+        "mmmmmmmmmmmmmmmgggggggggggggggggggggmmmmmmmmmmmmmmmmmmmmmmmmmmmmppppppppggggggggggbgmmmmmmmmmmmm",
+        "mmmmmmmmmmggggggggggggggggggggggggggggggggmmmmmmmmmmmmmmggggggggppppppppggggggggggwggggggggggggg",
+        "mmmmmggggggggggggggggggggggggggggggggggggggggggggggggggggggggggpppppppppggggggggwwwwwwgggggggggg",
+        "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggppppppppggggggggwwwwwwwgggggggggg",
+        "gggggggggggggwggggggggggggggggggggggggggggggggggggggggggggggggppppppppggggggggggwwwwwggggggggggg",
+        "gggggggggggwwwwwwggggggggggggggggggggggggggggggggggggggggggggpppppppppgggggggggggbwgbggggggggggg",
+        "ggggggggggwwwwwwwgggggggggggggggggggggggggggggggggggggggggggpppppppppggggggggggggggggggggggggggg",
+        "gggggggggggwwwwwggggggggggggggggggggggggggggggggggggggggggppppppppppgggggggggggggggggggggggggggg",
+        "ggggggggggggbwgbgggggggggggggggggggggggggggggggggggggggggpppppppppppggggdddddddddddddddggggggggg",
+        "gggggggggggggggggggggddddddddddddddgggggggggggggggggggggpppppppppppddddddddddddddddddddddddddddd",
+        "ggggggggggggggggdddddddwddddddddddddddddddddggggggggggppppppppppppdddddddddddddddddddddddddddddd",
+        "gggggggggggddddddddddwwwwwwddddddddddddddddddddddddddpppppppppppppdddddddddddddddddddddddddddddd",
+        "ggggggddddddddddddddwwwwwwwddddddddddddddddddddddddppppppppppppppddddddddddddddddddddddddddddddd",
+        "dddddddddddddddddddddwwwwwdddddddddddddddddddddddddpppppppppppppdddddddddddddddddddddddddddddddd",
+        "ddddddddddddddddddddddbwdbddddddddddddddddddddddddpppppppppppppddddddddddddddddddddddddddddddddd",
+        "dddddddddddddddddddddddddddddddddddddddddddddddddppppppppppppddddddddddddddddddddddddddddddddddd",
+        "ddddddddddddddddddddddddddddddddddddddddddddddddppppppppppppdddddddddddddddddddddddddddddddddddd"
+      ]
+    }
+  ]
+}

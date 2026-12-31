@@ -1,0 +1,89 @@
+[
+  {
+    "label": "city-opening",
+    "home": "/birth-scenes/city.webp",
+    "phase": "intro",
+    "width": 390,
+    "viewport": 390,
+    "dogHeight": 341.875,
+    "sceneHeight": 518
+  },
+  {
+    "label": "city-resource",
+    "requests": [
+      {
+        "url": "http://127.0.0.1:4185/birth-scenes/city.webp",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "label": "city-two-scenes-to-story",
+    "passed": true
+  },
+  {
+    "label": "country-opening",
+    "home": "/birth-scenes/country.webp",
+    "phase": "intro",
+    "width": 390,
+    "viewport": 390,
+    "dogHeight": 341.875,
+    "sceneHeight": 518
+  },
+  {
+    "label": "country-resource",
+    "requests": [
+      {
+        "url": "http://127.0.0.1:4185/birth-scenes/country.webp",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "label": "country-two-scenes-to-story",
+    "passed": true
+  },
+  {
+    "label": "grassland-opening",
+    "home": "/birth-scenes/grassland.webp",
+    "phase": "intro",
+    "width": 390,
+    "viewport": 390,
+    "dogHeight": 341.875,
+    "sceneHeight": 518
+  },
+  {
+    "label": "grassland-resource",
+    "requests": [
+      {
+        "url": "http://127.0.0.1:4185/birth-scenes/grassland.webp",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "label": "grassland-two-scenes-to-story",
+    "passed": true
+  },
+  {
+    "label": "reduced-motion",
+    "animation": "none"
+  },
+  {
+    "label": "demo-opening-unchanged",
+    "birthClass": false,
+    "birthImage": false,
+    "pixelArt": true,
+    "dogHeight": 518,
+    "sceneHeight": 520
+  },
+  {
+    "label": "library-night-toggle",
+    "filter": "brightness(0.68) saturate(0.72)",
+    "characterFilter": "drop-shadow(rgba(44, 57, 43, 0.16) 0px 9px 6px)"
+  },
+  {
+    "label": "runtime-errors",
+    "errors": []
+  }
+]

@@ -18,7 +18,7 @@ export default function DemoFarewellCard({ game, onContinue, onBack, progress, a
       {progress}
       <div className="opening-scene-content">
         <div className="opening-visual">
-          <KeepsakePersonalityArt name={game.name} coat={game.coat} />
+          <KeepsakePersonalityArt name={game.name} coat={game.coat} personality={game.personalityTags[0]} />
         </div>
         <div className="opening-scene-copy">
           <span>两岁 · 一起长大</span>

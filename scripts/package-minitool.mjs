@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process'
 const rootDirectory = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const distDirectory = path.join(rootDirectory, 'dist-minitool')
 const skillDirectory = path.resolve(rootDirectory, '../.skill/minitool-zip-builder')
-const allowedSuffixes = new Set(['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.woff', '.woff2', '.json'])
+const allowedSuffixes = new Set(['.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.woff', '.woff2', '.json', '.mp3'])
 const variants = [
   { edition: 'full', entry: 'index.html', scriptPrefix: 'index-', title: '小狗在人间', output: '小狗在人间-minitool.zip' },
   { edition: 'demo', entry: 'demo.html', scriptPrefix: 'demo-', title: '小狗在人间 · 免费体验版', output: '小狗在人间-免费体验版-minitool.zip' },
@@ -74,6 +74,7 @@ for (const variant of variants) {
       const relative = path.relative(distDirectory, file)
       const base = path.basename(file)
       const suffix = path.extname(file).toLowerCase()
+      if (relative.split(path.sep)[0] === 'art') return false
       if (suffix === '.html' || base === 'manifest.webmanifest') return false
       if (suffix === '.js') return relative.split(path.sep).join('/') === entryScript
       if (relative.split(path.sep).some((part) => part.startsWith('.') || part === '__MACOSX') || suffix === '.map') return false

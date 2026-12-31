@@ -1,0 +1,68 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "chapter-duty",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "r": "#a45242",
+    "s": "#b99872",
+    "d": "#566f56",
+    "a": "#d4b06d",
+    "w": "#f3e2b7",
+    "c": "#e7c7a5",
+    "o": "#c8a568"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        "........bbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbbbbbabbbbbbbbb......",
+        "......bbbbbbaaaaaaaaabbbbbb.....",
+        ".....bbbbbaaaaaaaaaaaaabbbbb....",
+        "....bbbbbaaaaaaaaaaaaaaabbbbb...",
+        "....bbbbaaaaaaaaaaaaaaaaabbbb...",
+        "...bbbbbaaaaaaaaaaaaaaadabbbbb..",
+        "...bbbbaaaaaaaaaaaaaaadaaabbbb..",
+        "...bbbbaaaaaaaaaaaaaadaaaabbbb..",
+        "...bbbbaaaaaaaaaaaaadaaaaabbbb..",
+        "...bbbbaaaaaaaaaaaadaaaaaabbbb..",
+        "..bbbbaaaadaaaaaaadaaaaaaaabbbb.",
+        "...bbbbaaaadaaaaadaaaaaaaabbbb..",
+        "...bbbbaaaaadaaadaaaaaaaaabbbb..",
+        "...bbbbaaaaaadadaaaaaaaaaabbbb..",
+        "...bbbbaaaaaaadaaaaaaaaaaabbbb..",
+        "...bbbbbaaaaaaaaaaaaaaaaabbbbb..",
+        "....bbbbaaaaaaaaaaaaaaaaabbbb...",
+        "....bbbbbaaaaaaaaaaaaaaabbbbb...",
+        ".....bbbbbaaaaaaaaaaaaabbbbb....",
+        "......bbbbbbaaaaaaaaabbbbbb.....",
+        ".......bbbbbbbbbabbbbbbbbb......",
+        "........bbbbbbbbbbbbbbbbb.......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b...............",
+        "................................"
+      ]
+    }
+  ]
+}

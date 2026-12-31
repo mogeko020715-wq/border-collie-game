@@ -1,0 +1,46 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "owner-hand",
+  "canvas": [
+    32,
+    16
+  ],
+  "palette": {
+    "s": "#d9b59c",
+    "d": "#bd947d"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "...................ssssssssssss.",
+        "...............ssssssssdsssssss.",
+        "...........ssssssssssssdsssssss.",
+        "...........ssssssssssssdsssssss.",
+        "..........sssssddddsssdssssssss.",
+        "...........dddd.sssddsdssssssss.",
+        ".............ssddddsssdssssssss.",
+        "..........ssdddssssssddssssssss.",
+        ".........sssssssssdddssssssssss.",
+        "........ssssssssddsss...........",
+        ".........ssssssss...............",
+        "................................",
+        "................................",
+        "................................",
+        "................................"
+      ]
+    }
+  ]
+}

@@ -13,7 +13,7 @@ export default function CompanionActivityResult({ game }: { game: GameState }) {
   if (!activity) return null
   const copy = activityTextFor(activity.activityId, activity.activityOutcomeId)
   const mentor = dogMentorFor(game)
-  const cat = householdCompanionsFor(game).find(item => item.species === 'cat')
+  const cat = householdCompanionsFor(game, true).find(item => item.species === 'cat')
   const resting = activity.activityOutcomeId === 'dog-tug-rest'
   if (!copy) return null
   if (activity.activityId === 'owner-touch') {

@@ -1,0 +1,123 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "bdd93d8cd7c48e798b05359a895b718d90328028b9ef2bbe478ff1df7734e1d8",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "c": "#9a7d78",
+      "w": "#fffaf0",
+      "a": "#9a7d78"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/companionship-graduate.png",
+      "sha256": "64c8561a07b61c372dc380e67eb7a486e179444dfaa582893cc03c67c641f43e",
+      "bytes": 567
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/avatar-frames-companionship-graduate.pixelspec.json",
+        "sha256": "bdd93d8cd7c48e798b05359a895b718d90328028b9ef2bbe478ff1df7734e1d8",
+        "bytes": 5272
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/companionship-graduate.png",
+        "sha256": "64c8561a07b61c372dc380e67eb7a486e179444dfaa582893cc03c67c641f43e",
+        "bytes": 567
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/companionship-graduate.png",
+        "variant": "base",
+        "frame": "companionship-graduate",
+        "visible": 623,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 2,
+        "orphans": 23,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          2,
+          0,
+          63,
+          63
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "companionship-graduate",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/companionship-graduate.png"
+      }
+    ]
+  }
+}

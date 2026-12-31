@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "ec73ee12f6633b254dd77e83424a373e210b5997357404f1fe03cb1ceb139c06",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#a8b0b0",
+      "e": "#899494",
+      "w": "#f8f3e8",
+      "b": "#e5ded3",
+      "a": "#d8a9a1",
+      "k": "#71836a",
+      "n": "#a67870"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/silver-cat.png",
+      "sha256": "5b723ac925e987e6e6d98cabcd5c01804d62f4dfb51e66608c2bc1eb2d03eac4",
+      "bytes": 629
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/companions-silver-cat.pixelspec.json",
+        "sha256": "ec73ee12f6633b254dd77e83424a373e210b5997357404f1fe03cb1ceb139c06",
+        "bytes": 3356
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/silver-cat.png",
+        "sha256": "5b723ac925e987e6e6d98cabcd5c01804d62f4dfb51e66608c2bc1eb2d03eac4",
+        "bytes": 629
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/silver-cat.png",
+        "variant": "base",
+        "frame": "silver-cat",
+        "visible": 1669,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 7,
+        "orphans": 3,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          48,
+          48
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "silver-cat",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/silver-cat.png"
+      }
+    ]
+  }
+}

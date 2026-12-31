@@ -1,0 +1,128 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "278d3225f4d7c9a9714f1d68fd206b5f35ea8589ccbdff264c2c23b361aca359",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "r": "#a45242",
+      "s": "#b99872",
+      "d": "#566f56",
+      "a": "#d4b06d",
+      "w": "#f3e2b7",
+      "c": "#e7c7a5",
+      "o": "#c8a568"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/chapter-slipper.png",
+      "sha256": "c5a7b99af81ad31a8130e45e7db895fdf6f1e1e7f524c42f3927aaa1aae144b8",
+      "bytes": 277
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/ui-details-chapter-slipper.pixelspec.json",
+        "sha256": "278d3225f4d7c9a9714f1d68fd206b5f35ea8589ccbdff264c2c23b361aca359",
+        "bytes": 1909
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/chapter-slipper.png",
+        "sha256": "c5a7b99af81ad31a8130e45e7db895fdf6f1e1e7f524c42f3927aaa1aae144b8",
+        "bytes": 277
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/chapter-slipper.png",
+        "variant": "base",
+        "frame": "chapter-slipper",
+        "visible": 613,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 3,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          2,
+          2,
+          31,
+          31
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "chapter-slipper",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/chapter-slipper.png"
+      }
+    ]
+  }
+}

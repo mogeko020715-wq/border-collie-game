@@ -109,3 +109,12 @@
 - 新增或修改插画、场景、动效和互动视觉样板时，除游戏实图外，还要同步 `public/art/game-assets/` 的可浏览预览；不能只在对话中发截图。
 - 统一运行 `npm run export:art`，由真实视觉组件与当前 CSS 生成预览，并更新 `manifest.json`、总览入口和素材 README；动画与互动统一汇入 `animations.html`，不另维护一份容易过期的仿图。
 - 互动预览不得读取或写入玩家真实存档，也不能用素材预览冒充已完成剧情或结果页验收。
+- 当前主视觉为用户确认的“像素伙伴风”。角色、道具、场景和界面补充插画统一使用 `src/game/pixel-*.ts` 的原生网格与 `PixelSprite`；不要把新插画退回旧矢量风或用一键马赛克代替重绘。`export:art` 同步生成 `public/art/pixel-game-assets/` 的 102 张原生像素 PNG＋3 张中文信息卡及逐张 QA。
+- 原矢量组件以 `*.vector.tsx` 备份，原素材位于 `public/art/game-assets-legacy/`。像素化不得改变中文排版、剧情、选项、数值、存档结构、Demo 内容边界或各页面原有的头像尺寸约束。
+
+## 主角精修素材边界（用户确认）
+
+- 完整版非幼犬头像与静态场景使用用户提供的边牧参考图及其四毛色明度派生版，不再只使用原生几何头像。坐姿、站姿、邀请玩耍分别用于档案／纪念、前辈剧情与伙伴回看；幼犬、Demo 和真正拔河动画保留原像素素材。
+- 运行时资源统一位于 `public/protagonist/`，包含经典黑白、咖啡白、蓝陨、金色各 4 张，共 16 张 WebP。不得移入会被小工具打包排除的 `public/art/`。`public/art/protagonist-refinement/` 只承载评审、对照和清单。
+- `scripts/refine-protagonist-art.py` 负责透明底与毛色派生，`scripts/export-protagonist-refinement.tsx` 负责预览，均由 `npm run export:art` 更新。派生图不冒充独立新绘或性格、年龄、连续动作已完成。
+- 新接真实图片时保留 `ProtagonistArt` 的 HTML／SVG 双路径与 `IS_DEMO` 回退，验证四毛色资源、实际互动、打包资源可见性、手机布局及旧存档，不能只检查图库。

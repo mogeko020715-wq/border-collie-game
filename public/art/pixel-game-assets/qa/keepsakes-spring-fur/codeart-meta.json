@@ -1,0 +1,126 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "b3b9dc906829259557c08dced2e0967996c21cf7ff475fc133a46a21ad9351d6",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "o": "#766f55",
+      "w": "#fff8e8",
+      "a": "#c7aa72",
+      "d": "#4e5c4a",
+      "p": "#d9928c"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/spring-fur.png",
+      "sha256": "72de63afcd69c069eb1877e353441c7b90c2241a5eba25b2b360bfe9ee03d167",
+      "bytes": 317
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/keepsakes-spring-fur.pixelspec.json",
+        "sha256": "b3b9dc906829259557c08dced2e0967996c21cf7ff475fc133a46a21ad9351d6",
+        "bytes": 1864
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/spring-fur.png",
+        "sha256": "72de63afcd69c069eb1877e353441c7b90c2241a5eba25b2b360bfe9ee03d167",
+        "bytes": 317
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/spring-fur.png",
+        "variant": "base",
+        "frame": "spring-fur",
+        "visible": 709,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "spring-fur",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/spring-fur.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "70ea32b12c0941f3f0733c97407ec333a978727a928ad2ba14ce346d7c2bd3a2",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "b": "#f4ead3",
+      "p": "#fffaf0",
+      "s": "#dbe4dc",
+      "d": "#353a36",
+      "w": "#fff7e8",
+      "k": "#29332d",
+      "l": "#c6b99f"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/panda-drawing.png",
+      "sha256": "5638bdf4a42b53b4cacd2ddd2b56c147c77fd4d316163327dff37dd9bcd9c877",
+      "bytes": 342
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/keepsakes-panda-drawing.pixelspec.json",
+        "sha256": "70ea32b12c0941f3f0733c97407ec333a978727a928ad2ba14ce346d7c2bd3a2",
+        "bytes": 1887
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/panda-drawing.png",
+        "sha256": "5638bdf4a42b53b4cacd2ddd2b56c147c77fd4d316163327dff37dd9bcd9c877",
+        "bytes": 342
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/panda-drawing.png",
+        "variant": "base",
+        "frame": "panda-drawing",
+        "visible": 709,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 7,
+        "orphans": 2,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          32,
+          32
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "panda-drawing",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      32
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/panda-drawing.png"
+      }
+    ]
+  }
+}

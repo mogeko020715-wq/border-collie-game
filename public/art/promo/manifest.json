@@ -1,6 +1,8 @@
 {
-  "width": 900,
-  "height": 1200,
+  "width": 1800,
+  "height": 2400,
+  "displayWidth": 900,
+  "displayHeight": 1200,
   "cards": [
     {
       "id": "cover",

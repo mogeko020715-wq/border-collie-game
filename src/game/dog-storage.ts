@@ -14,6 +14,7 @@ interface MiniToolStorageApi {
   setStorage: (options: { key: string; data: string }) => Promise<MiniToolStorageResult>
   getLaunchOptions?: () => Promise<{ miniToolEnv?: MiniToolEnvironment }>
   saveImageToPhotosAlbum?: (options: { filePath: string }) => Promise<{ errMsg?: string }>
+  navigateToMiniTool?: (options: { appId: string; extraData?: Record<string, string> }) => Promise<unknown>
 }
 
 declare global {

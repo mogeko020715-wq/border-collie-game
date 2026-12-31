@@ -1,0 +1,129 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "b578d755a9d635d340e95feb3234a473b8977a810b0c1b098b06f703848c2f84",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#68747a",
+      "w": "#f4f3eb",
+      "a": "#4d6f68",
+      "m": "#a99ca4",
+      "k": "#28322e",
+      "p": "#d9928c",
+      "c": "#4d6f68",
+      "b": "#dce6da",
+      "s": "#f7f0df"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/smart-blue-merle.png",
+      "sha256": "0f8ef15e05057eccceeb3807cad92d1857f10f342c2db921bfcff01389044051",
+      "bytes": 972
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/personalities-smart-blue-merle.pixelspec.json",
+        "sha256": "b578d755a9d635d340e95feb3234a473b8977a810b0c1b098b06f703848c2f84",
+        "bytes": 5386
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/smart-blue-merle.png",
+        "sha256": "0f8ef15e05057eccceeb3807cad92d1857f10f342c2db921bfcff01389044051",
+        "bytes": 972
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/smart-blue-merle.png",
+        "variant": "base",
+        "frame": "smart-blue-merle",
+        "visible": 3703,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 13,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          63,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "smart-blue-merle",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/smart-blue-merle.png"
+      }
+    ]
+  }
+}

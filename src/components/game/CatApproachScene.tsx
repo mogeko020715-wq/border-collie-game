@@ -13,7 +13,7 @@ interface CatApproachSceneProps {
 }
 
 export default function CatApproachScene({ game, state, compact = false }: CatApproachSceneProps) {
-  const companion = householdCompanionsFor(game).find(item => item.species === 'cat')
+  const companion = householdCompanionsFor(game, true).find(item => item.species === 'cat')
   if (!companion) return null
   return (
     <div className={`cat-approach-scene step-${state.stepId} ${state.outcomeId ?? 'observing'} ${compact ? 'is-compact' : ''}`} key={state.motionKey}>

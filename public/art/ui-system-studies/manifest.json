@@ -1,0 +1,62 @@
+{
+  "status": "direction-selected-preview-not-integrated",
+  "selectedDirection": "pocket",
+  "appearance": [
+    "day",
+    "night"
+  ],
+  "source": "src/components/design/UiSystemStudy.tsx",
+  "styles": [
+    {
+      "id": "paper",
+      "index": "A",
+      "title": "牧光手帐",
+      "subtitle": "把像素小物，收进柔软的日常。",
+      "badge": "最贴近现有气质",
+      "principle": "细线纸卡、像素缝线、轻量按压。阅读优先，装饰退后。",
+      "colors": [
+        "#f8f2e4",
+        "#6d8062",
+        "#c5a36c"
+      ]
+    },
+    {
+      "id": "pocket",
+      "index": "B",
+      "title": "口袋犬舍",
+      "subtitle": "像握住一台只属于你的小狗掌机。",
+      "badge": "已选定 · 柔雾像素",
+      "principle": "柔雾苔绿、分段状态条与实体键反馈；夜间换成松烟色，保留温暖与清晰度。",
+      "colors": [
+        "#eceee5",
+        "#65776c",
+        "#bfa477"
+      ]
+    },
+    {
+      "id": "town",
+      "index": "C",
+      "title": "四季小镇",
+      "subtitle": "每一次回家，都有一扇亮着的窗。",
+      "badge": "场景氛围最突出",
+      "principle": "窗景分区、路标按钮、柔蓝与杏色。让场景成为生活的一部分。",
+      "colors": [
+        "#edf1e9",
+        "#6d9295",
+        "#dca381"
+      ]
+    }
+  ],
+  "pages": [
+    "story",
+    "journal",
+    "collection",
+    "profile"
+  ],
+  "dialogs": [
+    "keepsake",
+    "personality",
+    "settings"
+  ],
+  "storage": false
+}

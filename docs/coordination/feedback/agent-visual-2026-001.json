@@ -1,0 +1,12 @@
+{
+  "id": "agent-visual-2026-001",
+  "source": "agent",
+  "type": "bug",
+  "title": "真实家庭、年龄、收藏与性格的插画映射错误",
+  "content": "排版视觉自检并经总协调独立渲染复现：1. 三狗＋猫家庭的活动场景和结果卡为空，伙伴资料漏猫，旧照片退为通用文字；2. 历史照片正面按当前年龄而非互动年龄；3. 刚出生新家使用默认成年体型；4. Demo 收藏瞬间只识别乳牙／树枝，鸭子等真实收藏退为爪印；5. Demo 性格瞬间未传真实 personality，smart 仍显示成长称号。同根因还需检查开场漏猫和三位以上住客仍写两位。详细复现、文件边界与验收见任务包。",
+  "status": "done",
+  "owner": "总协调复验关闭",
+  "relatedArea": "完整版同住互动／共享开场／Demo结局",
+  "createdAt": "2026-12-29T23:11:02+08:00",
+  "taskUrl": "../tasks/visual-data-consistency-priority.md"
+}

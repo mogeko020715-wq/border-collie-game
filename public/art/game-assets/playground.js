@@ -3,14 +3,15 @@ if (new URLSearchParams(window.location.search).has('embed')) {
   document.querySelector('.preview-header').hidden = true
   document.querySelector('.preview-nav').hidden = true
 }
-const scene = document.querySelector('.companion-play-scene')
 document.querySelector('#replay').addEventListener('click', () => {
+  const scene = document.querySelector('.companion-play-scene')
   scene.classList.remove('is-playing')
   void scene.offsetWidth
   scene.classList.add('is-playing')
 })
-const photo = document.querySelector('.relationship-photo')
-photo.addEventListener('click', () => {
+document.querySelector('.preview-shell').addEventListener('click', (event) => {
+  const photo = event.target.closest('.relationship-photo')
+  if (!photo) return
   const flipped = photo.classList.toggle('is-flipped')
   photo.setAttribute('aria-pressed', String(flipped))
   photo.setAttribute('aria-label', flipped ? '查看照片正面' : '查看照片背面')

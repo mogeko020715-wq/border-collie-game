@@ -1,0 +1,99 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "puppy-blue-merle",
+  "canvas": [
+    64,
+    64
+  ],
+  "palette": {
+    "d": "#68747a",
+    "w": "#f4f3eb",
+    "a": "#a99ca4",
+    "m": "#a99ca4",
+    "k": "#28322e",
+    "p": "#d9928c",
+    "c": "#687b63"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................................................",
+        "................................................................",
+        "................................................................",
+        "................................................................",
+        "................................................................",
+        "......................................d.........................",
+        ".....................................dd.........................",
+        "....................................dddd........................",
+        "...................................ddddd........................",
+        "..................................ddddddd.......................",
+        "........dd..............d........ddddaddd.......................",
+        ".......ddddd......dddddwwwddddd.ddddaaddd.......................",
+        ".......ddddddd..dddddddwwwdddddddddaaadddd......................",
+        "......ddddddddmddddddddwwwddddddddmaaaaddd......................",
+        ".....dddddddmmmmmddddddwwwddddddmmmmmaadddd.....................",
+        ".....ddddaammmmmmmdddddwwwdddddmmmmmmmadddd.....................",
+        "....dddddammmmmmmmmddddwwwdddddmmmmmmmddddd.....................",
+        "...dddddaammmmmmmmmddddwwwdddddmmmmmmmddddd.....................",
+        "....ddddadmmmmmmmmmddddwwwddddmmmmmmmmmddd......................",
+        ".....dddddmmmmmmmmmddddwwwdddddmmmmmmmddd.......................",
+        ".....ddddmmmmmmmmmmmddwwwwdddddmmmmmmmddd.......................",
+        "......ddddmmmmmmmmmdddwwwwwddddmmmmmmmddd.......................",
+        "......ddddmmmmmmmmmdddwwwwwdddddmmmmmddddd......................",
+        ".......dddmmmmwkkmmdddwwwwwddddwkkmddddddd......................",
+        ".......dddmmmmkkkmmdddwwwwwddddkkkdddddddd......................",
+        ".......ddddmmmkkkmddddwwwwwddddkkkdddddddd......................",
+        ".......dddddmmkkkddddwwwwwwwdddkkkdddddddd......................",
+        "......ddddddddmdddddwwwwwwwwwdddddddddddddd.....................",
+        ".......dddddddwdddwwwwwwwwwwwwwdddwddddddd......................",
+        ".......ddddwwwwwwwwwwwwwwwwwwwwwwwwwwwdddd......................",
+        ".......dddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwddd......................",
+        ".......ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdd......................",
+        ".......ddwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwdd......................",
+        "........wwwwwwwwwwwwkkkkkkkkwwwwwwwwwwwww.......................",
+        "........dwwwwwwwwwwwwkkkkkkkwwwwwwwwwwwwd.......................",
+        ".........wwwwwwwwwwwwkkkkkkkwwwwwwwwwwww........................",
+        ".........dwwwwwwwwwwwwwwkwwwwwwwwwwwwwwd........................",
+        ".........ddwwwwwwwwwwwwwpwwwwwwwwwwwwwdd........................",
+        "..........ddddwdwwwwwwwpppwwwwwwwdwdddd.........................",
+        "...........ddddddwwwwwpppppwwwwwdddddd..........................",
+        "............ddddddwwwwwpppwwwwwdddddd...........................",
+        ".............dddddddwwwwpwwwwddddddd............................",
+        "...............dddddddddwddddddddd..............................",
+        "..................ddddddddddddd.................................",
+        "..................ddddddddddddd.................................",
+        "................ddddddddwdddddddd...............................",
+        "...............dddddddwwwwwddddddd..............................",
+        "...............ddddddwwwwwwwdddddd..............................",
+        "..............ddddddwwwwwwwwwdddddd.............................",
+        "..............ddddddwwwwwwwwwdddddd.............................",
+        "..............ddddddwwwwwwwwwdddddd.............................",
+        ".............dddddddwwwwwwwwwddddddd............................",
+        "..............dddddwwwwwwwwwwwddddd.............................",
+        "..............ddddddwwwwwwwwwdddddd.............................",
+        "..............ddddddwwwwwwwwwdddddd.............................",
+        "...............dddddwwwwwwwwwddddd..............................",
+        "...............dddddwwwwwwwwwddddd..............................",
+        "................ddwddwwwwwwwddwdd...............................",
+        "..............wwwwwwwwwwwwwwwwwwwww.............................",
+        ".............wwwwwwwwwwwwwwwwwwwwwww............................",
+        "............wwwwwwwwwwwwwwwwwwwwwwwww...........................",
+        ".............wwwwwwwwwww.wwwwwwwwwww............................",
+        "..............wwwwwwwww...wwwwwwwww.............................",
+        "..................w...........w................................."
+      ]
+    }
+  ]
+}

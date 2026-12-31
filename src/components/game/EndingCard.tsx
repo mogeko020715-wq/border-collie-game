@@ -12,6 +12,8 @@ import { IS_DEMO } from '../../game/edition'
 import { DEVELOPMENT_INFO } from '../../game/development-info'
 import { downloadEndingCard } from '../../game/dog-share'
 import { trackExperienceEvent } from '../../game/dog-experience'
+import type { OpenFullVersionHandler } from '../../game/dog-full-version-navigation'
+import { fullVersionErrorMessage } from '../../game/dog-full-version-navigation'
 
 interface EndingCardProps {
   game: GameState
@@ -19,15 +21,26 @@ interface EndingCardProps {
   onRestart: () => void
   onOpenJournal: () => void
   onExport: () => void
+  onOpenFullVersion: OpenFullVersionHandler
+  fullVersionOpening: boolean
 }
 
-export default function EndingCard({ game, legacy, onRestart, onOpenJournal, onExport }: EndingCardProps) {
+export default function EndingCard({ game, legacy, onRestart, onOpenJournal, onExport, onOpenFullVersion, fullVersionOpening }: EndingCardProps) {
   const cardRef = useRef<HTMLElement>(null)
   const [sharing, setSharing] = useState(false)
   const [shareError, setShareError] = useState('')
   const [keepsakeOpen, setKeepsakeOpen] = useState(false)
   const [fullVersionOpen, setFullVersionOpen] = useState(false)
+  const [fullVersionError, setFullVersionError] = useState('')
   const presentation = endingPresentationFor(game, legacy)
+
+  const requestFullVersion = async (entry: 'demo-ending' | 'demo-full-record') => {
+    const result = await onOpenFullVersion(entry)
+    if (result.status !== 'opened' && result.status !== 'busy') {
+      setFullVersionError(fullVersionErrorMessage(result))
+      setFullVersionOpen(true)
+    }
+  }
   const goals = growthGoalsFor(game)
   const completedGoals = goals.filter((goal) => goal.complete).length
 
@@ -98,7 +111,7 @@ export default function EndingCard({ game, legacy, onRestart, onOpenJournal, onE
           <p>先导出体验存档，再在完整版选择“继承并继续”。名字、家庭、性格、历史和回忆物都会保留。</p>
           <div className="full-version-actions">
             <button onClick={onExport}><Download size={15} />导出体验存档</button>
-            <button onClick={() => setFullVersionOpen(true)} type="button" className="full-version-link">打开完整版</button>
+            <button onClick={() => { void requestFullVersion('demo-full-record') }} type="button" className="full-version-link" disabled={fullVersionOpening}>{fullVersionOpening ? '正在打开完整版…' : '打开完整版'}</button>
           </div>
         </section>
       )}
@@ -136,6 +149,7 @@ export default function EndingCard({ game, legacy, onRestart, onOpenJournal, onE
             <li>继承当前名字、家庭、性格、历史和回忆物</li>
           </ul>
         </section>
+        <p className="full-version-error" role="alert">{fullVersionError || '这次没能自动打开完整版，请去作者主页看看完整版；也可以先导出体验存档。'}</p>
         <p className="full-version-author">玩法与价格详情请看作者主页。也可以先导出体验存档，之后在完整版选择“继承并继续”。</p>
         <button className="continue-button" onClick={() => { setFullVersionOpen(false); onExport() }}><Download size={16} />先导出体验存档</button>
         <button className="secondary-button dialog-secondary-action" onClick={() => setFullVersionOpen(false)}>知道了</button>

@@ -1,0 +1,128 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "391c262ed7f3eedabacaa8ed676a7f845673047c51d81eecb7ebdda0c0054e3a",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#353a36",
+      "w": "#faf7ed",
+      "a": "#9b7d74",
+      "m": "#353a36",
+      "k": "#28322e",
+      "p": "#d9928c",
+      "b": "#f9f6ed",
+      "g": "#dce5d1"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/border-collie.png",
+      "sha256": "a710722b349d76d7321043ae8cbf8744bf01ba4ae2c11a73e97a1c20107fd847",
+      "bytes": 752
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/companions-border-collie.pixelspec.json",
+        "sha256": "391c262ed7f3eedabacaa8ed676a7f845673047c51d81eecb7ebdda0c0054e3a",
+        "bytes": 3379
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/border-collie.png",
+        "sha256": "a710722b349d76d7321043ae8cbf8744bf01ba4ae2c11a73e97a1c20107fd847",
+        "bytes": 752
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/border-collie.png",
+        "variant": "base",
+        "frame": "border-collie",
+        "visible": 1654,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 7,
+        "orphans": 16,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          48,
+          48
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "border-collie",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/border-collie.png"
+      }
+    ]
+  }
+}

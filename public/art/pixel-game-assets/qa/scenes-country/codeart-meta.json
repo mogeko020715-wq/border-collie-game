@@ -1,0 +1,129 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "2ab9c4ec953f592f97a7d85496808a0c897b43f5cfc9cbd4d7b273846d501895",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "s": "#e8d9b8",
+      "y": "#f7e7bb",
+      "g": "#aeb77e",
+      "d": "#8e9f70",
+      "w": "#e8ddc3",
+      "r": "#9d6850",
+      "b": "#80654d",
+      "f": "#b69c72",
+      "p": "#d8caa4"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/country.png",
+      "sha256": "158b3ba5a9f4d9c7440afe938ac7cbcb171d5276eb026ec9f118bfed0350a0bf",
+      "bytes": 573
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/scenes-country.pixelspec.json",
+        "sha256": "2ab9c4ec953f592f97a7d85496808a0c897b43f5cfc9cbd4d7b273846d501895",
+        "bytes": 7425
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/country.png",
+        "sha256": "158b3ba5a9f4d9c7440afe938ac7cbcb171d5276eb026ec9f118bfed0350a0bf",
+        "bytes": 573
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/country.png",
+        "variant": "base",
+        "frame": "country",
+        "visible": 6144,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          0,
+          0,
+          96,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "country",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      96,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/country.png"
+      }
+    ]
+  }
+}

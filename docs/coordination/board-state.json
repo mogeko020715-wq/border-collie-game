@@ -1,15 +1,86 @@
 {
   "overall": {
-    "label": "四路线集成验收通过 · 后续伙伴资料页",
-    "summary": "11 个 outcome、四路线真实页面、异常路径、减少动态效果、混合家庭和 Demo 隔离均通过。",
-    "nextStep": "按方案 A 做 scoped commit，随后干净检出验证、网页 Actions 检查和官方小程序验收。"
+    "label": "设置像素版复验通过 · 导航网络待复测",
+    "summary": "设置弹窗的真实声音、存档、键盘与双版本验收已通过；完整版平台网络错误仍需稳定网络复测，评论分享后置。",
+    "nextStep": "保持设置本地验收结果；真实导航用现有预览复测，B 版接入另行验收，手机通过前不送审。"
   },
   "metrics": [
     { "value": "4", "label": "保底路线" },
     { "value": "11", "label": "已验收 outcome" },
+    { "value": "0", "label": "本批视觉缺陷待修" },
     { "value": "1", "label": "官方验收待做" }
   ],
   "tasks": [
+    {
+      "owner": "框架机制属性＋排版视觉",
+      "status": "waiting",
+      "statusLabel": "平台网络失败 · 待稳定复测",
+      "title": "Demo 结局直接跳转付费完整版",
+      "summary": "按钮、存储与回退已生效；真机返回 network request failed。临时网络或预览限制尚未确定，不再改包猜测。",
+      "deliverables": [
+        "框架提供 navigateToMiniTool 单一接口与 opened／unavailable／failed 结果",
+        "结局“继续陪它长大”和完整手记“打开完整版”共用同一处理",
+        "跳转前 persistSession＋flushStorage；失败保留说明与导出",
+        "防重复点击、Demo 隔离、双版本检查与手机实图"
+      ],
+      "blockers": [
+        "平台返回 network request failed；稳定网络重试一次后再判断",
+        "若仍为同错误需平台确认预览路由；不继续改包或伪造购买页",
+        "真实手机通过前不送审，评论分享继续后置"
+      ],
+      "links": [
+        { "label": "跳转任务包", "url": "../tasks/demo-full-version-navigation.md" },
+        { "label": "后续评论方案", "url": "../tasks/demo-restart-comment-plan.md" },
+        { "label": "已确认决定", "url": "DECISIONS.md" }
+      ]
+    },
+    {
+      "owner": "排版视觉",
+      "status": "done",
+      "statusLabel": "总协调复验通过 · 未发布",
+      "title": "系统设置简化与分层备份",
+      "summary": "短菜单、折叠槽位、像素控件和二级页已在真实构建通过；声音、存档、键盘焦点与 Demo 回退均保留。",
+      "deliverables": [
+        "当前故事、完整版／帮助、声音、备份与重开分层显示",
+        "三个手动槽位折叠，保存／读取／删除／继承／导入导出均保留",
+        "复用现有音频设置、GameDialog 与统一完整版导航",
+        "手机与桌面实图、键盘焦点、内部滚动和双版本回归"
+      ],
+      "blockers": [
+        "真实小工具安全区、系统返回与设备听感仍需真机验收",
+        "导航平台网络错误另案复测；本设置弹窗通过不等于导航恢复",
+        "未提交、上传或发布；评论分享和夜间设置不在本批"
+      ],
+      "links": [
+        { "label": "设置简化任务包", "url": "../tasks/settings-simplification.md" },
+        { "label": "总协调验收记录", "url": "../settings-simplification-review.md" },
+        { "label": "像素设置实图", "url": "../screenshots/settings-simplification/coordinator-main-mobile.png" }
+      ]
+    },
+    {
+      "owner": "排版视觉",
+      "status": "done",
+      "statusLabel": "总协调复验通过 · 反馈已关闭",
+      "title": "五项真实数据与视觉映射修复",
+      "summary": "猫活动、结果、资料、旧照片与开场已读取同一真实伙伴；历史年龄、Demo 收藏／性格和新家体型均通过真实页面复验。",
+      "deliverables": [
+        "两种猫 outcome 均一次历史／偏好／纪念；双击、刷新、跳过正确",
+        "四位住客、幼犬新家、6／24／60 月龄照片和真实旧照片通过",
+        "Demo 20 段不变，真实鸭子与智多星正确，17 件回忆物映射通过",
+        "正常／减少动态效果、check／lint／build 与七张复验实图通过"
+      ],
+      "blockers": [
+        "本地复验已完成；公网 d582196 仍需下一次部署才能获得修复",
+        "总协调未代改生产代码，未提交或发布"
+      ],
+      "links": [
+        { "label": "修复任务包", "url": "../tasks/visual-data-consistency-priority.md" },
+        { "label": "总协调复验", "url": "../visual-data-consistency-review.md" },
+        { "label": "反馈已关闭", "url": "feedback/agent-visual-2026-001.json" },
+        { "label": "猫活动结果实图", "url": "../screenshots/integration-visual-cat-three-dogs-result.png" },
+        { "label": "四位住客实图", "url": "../screenshots/integration-visual-opening-four-companions.png" }
+      ]
+    },
     {
       "owner": "框架机制属性",
       "status": "done",
@@ -23,7 +94,7 @@
         "契约与测试证据保持一致",
         "页面提交锁与真实刷新随视觉样板另行验收"
       ],
-      "blockers": ["页面提交锁、真实刷新和四方集成尚未验收"],
+      "blockers": ["机制契约已通过；页面锁、真实刷新和四路线后续集成结果见总协调验收卡"],
       "links": [
         { "label": "任务卡", "url": "../tasks/companion-framework.md" },
         { "label": "活动契约", "url": "../tasks/companion-activity-contract.md" },
@@ -32,11 +103,10 @@
     },
     {
       "owner": "剧情文本",
-      "status": "ready",
       "status": "done",
-      "statusLabel": "源码回填通过 · 待实机",
+      "statusLabel": "文本回填与集成通过",
       "title": "四个完整文本包与中性原结果",
-      "summary": "11 个 outcome 已写入 dog-activity-text.ts，真实偏好回调、历史兜底和 Demo 隔离均通过，可进入结果页实机验收。",
+      "summary": "11 个 outcome 已写入 dog-activity-text.ts，真实偏好回调、历史兜底、实际页面和 Demo 隔离均已完成集成验收。",
       "deliverables": [
         "四个活动的开场、操作、即时反应、跳过与偏好",
         "每个 outcome 对应的具体文本与偏好 ID",
@@ -45,8 +115,8 @@
         "后续事件读取真实偏好，无偏好保留原文"
       ],
       "blockers": [
-        "源码回填与实际页面显示尚未验收",
-        "ResultCard 单次反馈、减少动态效果和四方集成仍待完成"
+        "局部源码与实机已通过；全剧情池人工终审仍需继续",
+        "新增改稿继续走审核 SOP，不自动标成人工已审"
       ],
       "links": [
         { "label": "任务卡", "url": "../tasks/companion-story.md" },
@@ -55,7 +125,6 @@
     },
     {
       "owner": "排版视觉",
-      "status": "waiting",
       "status": "done",
       "statusLabel": "四路线视觉与实机通过",
       "title": "四路线视觉交付与实图验收",
@@ -95,20 +164,26 @@
   ],
   "release": {
     "owner": "总协调＋各负责人",
-    "status": "waiting",
-    "status": "ready",
-    "statusLabel": "范围已确认 · 可 scoped commit",
-    "title": "发布候选文件整理",
-    "summary": "用户已选择方案 A：技能与引用随集成快照保留，历史归档默认只留本地，下一步可整理提交。",
+    "status": "done",
+    "statusLabel": "网页已上线 · 小程序待验收",
+    "title": "d582196 网页发布与后续增量边界",
+    "summary": "scoped commit 已推送，Actions 构建／部署成功，完整版与 Demo 的公网起名页均已实际读取。后续本地增量不属于此提交。",
     "deliverables": [
-      "按候选清单执行 scoped commit",
-      "在干净检出上运行 check、lint、build 和 package:minitool",
-      "推送后检查 GitHub Actions 与公网入口",
-      "小程序上传前完成官方模拟器与真机验收"
+      "d582196：暂存快照的 ci、check、lint、build、package:minitool 通过",
+      "Actions 52543606503：build 与 deploy 成功",
+      "公网入口与首屏 DOM 通过；不冒充公网整局回归",
+      "本地后续文本、道具与高清宣发图待另行集成验收"
     ],
-    "blockers": ["官方小程序模拟器与真机尚未重新验证"],
+    "blockers": [
+      "小程序 ZIP 约 3.20／3.17 MiB，高于建议 2 MiB，先优化体积",
+      "官方小程序模拟器与真机尚未验收；未上传、未送审",
+      "视觉数据一致性 P0／P1 已通过总协调复验；公网仍需下一次部署，其他本地增量继续按评审验收"
+    ],
     "links": [
-      { "label": "发布候选清单", "url": "../release-candidate-manifest.md" },
+      { "label": "线上完整版", "url": "https://mogeko020715-wq.github.io/border-collie-game/" },
+      { "label": "线上 Demo", "url": "https://mogeko020715-wq.github.io/border-collie-game/demo.html" },
+      { "label": "部署记录", "url": "https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52543606503" },
+      { "label": "发布候选与实际结果", "url": "../release-candidate-manifest.md" },
       { "label": "交接记录", "url": "HANDOFFS.md" }
     ]
   }

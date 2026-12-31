@@ -1,9 +1,11 @@
+import { useEffect, useRef } from 'react'
 import { Check } from 'lucide-react'
 import GameDialog from './GameDialog'
 import KeepsakeArt from './KeepsakeArt'
 import { EDITION_EVENTS, ageLabel } from '../../game/dog-story'
 import { KEEPSAKES } from '../../game/dog-keepsakes'
 import type { GameState } from '../../game/dog-story'
+import { gameAudio } from '../../game/game-audio'
 
 interface KeepsakeDetailDialogProps {
   game: GameState
@@ -13,6 +15,12 @@ interface KeepsakeDetailDialogProps {
 }
 
 export default function KeepsakeDetailDialog({ game, keepsakeId, sequence, onClose }: KeepsakeDetailDialogProps) {
+  const playedSequence = useRef<number | null>(null)
+  useEffect(() => {
+    if (keepsakeId !== '会响的绿恐龙' || playedSequence.current === sequence) return
+    playedSequence.current = sequence
+    gameAudio.playSfx('toy-squeak')
+  }, [keepsakeId, sequence])
   const definition = KEEPSAKES.find(keepsake => keepsake.id === keepsakeId)
   if (!definition) return null
   const source = EDITION_EVENTS.find(event => event.id === definition.eventId)

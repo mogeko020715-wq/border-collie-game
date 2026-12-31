@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "fish",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "c": "#d8c8b4",
+    "d": "#a99984",
+    "o": "#9c7044",
+    "a": "#c79558",
+    "w": "#eee4d4",
+    "p": "#8f766c"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".....bbbbbbbbbbbbbbbbbbbbbbb....",
+        "....bbbbbbbbbbbbbbbbbbbbbbbbb...",
+        "....bbbbbbbbbbbbbbbbbbbbbbbbb...",
+        "...bbbbbbbbbbbbbbbbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbabbbbbbbbbbbbbbb..",
+        "..bbbbbbbbaaaaaaaaabbbbbbbobbbb.",
+        "..bbbbbbaaaaaaaaaaaaabbbooobbbb.",
+        "..bbbbbbaadaaaaaaaaaabooooobbbb.",
+        "..bbbbbaaaaaaaaaaaaaooooooobbbb.",
+        "..bbbbbbaaaaaaaaaaaaabooooobbbb.",
+        ".bbbbbbbaaaaaaaaaaaaabboooobbbbb",
+        "..bbbbbbbbaaaaaaaaaaaaaaboobobb.",
+        "..bbbbbbbbbbbbabaaaaaaaaabooobb.",
+        "..bbbbbbbbbbbbbaaaaaaaaaooooobb.",
+        "..bbbbbbbbbbbbbbaaaaaaaaabooobb.",
+        "..bbbccccccccccccaaaaaaacccoobb.",
+        "...bbbccccccccccccccaccccccbbb..",
+        "...bbbbcccccccccccccccccccbbbb..",
+        "....bbbcccccccccccccccccccbbb...",
+        "....bbbbcccccccccccccccccbbbb...",
+        ".....bbbbccccccccccccccccbbb....",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b..............."
+      ]
+    }
+  ]
+}

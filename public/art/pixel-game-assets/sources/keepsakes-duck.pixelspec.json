@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "duck",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "o": "#766f55",
+    "w": "#fff8e8",
+    "a": "#c7aa72",
+    "d": "#4e5c4a",
+    "p": "#d9928c",
+    "y": "#edc854"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        "......bbbbbbbbbbbbbbbybbbbb.....",
+        ".....bbbbbbbbbbbbbbyyyyybbbb....",
+        "....bbbbbbbbbbbbbbyyyyyyybbbb...",
+        "....bbbbbbbbbbbbbyyyyyyyyybbb...",
+        "...bbbbbbbbbbbbbbyyyydyyyybbbb..",
+        "...bbbbbbbbbbbbbbyyyyyyyyybbbb..",
+        "..bbbbbbbbbbbbbbyyyyyyyyyyybbbb.",
+        "..bbbbbbbbbbbbbbbyyyyyyyooooobb.",
+        "..bbbbbbbbbbbbbbbyyyyyyyooooobb.",
+        "..bbbbbbbbbbbbbybyyyyyyyyybbbbb.",
+        "..bbbbbbbbyyyyyyyyyyyyyyybbbbbb.",
+        ".bbbbbbbyyyyyyyyyyyyyyyybbbbbbbb",
+        "..bbbbbyyyyyyyyyyyyyyyyybbbbbbb.",
+        "..bbbbyyyyyyyayyyyyyyyyyybbbbbb.",
+        "..bbbbyyyyaaaaaaayyyyyyyybbbbbb.",
+        "..bbbyyyyaaaaaaaaayyyyyyyybbbbb.",
+        "..bbbbyyyyaaaaaaayyyyyyyybbbbbb.",
+        "...bbbyyyyyyyayyyyyyyyyyybbbbb..",
+        "...bbbbyyyyyyyyyyyyyyyyybbbbbb..",
+        "....bbbbyyyyyyyyyyyyyyybbbbbb...",
+        "....bbbbbbyyyyyyyyyyybbbbbbbb...",
+        ".....bbbbbbbbbbybbbbbbbbbbbb....",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b..............."
+      ]
+    }
+  ]
+}

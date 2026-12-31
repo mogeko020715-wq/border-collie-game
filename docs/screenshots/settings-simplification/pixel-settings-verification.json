@@ -1,0 +1,68 @@
+{
+  "url": "http://127.0.0.1:4175/",
+  "browser": "isolated Chrome via CDP",
+  "viewports": [
+    "390x844",
+    "375x667",
+    "1280x900"
+  ],
+  "mobileLayout": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "dialogWidth": 384,
+    "dialogClient": 384,
+    "bodyWidth": 384,
+    "bodyClient": 384,
+    "border": "3px",
+    "radius": "6px",
+    "iconCount": 10,
+    "foreignIcons": 0
+  },
+  "smallLayout": {
+    "viewport": 375,
+    "documentWidth": 375,
+    "dialogWidth": 369,
+    "dialogClient": 369,
+    "bodyWidth": 369,
+    "bodyClient": 369,
+    "border": "3px",
+    "radius": "6px",
+    "iconCount": 14,
+    "foreignIcons": 0
+  },
+  "desktopLayout": {
+    "viewport": 1280,
+    "documentWidth": 1280,
+    "dialogWidth": 424,
+    "dialogClient": 424,
+    "bodyWidth": 424,
+    "bodyClient": 424,
+    "border": "3px",
+    "radius": "6px",
+    "iconCount": 10,
+    "foreignIcons": 0
+  },
+  "demoLayout": {
+    "viewport": 390,
+    "documentWidth": 390,
+    "dialogWidth": 384,
+    "dialogClient": 384,
+    "bodyWidth": 384,
+    "bodyClient": 384,
+    "border": "3px",
+    "radius": "6px",
+    "iconCount": 12,
+    "foreignIcons": 0
+  },
+  "audioPersistence": 0.55,
+  "errors": [],
+  "screenshots": [
+    "pixel-main-mobile.png",
+    "pixel-audio-mobile.png",
+    "pixel-saves-mobile.png",
+    "pixel-saves-expanded-mobile.png",
+    "pixel-saves-small.png",
+    "pixel-main-desktop.png",
+    "pixel-main-demo-mobile.png"
+  ]
+}

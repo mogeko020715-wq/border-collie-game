@@ -1,0 +1,241 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "1f9117d7e5d9bfe36f73a070ff0eb600618ea583c5d014f2a815ed546e271c9a",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#353a36",
+      "w": "#faf7ed",
+      "a": "#9b7d74",
+      "m": "#353a36",
+      "k": "#28322e",
+      "p": "#d9928c"
+    },
+    "variants": {
+      "black-white": {},
+      "red-white": {
+        "d": "#76513d",
+        "w": "#fff5e5",
+        "a": "#c28e7c",
+        "m": "#76513d"
+      },
+      "blue-merle": {
+        "d": "#68747a",
+        "w": "#f4f3eb",
+        "a": "#a99ca4",
+        "m": "#a99ca4"
+      },
+      "golden": {
+        "d": "#c59a56",
+        "w": "#fff7e5",
+        "a": "#a97738",
+        "m": "#c59a56"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "black-white/frames/pixel-avatar.png",
+      "sha256": "30dd1e6a7be584f42c829935ceb78a0a43cc30cb25a7fe3f6a0a2f68de664cb2",
+      "bytes": 514
+    },
+    {
+      "path": "red-white/frames/pixel-avatar.png",
+      "sha256": "3597c761dfaf95ffd9acf7ad67a4fe908beacdc2c6e738b403dba001dbd256f9",
+      "bytes": 526
+    },
+    {
+      "path": "blue-merle/frames/pixel-avatar.png",
+      "sha256": "fb21cdc4bd26262143c5a2057009a68ac3db7ea5640c27509d07ac3dc321b4c3",
+      "bytes": 526
+    },
+    {
+      "path": "golden/frames/pixel-avatar.png",
+      "sha256": "bc8dcd1df40721a808110f517af0f4f658972299117e55c92a2cbf402f6ce7ca",
+      "bytes": 526
+    },
+    {
+      "path": "preview-x8.png",
+      "sha256": "6fd03848950c4fe84fd28cbcf48274362110485439d8e661885ec4ff6be9fde1",
+      "bytes": 6310
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/avatar-style-studies/sources/pixel-avatar.pixelspec.json",
+        "sha256": "1f9117d7e5d9bfe36f73a070ff0eb600618ea583c5d014f2a815ed546e271c9a",
+        "bytes": 3682
+      }
+    ],
+    "outputs": [
+      {
+        "path": "black-white/frames/pixel-avatar.png",
+        "sha256": "30dd1e6a7be584f42c829935ceb78a0a43cc30cb25a7fe3f6a0a2f68de664cb2",
+        "bytes": 514
+      },
+      {
+        "path": "red-white/frames/pixel-avatar.png",
+        "sha256": "3597c761dfaf95ffd9acf7ad67a4fe908beacdc2c6e738b403dba001dbd256f9",
+        "bytes": 526
+      },
+      {
+        "path": "blue-merle/frames/pixel-avatar.png",
+        "sha256": "fb21cdc4bd26262143c5a2057009a68ac3db7ea5640c27509d07ac3dc321b4c3",
+        "bytes": 526
+      },
+      {
+        "path": "golden/frames/pixel-avatar.png",
+        "sha256": "bc8dcd1df40721a808110f517af0f4f658972299117e55c92a2cbf402f6ce7ca",
+        "bytes": 526
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "black-white/frames/pixel-avatar.png",
+        "variant": "black-white",
+        "frame": "pixel-avatar",
+        "visible": 1110,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 6,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          3,
+          5,
+          43,
+          45
+        ]
+      },
+      {
+        "file": "red-white/frames/pixel-avatar.png",
+        "variant": "red-white",
+        "frame": "pixel-avatar",
+        "visible": 1110,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 6,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          3,
+          5,
+          43,
+          45
+        ]
+      },
+      {
+        "file": "blue-merle/frames/pixel-avatar.png",
+        "variant": "blue-merle",
+        "frame": "pixel-avatar",
+        "visible": 1110,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 6,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          3,
+          5,
+          43,
+          45
+        ]
+      },
+      {
+        "file": "golden/frames/pixel-avatar.png",
+        "variant": "golden",
+        "frame": "pixel-avatar",
+        "visible": 1110,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 6,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          3,
+          5,
+          43,
+          45
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "pixel-avatar",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "black-white": "black-white",
+      "red-white": "red-white",
+      "blue-merle": "blue-merle",
+      "golden": "golden"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/pixel-avatar.png"
+      }
+    ],
+    "preview": {
+      "file": "preview-x8.png",
+      "scale": 8,
+      "layout": "rows are variants, columns are distinct frames"
+    }
+  }
+}

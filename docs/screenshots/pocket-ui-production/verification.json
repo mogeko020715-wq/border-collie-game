@@ -1,0 +1,50 @@
+{
+  "url": "http://127.0.0.1:4175/",
+  "browser": "isolated Chrome via CDP",
+  "viewports": [
+    "390x844",
+    "375x667",
+    "1280x900"
+  ],
+  "fullFixture": {
+    "history": 10,
+    "personalities": [
+      "brave"
+    ],
+    "keepsakes": [
+      "一根大鹅的羽毛"
+    ]
+  },
+  "demoHistory": 20,
+  "fullEndingHistory": 44,
+  "activityOutcome": "dog-tug-share",
+  "dayContrast": {
+    "color": "rgb(91, 101, 93)",
+    "background": "rgb(252, 251, 241)",
+    "ratio": 5.833144338533849
+  },
+  "nightContrast": {
+    "color": "rgb(199, 206, 192)",
+    "background": "rgb(48, 57, 52)",
+    "ratio": 7.394490887962227
+  },
+  "auxiliaryContrasts": {
+    "storyMeta": {
+      "color": "rgb(98, 109, 96)",
+      "background": "rgb(252, 251, 241)",
+      "ratio": 5.214067209732518
+    },
+    "inactiveNav": {
+      "color": "rgb(251, 250, 240)",
+      "background": "rgb(101, 119, 108)",
+      "ratio": 4.544364612073555
+    },
+    "activeNav": {
+      "color": "rgb(243, 233, 203)",
+      "background": "rgb(83, 103, 90)",
+      "ratio": 5.014811353898511
+    }
+  },
+  "errors": [],
+  "badResponses": []
+}

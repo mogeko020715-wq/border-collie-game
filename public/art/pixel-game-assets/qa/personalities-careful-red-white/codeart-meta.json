@@ -1,0 +1,129 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "1957d97622ce637aab779d8fd254d8e46e8b378932e25ccbb232e06fed4ee7dc",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#76513d",
+      "w": "#fff5e5",
+      "a": "#687b83",
+      "m": "#76513d",
+      "k": "#28322e",
+      "p": "#d9928c",
+      "c": "#687b83",
+      "b": "#dce5e4",
+      "s": "#f7f0df"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/careful-red-white.png",
+      "sha256": "63caa8dbe4c5cddeb75baae07ee569b27f5efaed946ce3ac231bb2b2db9daa49",
+      "bytes": 918
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/personalities-careful-red-white.pixelspec.json",
+        "sha256": "1957d97622ce637aab779d8fd254d8e46e8b378932e25ccbb232e06fed4ee7dc",
+        "bytes": 5387
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/careful-red-white.png",
+        "sha256": "63caa8dbe4c5cddeb75baae07ee569b27f5efaed946ce3ac231bb2b2db9daa49",
+        "bytes": 918
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/careful-red-white.png",
+        "variant": "base",
+        "frame": "careful-red-white",
+        "visible": 3703,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 7,
+        "orphans": 10,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          63,
+          64
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "careful-red-white",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/careful-red-white.png"
+      }
+    ]
+  }
+}

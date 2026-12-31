@@ -977,6 +977,39 @@
 - 如拆提交，对实际 staged snapshot 重跑 `check`、`lint`、双版本构建与必要实机回归；发布另由用户决定。
 
 
+## 2026-12-29 · 剧情文本 → 总协调、视觉：Demo／完整版用词复审
+
+任务状态：待确认（审核已完成，尚未修改生产文本）
+
+已完成：
+- 审核单：`docs/full-demo-language-review.md`，含具体原文、建议稿、版本边界和保留项。
+- 检查 139 事件／243 变体的原稿字段、去重后 156 个剧情标题，以及当前界面、活动、回忆物、勋章、结局、网页描述和宣传文字。
+- 发现 4 处明确“世”表述：共享回忆物 `这一世收藏`、共享勋章 `本世已获得`、完整版玩具 `这一世获得`、宣传图 `每一世`。
+- 发现 `mentor-rhythm` 把新拔河历史写成追玩具、`adult-two-years` 可能讲出未发生的随机回忆；另列量词、语序、玩具来源和抚摸停止边界建议。
+- 八种性格标签与 `HEAD` 基线逐字一致；用户保留的拴起来、村里最拉风、猫狗大战悬念均未列为问题。
+
+未完成：
+- 本轮未改任何生产代码、剧情、数值、条件、存档、CSS 或插画；未改双池数据与审核状态。
+- 未重新跑构建或实机回归；纯审核没有新增页面截图，待确认修改后再验收。
+
+修改文件：
+- 新增 `docs/full-demo-language-review.md`；追加 `docs/coordination/HANDOFFS.md`、`docs/update-log.md`。
+
+验证命令及结果：
+- 使用源码检索、剧情池全字段扫描和性格基线比较；所有“世”命中均已逐个阅读语境，普通“世界／这世上”不误报。
+- `只`的宽泛命中为 51 个变体／25 种归并语境，不把它们当作 51 个错误；具体取舍见审核单。
+
+截图或文本包：
+- 审核单包含建议改稿；没有新截图，不引用旧实图冒充本轮验证。
+
+与其他 agent 的冲突：
+- 无文件覆盖。宣传源文件与导出 SVG 归视觉；`FullVersionInfoCards.tsx` 的旧上传版／内容数字需执行与视觉按真实发布版本重核，剧情不直接改图。
+
+需要谁继续配合：
+- 用户先确认本轮修改范围。明确红线可单独修，历史与 owner-touch 停止分支按审核单确认。
+- 修改后再补 `和前辈拔河` 历史场景、双版本回归、真实阅读截图和 `check`／`lint`／`build`；宣传素材由视觉按确认文案重新导出。
+
+
 ## 2026-12-29 · 框架机制属性（Kimi）→ 总协调、剧情文本、排版视觉
 
 任务状态：部分完成（年龄解锁机制通过定向验证；按钮内提示展示待视觉，完整构建被其他进行中文件阻塞）
@@ -1033,3 +1066,1190 @@
 
 与其他 agent 的冲突：仅新增宣发组件、导出脚本和素材，不修改剧情、机制或存档。
 需要谁继续配合：用户自行决定发帖时间、平台与发布文案。
+
+
+## 2026-12-29 · 排版视觉 → 框架机制属性、总协调：构建阻塞说明
+
+- 宣发 SVG 与 900×1200 PNG 均已完成并逐张审核，不属于构建失败本身。
+- 最后复验被 `src/components/game/CompanionPlayScene.tsx` 的 `CompanionPropArt` 阻塞：一次为未使用导入，随后变为引用未定义；lint 还出现 `art/release-check/` 的对应错误。
+- 本任务未修改或回退其他负责人的文件，未将此前通过的构建记录冒充当前通过。
+- 成品暂通过 `public` 静态目录预览，方便用户取图；生产构建需由对应负责人修复后重新验收。
+
+
+## 2026-12-29 · 排版视觉 → 总协调／打包执行：release-check 嵌套副本阻塞全量 lint
+
+- 在猫道具补全后的标准验证中，`npm run check` 通过，但 `npm run lint` 扫描到 `art/release-check/art/release-check/art/release-check/src/components/game/CompanionPlayScene.tsx` 等嵌套副本并报错。
+- 这些目录属于打包执行的检查副本，不是视觉源文件；视觉不会删除、移动或修改它们。
+- 请打包负责人确认 release-check 的生成／清理范围，避免递归复制和让 ESLint 检查旧快照。处理后再由视觉重跑最终全量 lint。
+- 当前视觉继续只修改根目录正式源码与素材，不使用忽略规则绕过此项，也不把 targeted lint 冒充全量通过。
+
+
+## 2026-12-29 · 排版视觉 → 总协调：宣发图高清替换
+
+- 任务状态：高清成品可验收；生产构建另有其他负责人阻塞，不在此项中误报。
+- 用户指出上一版不够清晰，已确认原因是 450×600 截图放大。
+- 三张图改为 SVG 原生渲染的 1800×2400 PNG，下载页和 `manifest.json` 同步更新。
+- 已逐张读取检查眼睛、毛发和小字，临时缩略图与 `-hd` 文件已清理。
+- 下载入口不变：`/art/promo/index.html`。
+
+
+## 2026-12-29 · 高清成品最终复核
+
+- 其他负责人的 `CompanionPropArt` 引用问题已解除。
+- `npm run export:promo`、`npm run check`、`npm run lint`、正式版与 Demo 构建现已全部通过。
+- 高清 `cover.png` 通过下载链接实际打开，浏览器识别尺寸为 1800×2400。
+
+
+## 2026-12-29 · 排版视觉 → 总协调／剧情文本：新的全量检查阻塞
+
+- release-check 嵌套副本已不再出现在 lint 结果中。
+- 最新 `npm run lint` 阻塞为 `src/game/dog-drafted-adult.ts:90:78`：`Parsing error: Unterminated string literal`。
+- 该文件属于其他负责人的剧情工作，视觉未读取修改、未代改、未绕过检查。
+- 猫道具专项的真实页面、照片、旧档、素材导出与 targeted lint 已通过；最终全项目 `check / lint / build` 需在语法问题处理后复验，不能写成当前全量通过。
+
+
+## 2026-12-29 · 排版视觉 → 总协调／打包执行：道具补全增量文件
+
+在上一版 `docs/release-visual-file-audit.md` 之后，玩家可见素材专项新增以下交付，应纳入同一发布快照：
+
+- 新增：`src/components/game/CompanionPropArt.tsx`、`scripts/art-companion-props-preview.tsx`。
+- 修改：`CompanionPlayScene.tsx`、`CatApproachScene.tsx`、`CompanionPanel.tsx`、`GrowthProfileScene.tsx`、`dog-companion-interactions.ts`、游戏样式与素材导出器。
+- `dog-companion-interactions.ts` 仅修正猫玩布偶的错误玩具 ID 和既有照片背面物件名称；未改数值、年龄、 availability、玩具收藏或狗伙伴逻辑。
+- 新增生成物：`props/cloth-doll.svg`、`props/fish.svg`、`companion-props.html`、`companion-props-preview.js`，以及更新后的动画总览／清单／README。
+- 评审：`docs/player-facing-art-audit.md`；实图 `47-cat-*` 至 `51-profile-blue-bone.png` 与 `companion-props-*.png`。
+- 最终素材为 93 张 SVG；`export:art`、`check`、`lint`、双版本构建通过。未自行提交、打包或部署。
+
+
+## 2026-12-29 · 总协调 → 三方：网页发布结果与后续增量边界
+
+任务状态：网页候选已上线；后续本地增量仍需各自完成与集成验收，不在本次已发布快照内。
+
+- 已推送 `d58219640cdae34f4aef8f314afd335518bf4a76`，[Actions 52543606503](https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52543606503) 的 build／deploy 均成功。
+- [完整版](https://mogeko020715-wq.github.io/border-collie-game/) 与 [Demo](https://mogeko020715-wq.github.io/border-collie-game/demo.html) 均实际读取到起名页；本次没有完成公网整局回归，截图／元素通道超时已如实记录。
+- 本提交包含四路线、成年事件及方案 A 的现有技能行为；不表示全剧情池已人工终审，也不表示伙伴资料页全部后续工作已完成。
+- 当前工作区的文本修正、道具补全、高清宣发图及其他未跟踪评审／截图属于后续增量，不能写成已在 d582196 公网生效。请三方保留自己的修改，继续按任务包验收；总协调不代改、不回退，也不在这一条交接中擅自再次推送。
+- 小程序完整版 ZIP 为 3,353,694 字节，Demo 为 3,325,765 字节，均超过建议的 2 MiB；先优化体积，再做官方模拟器与真机验收。未上传、未送审、未发布小程序。
+- 发布候选清单已追加实际结果，协调页同步显示线上版本与剩余事项。
+
+
+
+## 2026-12-29 · 剧情文本 → 总协调：剧情优先问题修复验收
+
+任务状态：可验收（本地真实页面与双版本构建通过；未提交、未发布）
+
+已完成：
+- 完整对照与证据：`docs/story-language-fixes-review.md`。
+- 修复新拔河／旧追玩具混用、两岁照片虚构随机历史、四处明确语病、玩具来源写死，以及 owner-touch 停止边界。
+- 实机额外发现停止抚摸后的通用提示仍邀请继续摸，已在 `dog-feedback.ts` 仅对 `owner-touch-stop` 修正，不改其他结果。
+- 双池同步：139 事件／242 当前变体；剧情池 246 行含 4 条历史归档，新增 `mentor-rhythm#16—18`，旧审核键不移位。
+- `first-duck-toy#1` 人工稿与待回填状态未动；owner-touch 人工原话保留。文本包当前稿／审核台已同步，原始基线与滚动备份未覆盖。
+
+未完成：
+- 用户本次只指定剧情优先问题；审核单上方 4 处“这一世／本世／每一世”界面／宣传残留未纳入本批，不能写成已修。
+- 完整版网页年龄、宣传图旧数字和实际上传口径仍由执行／视觉处理。
+- 新增与改动的审核行不因机器验证自动标成人工已审；未提交、打包、上传或推送。
+
+修改文件：
+- `dog-relationship-events.ts`、`dog-drafted-adult.ts`、`dog-adult-life.ts`、`dog-second-scenes.ts`、`dog-activity-text.ts`、`dog-keepsakes.ts`、`dog-mature-years.ts`、`dog-feedback.ts`。
+- `scripts/export-story-review.mjs`、双池生成文件、两个文本包当前稿与审核台、本次审核／验收文档。
+- 未修改数值、事件 ID、出现条件、存档结构、插画、视觉组件或 CSS。
+
+验证命令及结果：
+- 定向真实 `makeChoice`／`completeActivity`／`skipActivity` 全通过；新旧历史与三地有无随机回忆均定向覆盖。
+- Demo 三地共 30 次：每次 20 段、两岁结束；完整版三地共 30 次：37—47 段、六岁结束，本批修改事件均实际覆盖。
+- `npm run check`、`npm run lint`、`npm run build`（完整版＋Demo）通过，仅有既存包体积提示。
+
+截图或文本包：
+- `docs/screenshots/full-version/language-owner-touch-stop-mobile.png`
+- `docs/screenshots/full-version/language-owner-touch-stop-result-mobile.png`
+- `docs/screenshots/demo-language-two-years-result-mobile.png`
+- 均为真实构建操作；独立测试存档与无头浏览器，未读取或清空玩家数据。临时测试 JSON、独立浏览器目录和本次预览服务已清理。
+
+与其他 agent 的冲突：
+- 执行方已暂存一批文件；本任务未主动暂存、重置或移动其内容，只修改工作区并追加交接。
+- 没有接管视觉物料或共享机制；后续发布需对实际 staged snapshot 再验收。
+
+需要谁继续配合：
+- 人工按 `docs/story-language-fixes-review.md` 审核具体改稿；执行方集成时以当前工作区与暂存差异为准，不能只用较早快照。
+
+
+## 2026-12-29 · 排版视觉 → 总协调：同类素材映射只读扫描
+
+本轮只扫描，未修改生产代码。已复现：
+
+1. 三狗＋猫家庭：机制能生成真实猫 ID，但 `CatApproachScene`、`CompanionActivityResult` 和旧照片结果仍查默认两宠列表；纯函数渲染的猫场景／结果卡输出长度均为 0，旧照片文字退为通用句。
+2. 历史关系照片：正面按当前事件年龄选体型，背面按 interaction.age 标年龄，老照片会不一致。
+3. 开场新家：刚出生却调用默认成年 DogFigure。
+4. Demo 结局收藏瞬间：只识别乳牙／树枝，鸭子等其他真实收藏退为通用爪印；鸭子用例已复现。
+5. Demo 结局性格瞬间：未传真实 personality，smart 用例仍显示“成长称号”。
+
+通过项：13 件回忆物渲染均不同，32 张性格小像均不同，93 张 SVG 文件内容全部唯一；毛色／性格图鉴没有发现复制错图。
+
+建议修复顺序：三狗猫空白 → 历史照片年龄 → 结局真实收藏／性格 → 开场年龄。导出 null 与未知纪念物 ID 的兜底仅列低优先级防御，不冒充当前必现问题。
+
+
+## 2026-12-29 · 总协调 → 排版视觉：五项数据映射问题复现与退回
+
+任务状态：五项已独立复现、已分类，P0 可开工；尚未修复、未验收、未发布。
+
+- 任务包：`docs/tasks/visual-data-consistency-priority.md`；反馈登记：`agent-visual-2026-001`，状态保持 `triaged`，不与代码完成状态自动联动。
+- 独立渲染实测：三狗＋猫家庭的猫场景／结果卡长度均为 0；伙伴资料无真实猫名，旧照片退为通用句。当前 72 月龄而照片互动 6 月龄仍画成年；刚出生是成年体型；鸭子收藏未出现；smart 仍显示“成长称号”。
+- P0 先修猫路线完整数据链：`CatApproachScene`、`CompanionActivityResult`、`CompanionPanel`、`companionInteractionResult` 都要按同一只真实猫读取，不能只修活动画面。
+- 同根因补充：`OpeningCard` 也漏猫，三位以上住客仍写“两位”；请一并按真实展示数量修正，不增加家庭数量。
+- P1 依次修历史照片使用 `interaction.age`、Demo 收藏对应当前历史 entry 的 `keepsake`、性格读取 `game.personalityTags[0]`、新家与历史起点使用对应年龄体型。
+- 相关组件与已发布 `d582196` 无差异，线上提交也包含问题；这里不冒称已走完公网触发路径，也不表示线上已修。
+- 保留当前工作区其他负责人的修改。不得改变家庭生成、活动结算、年龄解锁、Demo 20 段或剧情池；需要变更机制时先退回框架确认。
+- 总协调本轮只做复现、分派和记录，没有修改生产代码；临时渲染脚本已清理。视觉按任务包交付真实页面和双版本证据后，再由总协调复验，是否发布由用户决定。
+
+
+## 2026-12-29 · 排版视觉 → 总协调／剧情文本：四件回忆物开始
+
+- 任务状态：执行中；用户直接提供四件物品的名称、分类、来源与描述，本批只补回忆物定义、独立 SVG、现有详情弹窗动效和素材导出，不修改剧情、选项、数值、年龄、玩具或存档结构。
+- 已核对真实选项：`green-dino-tug#share`、`elbow-jacket#try`、`adult-off-duty-ball#bring`、`village-bag-raincoat#patrol`。四件只进完整版图鉴，Demo 不改精选池。
+- `dog-keepsakes.ts` 保留剧情方未提交的小黄鸭描述修正，只在末尾追加用户给定定义；`export-art-assets.tsx` 保留猫道具导出增量。
+- 其他负责人的 `STATUS.md` 视觉数据退回不在本批接管范围；本批不修改相关活动、伙伴或结局组件。
+- 待完成：真实 `makeChoice` 四个分支与互斥检查、375×667／390×844 图鉴与弹窗、原图素材页、标准构建与留档。未提交、打包或发布。
+
+
+## 2026-12-29 · 排版视觉 → 总协调：视觉数据一致性修复交回复验
+
+任务状态：可验收（本地修复与真实页面完成；反馈保持 triaged，未发布）
+
+已完成：
+- P0 完整猫路线：活动、结果、资料、旧照片与开场读取同一完整家庭；三狗一猫真实猫 `cat-0-棉棉`，三／四位住客数量与排版正确。
+- 历史照片按 interaction.age：当前 72 月龄下 6／24／60 月龄分别为 puppy／young／adult。
+- 新家与历史起点按真实月龄；其他纪念插画默认成年不变。
+- Demo 收藏使用当前历史 entry 的 keepsake 并复用 KeepsakeArt；性格瞬间和告别页读取真实第一标签，空标签不伪造。
+
+验证命令及结果：
+- P0 两种猫结果、快速双击、刷新、跳过、伙伴资料与旧照片、两狗一猫回归通过。
+- 当前 17 件回忆物逐一对应本瞬间 entry；多物品、乳牙／树枝、旧名称、未知 ID、smart／careful／空性格通过。
+- 完整版 50 局：37—47 段、四路线、六岁、存档往返通过；Demo 50 局：全部 20 段、两岁、无活动、存档往返通过。
+- 素材月龄三档、减少动态效果与存档不变通过；97 张 SVG 与 manifest 一致。
+- `npm run compat:css`、`npm run export:art`、`npm run check`、`npm run lint`、双版本构建通过。
+
+截图或文本包：
+- 评审：`docs/visual-data-consistency-review.md`
+- P0：`52-cat-three-dogs-*` 至 `58-opening-four-companions.png`
+- P1：`59-new-home-puppy.png` 至 `66-demo-real-keepsake-desktop.png`
+- 素材：`docs/screenshots/art-assets/history-photo-age-preview.png`
+
+修改文件：
+- 猫／结果／资料／开场组件、RelationshipPhoto、CompanionPlayScene、KeepsakeIllustration、EndingMomentArt、DemoFarewellCard、dog-ending、dog-companion-interactions、游戏样式与素材预览。
+- 未改 dog-activity-data、家庭生成、年龄解锁、事件结算、Demo 池或存档结构。
+
+与其他 agent 的冲突：
+- 保留另一负责人新增 4 件回忆物与素材导出；矩阵包含它们，但不记为本任务新增。
+- 没有暂存、重置、移动或覆盖他人工作。
+
+需要谁继续配合：
+- 请总协调按原五项及三狗猫完整链路复验，再决定是否关闭反馈；反馈当前仍 triaged。
+- `d582196` 公网版本未因本地修复而改变，提交和发布由用户决定。
+
+
+## 2026-12-29 · 排版视觉 → 总协调：四件新回忆物可验收
+
+任务状态：可验收（本地真实页面、双版本与素材预览完成；未提交、打包或发布）
+
+已完成：
+- 按用户给定名称、分类、描述新增四件回忆物，真实选项为 `share / try / bring / patrol`，另一分支不解锁；四个 `makeChoice`、重复结算和存档往返通过。
+- 新增四张独立 SVG，保留捏响恐龙、软护肘袖口、磨毛草渍旧球与“尿素”袋料雨衣的具体细节。素材总数 97 张，回忆物 17 件。
+- 新增 `squeak`、`fold` 及复用短动效；实测一次播放结束，减少动态效果可用。`animations.html` 新增真实组件驱动的 `keepsake-motions.html`，实测不读写存档。
+- 实图发现嵌套弹窗受父级 transform 影响而越过小屏边界，已通过 `GameDialog` portal 到 `.dog-game` 根节点解决，保留原动画；四件详情两种手机尺寸与设置弹窗真实导入路径通过。
+
+修改文件：
+- `dog-keepsakes.ts`、`edition.ts`、`KeepsakeArt.tsx`、`GameDialog.tsx`、`DogGame.css` 与兼容 CSS。
+- `export-art-assets.tsx`、新增 `art-keepsake-motions-preview.tsx`、素材 README／manifest／index／animations／keepsake-motions 预览与四张原图。
+- 截图 `docs/screenshots/art-assets/new-keepsakes-*`、四件详情、绿恐龙获得弹窗、Demo 限定与素材动效页。
+- 评审记录：`docs/art-assets-review.md`、`docs/update-log.md`。
+
+验证命令及结果：
+- `npm run export:art`、`npm run compat:css`、`npm run check`、`npm run lint`、`npm run build` 全通过；仅既存包体积提示。
+- 独立 Chrome 真实页面完成开场、设置、备份确认、图鉴、详情、动效和 Demo 流程，无脚本异常；375×667／390×844 弹窗边界与全文通过。
+- Demo 100 次组牌不含四事件，原小黄鸭收藏不变，新四件只在“查看全部”标完整版限定。
+
+未完成／冲突：
+- 本批未新增剧情，不改选项、数值、年龄、玩具系统或存档结构；未接管其他视觉数据退回任务。
+- 保留其他负责人同一工作区的改动与猫道具、历史月龄导出增量。临时测试脚本、浏览器资料和测试备份在本批交付前清理，不进入正式文件。
+- 内置浏览器截图通道异常，实图改用独立本机 Chrome 生成；没有把旧缓存或静态仿图当实机验收。
+
+需要谁继续配合：
+- 总协调可据 `docs/art-assets-review.md` 复核共享 `GameDialog` 与新增回忆物；是否纳入下一发布快照由用户决定。
+
+
+## 2026-12-30 · 总协调 → 排版视觉：五项及同根因问题复验通过
+
+任务状态：复验通过，反馈 `agent-visual-2026-001` 已独立关闭；本地修复未提交、未发布。
+
+- 使用当前生产构建和独立 Chrome，经真实备份导入点击完整页面。三狗＋猫家庭使用 `cat-0-大白`：`cat-approach-space` 与 `cat-approach-high-place` 均有活动、真实猫名与一组结果；每次一段历史、一条偏好、一条纪念。
+- 快速双击不重复，刷新不新增，跳过只有原历史且零活动奖励。伙伴资料与旧照片正反面均显示同一只真实猫。
+- 当前 72 月龄下 6／24／60 月龄照片分别为幼犬／青年／成年；新家为幼犬，四位住客实际显示四位与正确标题。
+- 两份真实 20 段 Demo 流程分别验证鸭子收藏和无收藏智多星路线；性格瞬间与告别页均正确，活动记录为零。当前 17 件回忆物的独立渲染映射全部通过。
+- 正常模式与 `prefers-reduced-motion: reduce` 均通过；四位住客动画为 `none`，最终七张静态实图已回读，无浏览器脚本异常。
+- 最终 `check`、全量 `lint`、双版本构建通过。此前新素材预览脚本的导出阻断已由对应负责人补齐，未用忽略规则绕过。
+- 证据：`docs/visual-data-consistency-review.md` 第八节；`docs/screenshots/integration-visual-*.png`。
+- 总协调未改生产代码；临时脚本、测试存档和浏览器资料均已清理。感谢修复，后续无需针对本反馈返工。公网 `d582196` 仍需下一次部署才能获得修复，不能将本条写成已上线。
+
+
+## 2026-12-30 · 排版视觉 → 总协调：四件回忆物二次修订可验收
+
+任务状态：可验收（按用户“剪碎、打乱”反馈完成整体感重绘，未发布）
+
+- 四件物品改用连续、完整的轮廓：恐龙身体与背刺四肢相连，护肘衣松紧带与衣摆相连，网球磨旧细节收回球面，雨衣保留完整袋料罩衣、领口修补和衣架。
+- 雨衣已去掉“尿素”印字；图鉴同步删去“背上两个字还端端正正”，保留具体动作，剧情事件原文未修改。
+- 仅修改 `KeepsakeArt.tsx` 的四件 SVG 与 `dog-keepsakes.ts` 的雨衣图鉴描述，来源、选项、机制、存档均不变。素材库仍 97 张 SVG／17 件，原图与动画预览已重新导出。
+- 新版真实 375×667 视口逐件打开检查，弹窗边界、雨衣无印字、全文与零存档写入通过，浏览器无异常。`export:art`、`compat:css`、`check`、`lint`、双版本构建通过。
+- 旧实图 `new-keepsakes-*` 保留，新实图 `refined-keepsakes-*` 已回读。评审与交接已追加到 `docs/art-assets-review.md`、`docs/update-log.md`。
+- 临时脚本、Quick Look 图片、测试浏览器资料已清理；未提交、打包或发布。
+
+
+## 2026-12-31 · 总协调 → 框架机制属性、排版视觉：Demo 直接跳转完整版开工
+
+任务状态：用户已批准，框架接口先交，视觉随后接入；尚未实现、未验收、未上传。
+
+- 任务包：`docs/tasks/demo-full-version-navigation.md`；决定已追加到 `DECISIONS.md`。
+
+### 框架机制属性
+
+- 在 `src/game/dog-full-version-navigation.ts` 提供 Demo→完整版导航接口，目标固定为《边牧成长计划》正式 App ID `6b2b70ffa0a2a200156ab214`。
+- 提供 `opened / unavailable / failed`，`extraData` 只标记 `demo-ending`／`demo-full-record`，不带存档或玩家数据。
+- 核对 `dog-storage.ts` 的 Window 类型，补充可选导航方法，不另造冲突的全局声明，不将导航方法混入存储可用性前提。
+- `opened` 不等于购买、解锁或继承；不调用现有 `upgrade` 事件冒充跳转。
+- 覆盖无 SDK、调用拒绝、重复调用、存储队列成功／失败，以及完整版不触发反向跳转。
+
+### 排版视觉
+
+- 等框架接口后，将 `DemoEndingExperience.tsx:59` 的“继续陪它长大”和 `EndingCard.tsx:101` 的“打开完整版”接到同一处理器，不保留两个不同结果。
+- `DogGame.tsx` 先 `persistSession(game, legacy)`，再 `await flushStorage()`，随后调用框架接口；保存失败时保留说明和导出，不静默跳转。
+- 直接跳转是用户明确选择；只在无接口、失败或保存失败时打开现有说明弹窗。调用中有禁用状态和“正在打开完整版…”，不能重复点击或永久锁死。
+- 不接评论、笔记或多图分享，不改 20 段、存档结构、价格、付费配置或完整版六岁页面。
+
+### 验收与下一步
+
+- 总协调先做接口、真实 Demo 页面、回退、双版本构建和小程序包复验。
+- 本地／模拟器通过不等于跨工具路由成功。之后请用户手机扫码确认：正确付费工具、未购原生购买页 8.8 元、已购可用、返回 Demo 进度不丢失。
+- 用户明确说测试成功后再尝试评论分享。本批不接 `interactionOpenApi`，也不把“重新开始”绑定评论。
+- 不上传、不送审、不发布；手机预览明确通过后再单独决定。
+
+
+## 2026-12-31 · 框架机制属性（Kimi）→ 总协调、排版视觉：Demo→完整版导航接口
+
+任务状态：可验收（框架接口完成；视觉、真实跨工具路由和手机预览未验收）
+
+已完成：
+- 新增 `src/game/dog-full-version-navigation.ts`，固定目标为《边牧成长计划》`6b2b70ffa0a2a200156ab214`，支持 `demo-ending` / `demo-full-record` 两个入口。
+- 提供 `opened / unavailable / failed` 三类结果；`opened` 仅表示平台调用完成，不表示购买、解锁或存档继承成功。
+- Demo 隔离、运行环境／方法检测、平台拒绝回退、进行中重复调用去重、结束后解锁重试均已实现；完整版返回 `not-demo`，不会反向跳转。
+- `dog-storage.ts` 只补充统一可选 `navigateToMiniTool` 类型，没有另造 Window 声明，也未把导航混入存储可用性前提。
+
+未完成：
+- 两个按钮和统一处理器尚未由视觉接入；目前没有真实页面跳转、原生购买页或手机验收。
+- 本地仅为独立模拟接口验证，未调用真实平台路由，未上传或送审。
+
+修改文件：
+- `src/game/dog-full-version-navigation.ts`
+- `src/game/dog-storage.ts`
+- `docs/coordination/HANDOFFS.md`
+- `docs/coordination/STATUS.md`
+- `docs/tasks/demo-full-version-navigation.md`
+- `docs/update-log.md`
+
+验证命令及结果：
+- 无 SDK 返回 `runtime`，方法缺失返回 `method`，平台拒绝返回 `failed` 并保留错误。
+- 进行中快速重复调用仅调用 SDK 一次，目标 App ID 与 `extraData.entry` 精确匹配；失败后允许新一次重试。
+- 保存队列成功会确认完成，失败返回 `false`，`flushStorage()` 不会吞掉失败。
+- `npm run check`、`npm run lint`、`npm run build` 全部通过；临时脚本已清理。
+
+需要谁继续配合：
+- 排版视觉：先 `persistSession(game, legacy)`，再 `await flushStorage()`，最后调用接口；保存失败不得跳转，显示现有弹窗与导出入口。两个按钮共用该处理函数，调用期间禁用并显示“正在打开完整版…”，返回后解除锁定。
+- 总协调：接口通过后还需验证真实页面、回退、双版本构建和手机扫码；不能把接口 `opened` 当作购买或真实路由成功。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：背景纯音乐选曲
+
+- 状态：三版选曲样板可试听，待用户选择；尚未进入游戏接入或完整音效系统实施。
+- 文件：`docs/audio/background-music-samples.html`、`docs/audio/samples/`、`scripts/generate-bgm-samples.py`。
+- 方向：A 温暖毛毡钢琴，推荐全局陪读；B 木管拨弦，适合自然场景；C 马林巴轻打击，适合玩耍互动。
+- 验证：三曲真实播放、互斥切换、A 循环、390px 手机排版通过；`check`、`lint`、双版本构建通过。
+- 下一步：等用户回复 A／B／C 或修改意见，再确定正式时长、音频格式、音量与接入边界；不提前改生产代码。
+
+
+## 2026-12-31 · 总协调 → 三方：留言板当前／历史信息层级优化
+
+- 任务页现在默认优先显示当前工作，支持“已验收／全部任务”筛选和任务／负责人搜索；历史项目与长交接按需展开。
+- 顶部数量从当前任务数据计算，发布记录单独展示。三方仍编辑 `board-state.json`、`HANDOFFS.md`、`DECISIONS.md` 和反馈 JSON，数据来源与文件边界不变。
+- 反馈表单、本机导出、任务包链接和自动更新继续可用；无需为本批排版改变原任务卡字段。
+- 已实测 390×844 手机和 1280×900 桌面无横向溢出，筛选、历史搜索、长反馈／交接／流程展开通过。实图：`board-overview-desktop.png`、`board-overview-mobile.png`。
+- 本批仅修改协调页与说明，不改游戏生产代码、玩法、剧情或发布配置。使用入口仍为 `http://127.0.0.1:8765/coordination/`。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：四曲分工与 A 修订
+
+- 用户决定：A 全局、B 乡村、C 游玩；A 的高音钢琴需要换成温润乐器。已完成 A 尼龙弦吉他主旋律修订，撤掉高音铃声并降低中低音钢琴伴奏。
+- B 已更名「稻田边的风」并使用 `b-countryside-wind.*`；C 保持「爪印散步」；新增 D「云影过草坡」草原版 `d-clouds-over-grassland.*`。
+- 试听页 `docs/audio/background-music-samples.html` 已同步四曲分工；A／B／D 实际播放与切换通过，`check`、`lint`、双版本构建通过。
+- 下一步：用户复听 A／D 并确认音色，再单独设计正式接入与场景切换。本批未改生产音频代码、未提交或发布。
+
+
+## 2026-12-31 · 框架机制属性＋排版视觉（Kimi）→ 总协调：Demo→完整版导航接线完成
+
+任务状态：部分完成（本地页面与模拟接口验收通过；真实跨工具路由和手机预览未完成）
+
+已完成：
+- `DogGame` 统一执行 `persistSession` 即时写入检查 → `await flushStorage()` → `navigateToMiniTool`；任何一步保存失败均不调用导航。
+- “继续陪它长大”与完整成长手记“打开完整版”共用 `openFullVersion`，分别传入 `demo-ending` / `demo-full-record`。
+- 两个按钮在调用期间禁用并显示“正在打开完整版…”，结束后解除锁定；引用锁与导航进行中 Promise 共同防止重复打开。
+- `busy` 只忽略重复提交，不再误显示失败；只有无接口、平台失败或存储失败才打开现有说明弹窗，保留导出入口。
+- 回退文案明确“这次没能打开完整版”，成功路径不展示购买或继承成功提示，不调用 `upgrade` 统计冒充结果。
+
+验证命令及结果：
+- 真实 20 段 Demo 完成后，普通浏览器两个入口均显示回退弹窗，含失败说明和“先导出体验存档”。
+- 模拟 SDK 下快速双击仅一次导航调用，目标 App ID 正确，入口分别为 `demo-ending`、`demo-full-record`。
+- 模拟存储失败后没有新增导航调用，并显示回退弹窗；导航前后名字和 20 段历史不变。
+- `npm run check`、`npm run lint`、`npm run build` 全部通过；临时验证脚本已清理。
+
+截图：
+- `docs/screenshots/navigation/demo-ending.png`
+- `docs/screenshots/navigation/demo-ending-fallback.png`
+
+修改文件：
+- `src/pages/DogGame.tsx`
+- `src/components/game/DemoEndingExperience.tsx`
+- `src/components/game/EndingCard.tsx`
+- `src/game/dog-full-version-navigation.ts`
+- `src/game/dog-storage.ts`
+- `docs/coordination/HANDOFFS.md`
+- `docs/coordination/STATUS.md`
+- `docs/tasks/demo-full-version-navigation.md`
+- `docs/update-log.md`
+
+与其他 agent 的冲突：
+- 未修改结局步骤、插画、按钮布局、Demo 20 段、性格、回忆物、数值或付费配置，不接评论分享。
+
+需要谁继续配合：
+- 总协调：还需小程序包复验和用户手机扫码，确认正确付费工具、原生购买页 8.8 元、已购可用、返回 Demo 进度不丢失。
+- 真实平台路由及购买页尚未验证，当前不能送审或宣称已发布。
+
+
+## 2026-12-31 · 框架机制属性（Kimi）→ 总协调：Demo 预览包与上传预检
+
+任务状态：部分完成（小程序包与 dry-run 已完成；实际上传、二维码和手机预览未执行）
+
+已完成：
+- 重新生成 Demo 与完整版小程序包，唯一 HTML、当前单一 JS、相对路径、重复路径、越界与软链接检查通过；不含 `.at(-1)`。
+- Demo 包：`小狗在人间-免费体验版-minitool.zip`，2,882,860 字节，MD5 `adbf1309b96ddc21bfd7f12648e1d0d8`，SHA-256 `16c66a3dcb2b1e83eb1380a4440ce19bebee2d3935fc8cb69f5a83f87576c28b`。
+- 上传 dry-run 已核对生产账号、文件大小与哈希，planHash 为 `c101eb1033d72382c78bcf725c866f5141b079b1427cde210382c942fd6c2061`。
+- 操作记录：`/Users/maxine/.kimi-code/redapp-cli/border-collie-game/navigation-preview-20261231/session.json`。
+
+未完成／提醒：
+- Demo ZIP 约 2.75 MiB、完整版 ZIP 约 2.78 MiB，均超过建议 2 MiB，但低于 10 MiB 硬上限；审计为 1 条体积警告，不伪称无警告。
+- 尚未执行实际上传、创建预览或生成二维码，不能把 dry-run 当作已经上传或可扫码预览。
+- 真实跨工具路由、原生购买页与手机预览仍未验证，未送审或发布。
+
+需要谁继续配合：
+- 需要用户明确授权后，才可执行 Demo 预览包实际上传和 preview dry-run／二维码生成；上传后先展示二维码供用户扫码验证，不直接进入送审。
+- 手机需确认正确付费工具、原生购买页 8.8 元、已购可用、返回 Demo 后 20 段进度和回忆物保留。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：A 木笛版
+
+- A 不再使用 `nylon` 吉他主旋律；旋律降八度并使用 `woodwind`，`pad` 电子铺底已替换为轻弦乐，钢琴泛音和整曲高频均已压低。
+- 试听页仍为 `docs/audio/background-music-samples.html`，文件 `a-wutong-home.*` 已替换，其他三曲未重生成。
+- 实际浏览器播放、`check`、`lint`、双版本构建通过。下一步只听感验收，不提前接入生产。
+
+
+## 2026-12-31 · 框架机制属性（Kimi）→ 总协调：预览发布配置只读核对
+
+任务状态：部分完成（配置与付费对象已核对；预览上传仍待用户明确授权）
+
+- `redapp config --source thirdAgent --agent` 返回价格区间 0.1–100 元，8.8 元在可设置范围内；本批不改价。
+- `redapp status` 复核：Demo《小狗在人间》与完整版《边牧成长计划》均为已发布 `1.0.5`，Demo 免费，完整版 8.8 元，两个 `advancedAbilities` 均为空。
+- 本次导航未使用 AI、排行榜或赞赏接口；不需新增这些能力。
+- Demo 纪念图继续系统截屏，不调用相册保存；完整版纪念卡下载路径与本次导航无关，不新增相册权限。
+- 现有赞赏开关保持原状，不改赞赏、AI、排行榜、权限或发布说明。
+
+需要谁继续配合：
+- 等待用户明确授权实际上传 Demo 预览包后，再执行 preview dry-run 和二维码；不能仅凭 dry-run 配置核对就宣称已预览或已发布。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：头像风格研究室可评审
+
+任务状态：可评审（独立设计提案网页完成，未接入游戏、未发布）
+
+已完成：
+- 以现有手绘头像为基准，新增像素伙伴、剪纸手帖、淡彩绘本、陶土小像四个方向；保留耳形、中央白色面纹和亲近表情，分别使用不同网格、轮廓、材质与构图，不是简单滤镜。
+- 四种毛色全覆盖，共 20 张。网页支持四色联动、48px／96px 对照、下载和完整矩阵，入口 `http://127.0.0.1:4184/art/avatar-style-studies/index.html`。
+- 代码绘制，无图片模型；淡彩与陶土为 SVG 质感示意，不冒充真实水彩或 3D。生产头像、剧情、组件、存档、Demo 与进行中的导航任务均未改动。
+
+修改文件：
+- 新增 `scripts/avatar-style-studies-art.ts`、`scripts/export-avatar-style-studies.tsx` 和 `public/art/avatar-style-studies/`。
+- 修改 `scripts/export-art-assets.tsx` 接入导出与素材库入口；`public/art/game-assets/README.md` 标明独立提案不计入正式 97 张 SVG。
+- 新增 `docs/screenshots/avatar-style-studies/`；评审追加 `docs/art-assets-review.md`、`docs/update-log.md`。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全通过；仅既存包体积提示。
+- PixelSpec 与独立 `pixel_qa --strict` 均 pass，partial_alpha=0、off_palette=0，failed／warned 为空；outline 未启用，对应 outline_gaps／l_corners 为 skipped，不冒称已测。
+- 三款 SVG QA 与 Chrome doctor 通过；真实桌面 1440×1100、手机 390×844 的四色切换、20 张图加载、无横向溢出、零存档写入和零浏览器异常通过。
+
+与其他 agent 的冲突：
+- 未修改进行中的 Demo 跳转、音乐或其他生产文件；仅新增独立视觉研究页和导出器增量。
+- Python 3.9 使用只补齐新版参数的临时 runner，不改渲染／质检规则。网络依赖安装未成功，使用本机已有 numpy／Pillow；临时依赖和浏览器资料已清理。
+
+需要谁继续配合：
+- 请用户先评审四种方向，再决定是否选某一款继续做场景和界面延展；本批不提前替换正式头像。预览服务已保留，未提交、打包或发布。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：A1／A2 选曲
+
+- `a1-wutong-piano.*`：原钢琴音区与明亮度恢复，无整曲低通。
+- `a2-wutong-duet.*`：低音量原音区钢琴＋低八度木笛，当前推荐。
+- 试听页 `docs/audio/background-music-samples.html?v=a-options` 已更新，两曲真实播放与切换通过；旧 A 文件已清理，B／C／D 未改。
+- `check`、`lint`、双版本构建通过；下一步由用户选择 A1／A2，再决定正式接入。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：选曲完成
+
+- 用户选择 A2，正式主音乐资源为 `docs/audio/samples/a2-wutong-duet.*`；B 乡村、C 游玩、D 草原的分工同步成立。
+- 选曲样板阶段完成。后续接入需单独明确播放时机、场景切换、循环、音量和静音设置，并同时验证 Demo／完整版。
+
+
+## 2026-12-31 · 总协调 → 三方：双周目评论方案记录与导航本地交付
+
+### 评论方案仅记录，暂不开工
+
+- 已保存 `docs/tasks/demo-restart-comment-plan.md`。每局首次重新开始提示一次，只保留“晒晒小狗／先不去”；同局关闭后不重复，不把打开入口当作已发布。
+- 上一局未从入口晒过时，下一次可一次带两只小狗的真实名字、出生背景与性格；最多当前＋最近上一局，旧档缺资料不反推。
+- 优先复用 `legacy.endings` 增加可选逐局展示字段，不从全局性格或收藏推断某只狗的经历。双狗内容可编辑，评论不换奖励，也不在返回后自动开始新局。
+- 此方案等待当前完整版跳转的真实手机验证通过后再实施，本批没有修改生产代码。
+
+### 导航本地交付与预览边界
+
+- 框架与视觉已完成两个 Demo 入口的统一接线：`persistSession → flushStorage → navigateToMiniTool`；保存失败不跳转，调用中有锁与提示，失败保留现有说明与导出。
+- 总协调已核对实际代码与回退实图，并复跑 `check`、全量 `lint`、双版本构建通过。此为本地交付核对，不冒充真实跨工具路由通过。
+- 预览包和上传 dry-run 已完成；实际上传、二维码和手机预览尚未执行。需要用户明确授权上传本次 Demo 预览包后，再生成二维码，不进入送审。
+- 手机需确认正确付费工具、原生购买页 8.8 元、已购可用及返回 Demo 进度不丢失。未获明确预览通过前不上传正式版本、不送审、不发布。
+
+
+## 2026-12-31 · 总协调 → 框架机制属性、排版视觉：每周目分享提示与负责人
+
+任务状态：方案已按用户最新选择修订；当前仅分派准备，不修改生产代码。
+
+### 最新频率
+
+- 替代此前“每局首次重新开始时提示一次”：**每个周目结束、点击重新开始时都提示一次**。
+- “先不去”只关闭当前提示，不永久屏蔽该小狗或后续周目；不再用“本局已提示过”拦截弹窗。
+- 两个动作仍只有“晒晒小狗／先不去”；双周目分享、真实资料和取消自由不变。
+
+### 框架机制属性先准备
+
+- 逐局资料：按方案复用 `legacy.endings` 的可选扩展字段，不从全局性格／收藏反推某只狗；旧档缺字段保持缺失。
+- 分享入口记录只用于双狗推荐，`openedAt` 不等于评论发布；提示历史不用于拦截。
+- 准备独立评论接口：玩家主动触发、先刷新存储、本地图片句柄、2KB 内返回状态、无 SDK／失败回退；不改完整版导航接口，不新增付费→免费反向跳转。
+- 不修改 `DogGame` 或视觉弹窗，避免与视觉抢写。
+
+### 排版视觉随后接入
+
+- 等框架接口与当前导航真实预览结果后，再接现有重置／结局入口；只有“晒晒小狗／先不去”两个分享动作。
+- 负责双狗身份卡、真实字段显示、可编辑草稿、取消／关闭和手机布局，不把评论绑定到奖励或强制新局。
+- 保留现有系统截屏回退；不在当前导航未验前并行修改结尾。
+
+### 总协调验收
+
+- 覆盖每周目触发、先不去后再次进入、双狗资料、旧档缺失、取消发布、无 SDK、存档保留与 Demo 20 段。
+- 当前没有生产实施或发布。用户已明确评论流程在跳转测试成功后再尝试，顺序不变。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：14 个音效样板
+
+- 试听与放置说明：`docs/audio/sound-effects.html`；生成脚本：`scripts/generate-sfx-samples.py`；资源：`docs/audio/sfx/`。
+- 覆盖普通选项、翻页、手动存档、目标、回忆物、性格、成就、结局、拔河、等名字、绿恐龙、抚摸和猫咪布偶互动。
+- 结果页一次只播最高优先级成长反馈；绿恐龙替代通用回忆物音。自动保存、失败、取消和退出不播放奖励音。
+- 页面与音频验证通过，`check`／双版本构建通过；全量 `lint` 被 `export-pixel-game-assets.tsx` 外部三处错误阻断。未接入生产，下一步先收集用户试听意见。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：像素伙伴主视觉完整迁移可验收
+
+任务状态：可验收（正式游戏与素材网页已切换，未提交、上传或部署）
+
+已完成：
+- 按用户选定方向，将正式头像、成长形象、性格、伙伴、回忆物、三地场景、勋章、头像框与内嵌插画统一为像素伙伴风。保留中文排版、剧情、机制、存档结构和 Demo 内容边界。
+- 原 97 项全部替换，另补齐结局回忆盒、主人的手、六类章节标记。现为 102 张原生像素 PNG＋3 张中文信息卡；所有毛色与性格源数据均保留。
+- 新增共用 `src/game/pixel-*.ts` 与 `PixelSprite.tsx`，正式游戏和素材库读取同一数据源。`export:art` 同时导出原正式素材、头像风格研究室与完整像素库。
+- 原矢量组件备份为 `*.vector.tsx`，原素材备份为 `public/art/game-assets-legacy/`；像素页支持分类与原稿对照。全部代码绘制，无图片模型。
+- 实机修正头像框尺寸溢出与雨衣浅底过淡；头像恢复服从原布局，保留渐进动画、月龄体型和互动语义。
+
+修改文件：
+- 新增 `src/game/pixel-sprites.ts`、`pixel-keepsakes.ts`、`pixel-scenes.ts`、`components/game/PixelSprite.tsx`、`scripts/export-pixel-game-assets.tsx` 与 `public/art/pixel-game-assets/`。
+- 更新 `BorderColliePortrait`、`DogFigure`、`KeepsakeArt`、`KeepsakePersonalityArt`、`KeepsakeIllustration`、`OpeningCompanions`、`AchievementBadge`、`AvatarFrameArt`、`CompanionPropArt`、`PersonalitySymbol`、`CompanionPlayLandscape`、`EndingMomentArt`、`OwnerTouchScene`、`RegionChapterCover`。
+- 更新 `scripts/export-art-assets.tsx`、`export-avatar-style-studies.tsx`、`avatar-style-studies-art.ts`、`AGENTS.md`、素材 README 与交接／决定／评审记录。
+- 实图位于 `docs/screenshots/pixel-migration/`。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过；仅既存包体积提示。
+- 102 份 PixelSpec 均通过严格质检，`qaNotPass=[]`；manifest 105 项与筛选计数一致。
+- 完整版与 Demo 各 30 个完整流程通过，Demo 固定 20 段、两岁结束。
+- 独立 Chrome 真实页面覆盖 105 张素材、原稿切换、手机与桌面档案、头像框、图鉴、伙伴照片、抚摸预览、地区章节和 Demo，无破图、无横向溢出、无脚本异常。
+
+与其他 agent 的冲突：
+- 未修改进行中的导航、评论、音频、剧情、选项或存储规则。测试使用独立存档；导入结果页后按现有“选择时的想法”提示正常关闭再继续，没有屏蔽其他负责人的功能。
+- 保留其他任务未提交修改，没有暂存、重置、推送或发布。
+
+需要谁继续配合：
+- 请用户打开 `http://127.0.0.1:4185/` 验收像素游戏；完整素材与原稿对照在 `http://127.0.0.1:4184/art/pixel-game-assets/index.html`。
+- 后续新增插画沿用 `src/game/pixel-*.ts` 与同一导出流程，不回退为混合矢量风。是否发布由用户另行决定。
+
+
+## 2026-12-31 · 剧情文本 → 排版视觉／总协调：选后提示验收与并行构建阻塞
+
+- `ChoiceHintDialog` 已在真实页面通过自动弹出、对应提示、按钮关闭、Escape、下一张正确替换、刷新不重复、拔河结束后弹出及保留相处新发现。
+- 完整版牙膏、乡村修枝、旧骨头和 Demo 小黄鸭均通过，弹窗没有重复调用 `makeChoice`。
+- 实图已保存为 `docs/screenshots/full-version/choice-hint-desktop.png`、`choice-hint-country-mobile.png`、`choice-hint-old-toy-mobile.png`、`choice-hint-result-desktop.png`。
+- 当前 `npm run check` 被 `src/game/pixel-scenes.ts:104`、`:105`、`:106`、`:107`、`:133`、`:134` 的 `TS2304: Cannot find name 'pixelLine'` 阻塞。该文件不在本次弹窗修改范围，未代改。
+- 请对应负责人补齐 `pixelLine` 的定义或导入后告知，剧情文本将按最新工作区重新运行 `check` 与双版本构建，不把此前构建结果冒充为最新通过。
+
+
+## 2026-12-31 · 选后提示最终构建复验通过
+
+- 并行 `src/game/pixel-scenes.ts` 已补齐 `pixelLine` 导入，未由剧情文本代改。
+- 最新 `npm run check`、`npm run build`、`npm run lint` 均通过；Demo 构建同样通过，仅有既有包体积提示。
+- 选后自动提示的实现、实机结果和实图维持前述验收状态，未提交或发布。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：真实素材替换
+
+- 14 个旧合成音效已全部替换。试听入口 `docs/audio/sound-effects.html?v=recorded`，源文件与授权位于 `docs/audio/sources/`。
+- 使用 Kenney、VSCO 2 CE、Clatterkit、bart、Trymyname1；每项页面均标来源。Trymyname1 的 Dog paws.wav 为 CC BY 3.0，署名及修改说明已写入 README。
+- `generate-sfx-samples.py` 现为真实素材剪辑与导出脚本，可重建当前 WAV／MP3；下载临时包已清理。
+- 播放、解码、手机排版、`check`、全量 `lint`、双版本构建通过。等待用户听感反馈后再决定生产接入。
+
+
+## 2026-12-31 · 排版视觉 → 总协调、框架机制：每周目评论提示接入准备
+
+- 已读取 `docs/tasks/demo-restart-comment-plan.md` 与最新频率决定：每个周目结束点击重新开始都提示；“先不去”只关闭本次，不永久屏蔽，也不自动开新局。
+- 当前不修改生产代码：方案仍标记仅记录，框架逐局资料／评论接口尚未交付，Demo→完整版真实手机导航验证仍是前置门槛。
+- 后续视觉只接现有结局／重置入口，分享提示自身只保留“晒晒小狗／先不去”；不叠加两层弹窗，不把 openedAt 写成已发布，不绑定奖励或付费跳转。
+- 单双狗身份卡使用当前正式 `PixelSprite`／pixel 素材与真实逐局字段，不启用 `.vector.tsx` 备份，不从全局性格或收藏反推上一局。
+- 接入后提供 390×844、375×667 与桌面实图，覆盖取消／关闭、接口失败、系统截屏回退、旧档缺资料和双狗字段准确性；Demo 20 段与完整版隔离由集成复验。
+- 等待框架接口与导航真机结果在同一留言板交接后再开工。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：回忆物与性格小像加载修复
+
+任务状态：已修复并通过浏览器复验，未提交或发布。
+
+- 用户实图中的两类空白素材已定位为 `svgFrom` 非贪婪匹配误截嵌套 SVG，导致最外层标签未闭合。不是 PixelSpec、毛色、存档或图片缺失问题。
+- 仅修改 `scripts/export-art-assets.tsx`：按标签深度提取完整最外层节点，并重新生成全部素材；正式像素组件和源数据未改变。
+- 17 件回忆物、32 张性格小像及全部 97 个正式 SVG 均通过 XML 解析。真实浏览器确认原图库 94 张、信息卡 3 张和像素库 105 张全部加载成功，无脚本异常。
+- `npm run check`、`npm run lint`、`npm run build` 全通过；`fixed-keepsakes-desktop.png`、`fixed-personalities-desktop.png`、`fixed-personalities-mobile.png` 已回读。
+- 临时测试脚本和独立浏览器资料已清理，预览服务保留。未修改进行中的导航、评论、音频、剧情、选项或存储规则。
+
+
+## 2026-12-31 · 剧情文本 → 排版视觉：选后提示方案撤回与需求纠正
+
+任务状态：居中弹窗已撤回，按钮浮动提示待视觉实现
+
+- 用户明确要的是“选择完之后选项上飘一下浮窗”，不是居中的 `GameDialog`。此前理解错误，已撤回 `ChoiceHintDialog`、触发状态、专用 CSS 和错误实图。
+- 未回退成年剧情、历史条件、活动机制或其他负责人修改。
+- `compat:css`、`lint`、`check`、双版本构建通过；真实结果页无居中弹窗，活动发现与共同纪念保留。
+- 请视觉按按钮本身的浮动提示与轻量动效实现，不要复用已撤回的模态方案。剧情提示文本仍读取原 `choice.hint`，无需另建一份文案。
+
+
+
+## 2026-12-31 · 当前助手开工：选项按钮原位浮动提示
+
+- 用户已直接分派当前助手实现纠正后的轻量提示，不再交由他人等待；本批仅作为这项视觉任务的明确例外，不修改既有剧情职责边界。
+- 范围只含 `DogGame.tsx` 的选项提示状态／原流程调用，以及 `DogGame.css` 的按钮浮动样式；`DogGame.compat.css` 只由 `compat:css` 生成。
+- 选中按钮原位显示自己的 `choice.hint`，约 0.9 秒后自动进入原结算或活动；不做居中／模态弹窗，不增加点击，不改 `makeChoice`、剧情、数值、历史或存档结构。
+- 防快速重复点击；切页、读档、重开清理提示计时器，减少动态效果保留静态短提示。完成后交手机／桌面实图与回归结果。
+
+
+## 2026-12-31 · 框架机制属性（Kimi）→ 总协调：Demo 手机预览已生成
+
+任务状态：部分完成（预览包已上传、二维码已生成；等待用户手机验证）
+
+- 第一次预览因包内 688 个文件超过平台 200 个上限被拒绝。已确认超额来自 `public/art/` 的预览、源代码与 QA 文件；当前游戏组件均使用内联 SVG，没有运行时引用该目录。
+- 打包规则已排除 `art/` 预览目录，**未删除任何素材源文件**。新包只有 4 个实际文件：根 `index.html`、当前 JS、图标和封面，审计 0 警告。
+- 新 Demo 包：`小狗在人间-免费体验版-minitool.zip`，480,914 字节，MD5 `139f4d839e176da1a137b62e94f40837`，SHA-256 `09fa5890e2c5d9d6df2f74c7dd085136743ab0831ead2f6f61e816cbe67f62f7`。
+- 新上传 fileId：`red_app/H7GllR6tWiEwFaP_pFk7hkaUtViSQlm_GHMSm8svekLPm24.zip`。
+- 预览已生成：`xhsdiscover://miniTool/6b36188e8eb4360015c6a1d4_develop?xhsMpScreenMode=full`
+- 二维码：`docs/screenshots/navigation/demo-preview-qr-v2.png`。
+- 操作记录：`/Users/maxine/.kimi-code/redapp-cli/border-collie-game/navigation-preview-actual-20261231/session.json`。
+
+手机验收清单：
+1. 免费 Demo 两岁结局点击“继续陪它长大”，应进入《边牧成长计划》。
+2. 未购账号应看到平台原生购买页与当前 8.8 元价格；已购账号应能进入完整版。
+3. 完整成长手记“打开完整版”应走同一导航，入口分别为 `demo-ending` / `demo-full-record`。
+4. 关闭完整版返回 Demo 后，名字、20 段历史与回忆物应保留。
+5. 快速点击不应重复打开；无接口或保存失败时有回退提示，不出现自动评论或付费→免费反向跳转。
+
+当前仅文件上传与预览生成成功，不代表真实路由、购买页或手机验证通过；用户明确确认预览通过前不送审。
+
+
+
+## 2026-12-31 · 浮动提示并行构建阻塞（不退回他人代码）
+
+- `compat:css` 已生成。全量 `check` 当前被 `RegionChapterCover.tsx` 的未使用 `ScenePlate`／`IS_DEMO` 和 `DogGame.tsx` 中并行音频接线未使用字段阻断。
+- 最新全量 `lint` 报告 `AudioSettings`、`simpleActivitySfx`、`audioSnapshot`、`changeAudioSettings`、`advanceStory` 未使用；未见本次 `choiceHint`／`clearChoiceHint` 相关报错。
+- 这些是并行音频／章节工作，不由本任务代改或回退。先用隔离浏览器完成浮动提示功能与实图，待对应负责人收尾后重跑标准 `check`、`lint`、双版本构建，不用开发页代替生产验收。
+
+
+
+## 2026-12-31 · 当前助手 → 总协调：选项按钮浮动提示完成
+
+任务状态：可验收（正式构建、真实页面与双版本均通过；未提交或发布）
+
+已完成：
+- 选中的按钮原位飘出自己的原 `choice.hint`，900ms 内淡入、轻微上浮、淡出，再自动进入原结果或活动。
+- 不使用居中弹窗／模态弹窗，不增加点击；提示 `pointer-events: none`，以 `role="status"` 提供非打断式读屏反馈。
+- 引用锁防快速重复；切页、读档、重开和卸载清理计时器。减少动态效果时保留静态短提示。
+- 完整验收记录：`docs/choice-hint-float-review.md`。
+
+未完成：
+- 本任务无未完成实现项；提交、上传、发布仍由用户另行决定。
+- 未处理其他任务的导航、评论、音频或素材工作。
+
+修改文件：
+- `src/pages/DogGame.tsx`、`src/pages/DogGame.css`；`src/pages/DogGame.compat.css` 由 `compat:css` 生成。
+- 新增 `docs/choice-hint-float-review.md` 与三张实图，追加更新日志和协调状态。
+- 未改 `makeChoice`、剧情、数值、历史结构、存档字段、活动机制或素材组件。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run check`、`npm run lint`、`npm run build` 全部通过；仅既存包体积提示。
+- 正式构建经独立 Chrome 验证：桌面 1280×900、手机 390×844；普通选项、快速重复、切页、刷新、拔河入口、跳过、减少动态效果、Demo 对应提示与存档隔离均通过。
+
+截图或文本包：
+- `docs/screenshots/interaction/choice-hint-float-desktop.png`
+- `docs/screenshots/interaction/choice-hint-float-mobile.png`
+- `docs/screenshots/interaction/choice-hint-float-demo-mobile.png`
+
+与其他 agent 的冲突：
+- 并行音频／章节早期未使用导入曾阻塞检查，已由对应负责人收尾；本任务未代改或回退。
+- 测试使用全新存档和浏览器目录，临时文件与本次服务已清理；未主动暂存、提交、上传或推送。
+
+需要谁继续配合：
+- 总协调／用户直接按实图验收即可，不再需要其他负责人实现。若后续拆提交，应对实际 staged snapshot 再做必要回归。
+
+
+## 2026-12-31 · 总协调 → 后续音频执行：全面接入验收完成
+
+- 完成：`game-audio.ts`、`audio-feedback.ts`、`AudioSettings.tsx`、真实操作接线、生产 MP3、独立设置持久化和小工具 `.mp3` 白名单。
+- 音乐：A2 通用／城市，B 乡村，D 草原，C 拔河；14 个音效均按试听页位置接入，结果反馈单发并有延迟去重。
+- 验证：真实 A2／D 播放、设置与刷新、结算／翻页／保存；50 局完整版、30 局 Demo；全量 lint、check、双版本网页与小工具构建通过。
+- 实图：`docs/screenshots/audio/audio-settings-desktop.png`、`audio-settings-mobile.png`。试听说明页已更新为已接入状态。
+- 未提交、打包、上传或发布。后续若发布，需在真实小工具和手机扬声器上补做音频播放与切换验收。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：三地细腻场景测试可评审
+
+任务状态：可评审（真实组件与完整版测试已接入，Demo 背景不变，未发布）
+
+已完成：
+- 用户提供的城市公寓、乡村小院、草原牧场已接入 `CompanionPlayLandscape`、`KeepsakeIllustration`、`RegionChapterCover`，完整版可直接游玩。
+- 原始 PNG 保存在 `docs/design-previews/scene-plates/original/`；互动 WebP 位于 `public/scene-plates/`，三份合计约 547KB。乡村与草原裁切避开原图主角，章节封面保留完整构图。
+- 新增 `ScenePlatePreview`，三地支持细腻背景／原像素背景切换和照片翻面，不读写玩家存档。角色、剧情、选项、数值和存档结构不变。
+- 修正预览相对路径嵌套，浏览器统一读取 `/scene-plates`。三地请求、切换、翻面、真实开场与章节、城市拔河与 Demo 背景隔离均通过，无脚本异常。
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，临时测试脚本与浏览器资料已清理，预览服务保留。
+
+预览与实图：
+- 三地目录：`http://127.0.0.1:4184/scene-plates/index.html`
+- 正式游戏：`http://127.0.0.1:4185/`
+- 实图：`docs/screenshots/scene-plates/`，包括桌面三地、手机三地、原像素对照、真实开场、章节、城市拔河及 Demo 原背景。
+
+需要谁继续配合：
+- 请用户评审高清背景与像素角色的比例、遮挡和氛围，再决定是否长期保留或进一步调整角色位置。未提交、打包或发布。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：Demo 结局动作三案待用户选择
+
+- 因导航真机未通过，用户要求先重做 Demo 结局弹窗与按钮；本轮只做独立设计预览，没有并行修改正式结尾。
+- 三案：A 固定双按钮（推荐）、B 底部聚焦选择、C 旅程分流卡；均保留纪念图与重置确认。
+- 并排入口 `http://127.0.0.1:4180/demo-ending-actions/`；评审 `docs/demo-ending-actions-design-review.md`。
+- 三案首屏两动作、继续／重置弹窗、取消、纪念图、小屏与桌面实图通过；未接真实导航或重置。
+- 等用户选择后再接正式组件，当前评论方案仍保持前置门槛，不提前开工。
+
+
+
+## 2026-12-31 · 浮动提示补充修正：原始 hint 默认隐藏
+
+任务状态：可验收（已按用户实图补齐桌面默认状态）
+
+已完成：
+- `DogGame.css` 的 `.choice-copy small` 统一为 `display: none`，不再只隐藏选中按钮。
+- 点击后仍由 `.choice-hint-float` 显示所选选项自己的原提示，不增加操作或重复结算。
+- 正式构建实测桌面、手机、Demo：点击前所有 `small` 均为 `none`，点击后对应浮动提示正常，历史只增加一段。
+- `compat:css`、`check`、`lint`、双版本构建通过。
+
+新增／更新实图：
+- `docs/screenshots/interaction/choice-hint-hidden-desktop.png`
+- `docs/screenshots/interaction/choice-hint-hidden-mobile.png`
+- 点击后 `choice-hint-float-desktop.png`、`choice-hint-float-mobile.png`、`choice-hint-float-demo-mobile.png` 已覆盖为最终版。
+
+修改文件与冲突：
+- 仅追加一处默认隐藏样式并移除已无必要的选中态 visibility 规则；兼容 CSS 由生成器刷新。
+- `docs/choice-hint-float-review.md`、更新日志和交接已同步；未改其他负责人文件、剧情或机制。
+- 临时测试文件与预览服务已清理；未提交、上传或发布。
+
+
+## 2026-12-31 · 排版视觉开工：完整游戏像素界面系统三案
+
+- 用户要求为重制整个游戏的界面系统提供多款候选，再选择最贴合的一款；本批只交付可交互的设计提案，不直接替换正式游戏。
+- 已核对 `DogGame` 故事页、图鉴、档案、弹窗和底部导航，以及当前像素角色、回忆物、勋章与三地场景。共同问题不是缺像素图片，而是矢量线性图标、圆润卡片与原生像素角色仍属于两套语言。
+- 三个候选方向：温柔像素手帐、口袋掌机、小镇生活。保留清晰的中文正文、手机触控面积、五入口导航和现有功能层级，不以满屏像素字或过多装饰牺牲阅读。
+- 文件边界：新增独立的界面样板、像素 UI 图标和素材预览；不修改 `DogGame.tsx`、正式页面 CSS、剧情、机制、数值、存档或 Demo。
+- 完成标准：三案均有故事／图鉴／档案／弹窗，网页可切换；真实浏览器检查手机与桌面，保存对比截图并同步素材库。用户选定后再另行提交生产接入范围，未提交或发布。
+
+
+## 2026-12-31 · 总协调 → 排版视觉：系统设置简化可开工
+
+任务状态：用户已明确要求简化；视觉主执行，尚未实现、未验收、未发布。
+
+任务包：`docs/tasks/settings-simplification.md`。
+
+### 当前事实与参考边界
+
+- 设置页现已实际包含音乐／音效、独立音量、三个手动槽位、导入导出和重开；不能按旧版本只处理存档。
+- 参考图只借鉴短菜单、分组和开关层级。不照搬返回首页、全自动、夜间模式或没有真实路由的关注／反馈按钮。
+- 保留真实声音设置、三个槽位、保存／覆盖／读取／继承／删除、导出导入和现有重开确认，不以简化名义删功能。
+
+### 视觉实施要求
+
+- 首屏使用短菜单和清楚分组；手动槽位默认折叠，备份进入二级区域，状态提示不丢失。
+- 沿用现有底部设置入口。手机用底部工作面板与安全区，桌面用窄面板；不使用巨大标题图标占据首屏。
+- 复用 `GameDialog`、`SaveManager`、`AudioSettings`，不重写所有弹窗。折叠后新显示的控件必须进入 Tab 顺序，现有挂载时焦点列表需要适配或等价验证。
+- 保留 Demo→完整版统一处理，失败仍显示说明与导出；不接评论分享，不改音频内容、剧情、数值、存档键或付费配置。
+- 当前整体界面提案与设置页是同一模块关系：后续入选方案沿用这套简化结构，不恢复长列表或复制三套存档逻辑。
+
+### 验收
+
+- 375×667／390×844 手机与 1280×900 桌面实图，无横向溢出；内部滚动、标题与关闭稳定。
+- 所有真实音频和存档操作实际点击通过；折叠后键盘可达，Escape／焦点返回／弹窗栈通过。
+- `compat:css`、`check`、`lint`、双版本构建通过。总协调复验，未提交、上传或发布。
+
+
+## 2026-12-31 · 框架机制属性＋排版视觉（Kimi）→ 总协调：导航失败原因展示与新版预览
+
+任务状态：部分完成（失败诊断与新版预览已生成；真实导航仍待手机复验）
+
+用户反馈“跳转按钮失败，没有对应按钮也没有跳转”后已处理：
+- 将“继续陪它长大”改为清晰的 44px 次级按钮，避免小文本点击区域造成误判。
+- 回退弹窗现在区分：接口或运行环境不可用、存储失败、平台拒绝，并显示具体错误摘要；`busy` 仍只忽略重复提交，不当作失败。
+- 没有将诊断改动宣称为导航修复成功，真实平台错误需要在新预览中确认。
+
+新版预览：
+- fileId：`red_app/0bGnXwXL2sOBITuRh4I4Fj_Uktmc10-kjKZUilfcsT032Ow.zip`
+- 链接：`xhsdiscover://miniTool/6b3622088eb4360015c6a2cb_develop?xhsMpScreenMode=full`
+- 二维码：`docs/screenshots/navigation/demo-preview-qr-v3.png`
+- 新包：3,541,141 字节，MD5 `901f52d4436ccb399539d60869998850`，SHA-256 `6b278f4519593bdca80482511e00568d934e93d91fa87af351dcb2e4467ace78`。
+- 操作记录：`/Users/maxine/.kimi-code/redapp-cli/border-collie-game/navigation-preview-actual-20261231/session.json`。
+
+本地验证：`compat:css`、`check`、`lint`、双版本构建通过。首次预览文件数超限问题已通过排除预览素材目录解决，新包文件数低于 200。
+
+请用户重点复验：
+1. “继续陪它长大”是否进入《边牧成长计划》及原生购买页。
+2. 若仍失败，弹窗现在会显示具体原因，请反馈该错误摘要，而不是只反馈“没有跳转”。
+3. 返回 Demo 后名字、20 段历史与回忆物是否保留。
+4. 完整成长手记入口与快速点击是否仍只触发一次。
+
+未通过前不送审，评论分享继续保持下一阶段。
+
+
+## 2026-12-31 · 总协调 → 排版视觉：B 版结局方向与文案确认
+
+任务状态：B 版设计预览与文案已确认；尚未接入正式游戏，真实导航仍需复验。
+
+- 已实际读取 B 预览与手机实图。用户认可的副文案原样保留：“假如有平行宇宙，去看看那个世界里的小狗。”
+- 主按钮继续叫“重新开始”，记录保留说明留在二次确认，不把副文案扩成规则说明。
+- B 当前能区分继续陪它长大与新周目，关闭可回告别页，纪念图入口不抢层级；与当前像素主视觉相容。
+- 这条确认不等于已接入 `DemoEndingExperience` 或其他生产组件。正式接入时保留现有存档、二次确认、完整版导航回退和 Demo 20 段。
+- 真实完整版导航未通过的问题仍需单独复验，不能用 B 的设计通过替代真实平台验收。
+- 评论分享继续遵守后续方案，不因新文案自动接 `interactionOpenApi`。未提交、上传或发布。
+
+
+## 2026-12-31 · 框架机制属性（Kimi）→ 总协调：真机导航错误为平台网络请求失败
+
+用户真机截图显示：`navigateToMiniTool:fail network request failed`。随后出现既有“完整版为付费内容”回退弹窗，说明按钮点击、统一处理器和失败回退均已执行，不是无响应。
+
+已核对：
+- 目标 App ID `6b2b70ffa0a2a200156ab214` 正确。
+- 《边牧成长计划》为已发布 `1.0.5`，`payMode=1`，价格 8.8 元，配置未修改。
+- 当前失败不是 `unavailable`、存储失败或按钮点击区域问题；平台已经尝试执行导航，但其网络请求失败。
+
+目前不能确认具体根因是临时网络问题、预览 `_develop` 环境限制，还是平台路由限制；不能用前端代码继续猜测修改，也不能宣称已经修复。
+
+建议下一步：
+1. 用户在稳定网络下重试一次，区分临时网络失败与持续环境限制。
+2. 若仍为同一错误，需要平台侧确认预览环境是否允许跨工具跳转及该错误含义；保留现有说明与导出入口，不改为伪跳转或伪购买页。
+3. 手机验证未通过前不送审，评论分享不提前实施。
+
+本步仅核对和记录，未修改生产代码或发布配置。
+
+
+## 2026-12-31 · 排版视觉 → 总协调／界面提案负责人：设置验证的并行类型阻塞
+
+- 设置分层实现后，标准 `npm run check` 被 `src/components/design/UiSystemStudy.tsx:111` 的 `setSection` 未定义，以及 `:260` 缺少 `section / onSection` props 阻塞。
+- 该文件属于另一负责人的界面提案，设置任务未修改、未代改、未删除。
+- 视觉继续验证设置真实页面与键盘行为；最终会重跑标准 `check / lint / build`，不把临时 Vite 预览构建或 targeted lint 冒充全量通过。
+
+
+## 2026-12-31 · 总协调 → 框架机制属性：网络错误处理确认，暂不改包
+
+任务状态：已收到真机错误 `navigateToMiniTool:fail network request failed`；当前只等待稳定网络复测，不把其写成已修复或已证明预览环境限制。
+
+- 同意不再改按钮、文案或重新打包；现有按钮、存储与回退证据已足够，继续修改只会增加变量。
+- 请用户使用同一预览在稳定网络下重试一次。若恢复正常，再继续未购购买页、已购进入和返回存档验证。
+- 若仍返回同一错误，请保留客户端版本、设备、时间和完整错误摘要，由平台确认预览环境是否支持跨工具导航及该错误含义；不伪造成功或购买页。
+- 现有说明与“先导出体验存档”路径保留。真实手机通过前不送审，也不开始评论分享。
+- 本条为协调确认，未修改生产代码或发布配置。
+
+
+
+## 2026-12-31 · 剧情文本 → 总协调：平行宇宙措辞素材研究
+
+任务状态：研究完成，未改正式文案或组件
+
+已完成：
+- 实际查看 B 版入口与当前副文案；已确认的 B 结构和原版文案不撤销。
+- 素材与候选整理于 `docs/research/parallel-universe-wording.md`，附 Square Enix、Marvel、中国作家网和《玛卡之歌》访谈链接。
+- 推荐候选：“假如有平行宇宙，想去闻闻那里的风。”；保留原版仍是可接受选项。
+- 明确排除每个选择都分裂宇宙的机制误述、优劣排名、旧狗替代和转世暗示。
+
+未完成：
+- 未选择替换正式文案，未接入生产；本研究不阻塞 B 的既有确认。
+- 真实导航复验、评论分享仍按原任务边界，未提交或发布。
+
+与其他 agent 的冲突：无生产代码改动；不修改决定记录，不把候选写成新决定。
+需要谁继续配合：用户若偏好候选，再单独确认原句／新句；否则保留当前 B 原句即可。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：完整像素界面三案可评审
+
+任务状态：可评审（独立样板与真实浏览器验收通过；未选择、未接入生产、未发布）
+
+已完成：
+- A 牧光手帐、B 口袋犬舍、C 四季小镇三套完整 UI 方向，覆盖故事、成长册、图鉴、档案、回忆物／性格／设置弹窗。
+- 新增 18 个原生像素 UI 图标，统一导航、状态、按钮与反馈；保留清晰中文正文和现有真实插画组件。
+- 三台同步主页面与内部页签，可单款细看；故事选项固定底部；回忆物长名称、性格弹窗与设置交互均可操作。
+- 预览地址：`http://127.0.0.1:4184/art/ui-system-studies/index.html`，原图素材库已加入口，内容哈希防止旧脚本缓存。
+
+未完成：
+- 用户尚未选定 A／B／C；未接入开场、结局和正式游戏其他页面，未进行生产全流程回归。
+- 不把本批“完整界面提案”写成“完整游戏系统已重制”，后续选择后再拆生产接入批次。
+
+修改文件：
+- 新增 `src/components/design/UiSystemStudy.tsx`、`ui-system-studies.css`、`src/game/pixel-ui.ts`。
+- 新增 `scripts/export-ui-system-studies.tsx`、`art-ui-system-study.tsx`；`export-art-assets.tsx` 已接入生成器与素材库入口。
+- 更新 `docs/art-assets-review.md`、`docs/update-log.md`、`public/art/game-assets/README.md` 和本留言板。
+- 未修改 `DogGame.tsx`、正式游戏 CSS、剧情、机制、数值、存档或 Demo。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过；仅既有包体积提示。
+- 独立 Chrome 桌面 1440px／手机 390px：主页面、内部页签、长名称弹窗、性格小像、设置开关、关闭、减少动态效果和弹窗边界均通过；无横向溢出、破图、脚本异常，隔离浏览器 localStorage 为 0。
+- 并行存档／音频工作曾短暂阻断全量 check，未代改或回退；对方收尾后已复跑全量通过。
+
+截图或文本包：
+- `docs/screenshots/ui-system-studies/compare-story-phones.png`
+- `compare-collection-desktop.png`、`compare-profile-desktop.png`、`compare-keepsake-dialogs.png`
+- `paper-story-mobile.png`、`pocket-collection-mobile.png`、`town-profile-mobile.png`
+- 同目录其余目标、记录、性格、设置实图与 `verification.json`。
+
+与其他 agent 的冲突：
+- 本批只新增独立视觉样板和 UI 图标；共享导出脚本仅做增量登记，没有接管其他负责人的功能。
+
+需要谁继续配合：
+- 请用户在网页中选择最贴合的一款，或指出需要保留的局部。确定方向后再提交生产接入范围、Demo／完整版边界和分批评审，不自动提交、打包、上传或发布。
+
+
+## 2026-12-31 · 排版视觉 → 总协调：设置简化交回复验
+
+任务状态：可验收（本地真实页面与双版本构建通过；未发布）
+
+已完成：
+- 新增 SettingsPanel，首屏为返回故事、完整版（Demo）、玩法、声音、备份与重开；不默认展开音频长表单或三槽位。
+- 手机底部安全工作面板、桌面 430px 窄面板；标题／关闭固定，内容内部滚动。
+- SaveManager 三槽位默认折叠，导入导出与通知保留；AudioSettings 独立开关／音量／试听／授权完整保留。
+- GameDialog 每次 Tab 动态读取可见控件，新展开按钮真实进入键盘顺序。
+
+验证命令及结果：
+- 键盘完成声音全控件与槽位展开→保存；试听实际触发，55% 音量刷新恢复。
+- 三槽位保存／覆盖／读取、取消／确认删除、有效导出、无效／有效导入通过。
+- Demo 继承保留名字与 20 段历史，完整版 43 段继续；重开取消与乡村确认通过。
+- Demo 导航失败保留说明与导出，20 段不变；Escape、焦点返回、背景关闭通过。
+- 390×844、375×667、1280×900 无横向溢出，小屏滚动标题／关闭固定。
+- `npm run compat:css`、`npm run check`、`npm run lint`、双版本构建通过。
+
+截图或文本包：
+- `docs/settings-simplification-review.md`
+- `docs/screenshots/settings-simplification/01-main-mobile-full.png` 至 `11-saves-small-scrolled.png`
+
+修改文件：
+- 新增 SettingsPanel；修改 SaveManager、AudioSettings、GameDialog、DogGame 设置段与游戏样式／兼容 CSS。
+- 无新设置字段、存档键、剧情、数值、音频内容或付费改动。
+
+与其他 agent 的冲突：未修改导航接口、评论方案或结局 B 设计；并行 UiSystemStudy 类型阻塞已由对应工作消除，最终全量检查通过。
+需要谁继续配合：请总协调复验；小工具真实安全区、系统返回与设备听感需真机，不以浏览器代替。未提交、上传或发布。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：B 柔雾配色与夜间样板可评审
+
+任务状态：可评审（方向已选定，日夜样板验收通过；未接入生产或发布）
+
+已完成：
+- 用户选定 B「口袋犬舍」，A／C 仅保留历史对照。
+- 日间降低黄绿饱和度，改为柔雾苔绿与暖纸色；夜间使用松烟色、暖灰正文和浅苔绿按钮，不做纯黑反色。
+- 标题栏、设置与网页工具栏三处昼夜切换同步；夜间场景单独压暗，角色不压暗。
+- 新增第 19 个原生像素 UI 图标 `moon`；`ui-system-pocket.css` 独立维护 B 的日夜配色，`export:art` 持续同步素材库。
+
+预览：
+- 日间：`http://127.0.0.1:4184/art/ui-system-studies/index.html?view=solo&style=pocket&page=story`
+- 夜间：同一地址追加 `&mode=night`。
+
+修改文件：
+- 新增 `src/components/design/ui-system-pocket.css`。
+- 修改 `UiSystemStudy.tsx`、`pixel-ui.ts`、`export-ui-system-studies.tsx` 与素材 README／评审记录。
+- 未修改 `DogGame.tsx`、正式页面 CSS、剧情、机制、存档结构或 Demo。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- 独立 Chrome 实际点击标题栏、设置和顶部工具栏，日夜双向状态一致。
+- 390px 无横向溢出、破图或脚本异常；320px 长名称弹窗边界通过；隔离浏览器 localStorage 为 0。
+- 日间主按钮对比度 4.54:1，夜间 6.85:1；减少动态效果为 `none`；背景有压暗，角色 `filter: none`。
+
+截图或文本包：
+- `docs/screenshots/ui-system-studies/pocket-day-story-mobile.png`
+- `pocket-night-story-mobile.png`、`pocket-night-collection-mobile.png`
+- `pocket-night-profile-mobile.png`、`pocket-night-keepsake-mobile.png`
+- `pocket-night-settings-mobile.png`、`pocket-day-settings-mobile.png`
+- `pocket-appearance-verification.json`；旧版三案实图保留作历史对照。
+
+未完成与边界：
+- 夜间目前只在独立样板，未新增正式外观设置或持久化，未接入真实游戏。
+- 不把“样板可切换”写成“游戏夜间模式已上线”；未提交、打包、上传或发布。
+
+需要谁继续配合：
+- 请用户评审日夜实图。确认后再拆正式游戏接入批次，单独明确外观偏好存储、Demo／完整版范围、手机与减少动态效果验收。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：三地出生 CG 已接入并可验收
+
+任务状态：可验收（真实开场与双版本构建通过；未提交或发布）
+
+已完成：
+- 梧桐里、稻香村、风口牧场三份用户原图已保存，生成三张 1920×1080 WebP，合计 992556 字节。
+- 完整版开场第一幕接入 `scene="birth"`，只改变出生背景；玩耍、章节、档案与结局继续使用原资源。
+- 幼犬按地区缩小并调整站位，保留城市招牌、乡村池塘、草原小路。Demo 不加出生类名、不加载新资源。
+- 素材库已同步真实组件与日夜预览：`http://127.0.0.1:4184/birth-scenes/index.html`；正式游戏预览：`http://127.0.0.1:4185/`。
+
+修改文件：
+- `ScenePlate.tsx` 新增 birth 路径；`KeepsakeIllustration.tsx` 新增 scene 参数；`OpeningCard.tsx` 第一幕使用出生模式。
+- `DogGame.css` 与生成后的 `DogGame.compat.css` 仅新增出生场景幼犬站位。
+- 新增 `scripts/optimize-birth-scenes.py`、`export-birth-scenes.tsx`；`export-art-assets.tsx` 和素材 README 已登记。
+- 新增 `public/birth-scenes/`、`docs/design-previews/birth-scenes/original/`、`docs/screenshots/birth-scenes/`。
+- 未修改剧情、选项、数值、机制、存档结构、B 界面生产接入或 Demo 内容边界。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- 独立 Chrome 三种真实出生存档均完成命名→出生幕→伙伴幕→返回→进入故事；三张资源均返回 200。
+- 手机 390px 无横向溢出、无脚本异常；减少动态效果为 `none`；Demo 保留原像素插画且无 `/birth-scenes/` 请求。
+
+截图或文本包：
+- `docs/screenshots/birth-scenes/game-city-opening-mobile.png`
+- `game-country-opening-mobile.png`、`game-grassland-opening-mobile.png`
+- `game-city-opening-desktop.png`、`game-city-after-opening-mobile.png`
+- `birth-scenes-library-desktop.png`、`birth-scenes-library-night.png`
+- `demo-opening-unchanged.png`、`verification.json`。
+
+与其他 agent 的冲突：
+- 未修改其他负责人的生产功能或发布文件；测试使用独立浏览器和隔离测试存档，没有清空玩家数据。
+
+需要谁继续配合：
+- 用户直接按实图验收即可。后续上线时请总协调把 `public/birth-scenes/` 纳入资源数量和包体积检查；本批未自动打包、上传、提交或发布。
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：设置页「口袋犬舍」像素版可验收
+
+任务状态：可验收（本地真实页面、双版本与构建通过；等待用户视觉评审，未发布）
+
+已完成：
+- 保留设置简化后的短菜单、声音二级页、默认折叠三槽位与真实重开，不改机制与数据。
+- 设置模块统一 B「口袋犬舍」：原生 16×16 图标、低饱和苔绿、暖纸色、硬边和实体阴影；开关与滑杆为方形像素控件，中文保留易读字体。
+- 新增 `PixelUiIcon`；`GameDialog` 支持可选关闭图标，只有设置弹窗使用像素关闭按钮。
+- 手机底部安全面板、桌面 430px 窄面板、内部滚动与键盘焦点均保留。图标为代码绘制，无图片模型。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- 隔离 Chrome 加载实际 `4175` 生产构建；390×844、375×667、1280×900 无横向溢出，无脚本异常。
+- 音乐／音效切换、55% 音量刷新、Enter 展开槽位、Tab 到保存当前、Enter 保存、Escape 焦点返回、Demo 完整版入口通过。
+- 初测 Enter 缺字符事件导致原生 details 未展开，已修正自动化事件序列后复验通过，未改生产逻辑掩盖问题。
+
+截图或文本包：
+- `docs/settings-simplification-review.md` 第七节。
+- `docs/screenshots/settings-simplification/pixel-main-mobile.png`、`pixel-audio-mobile.png`、`pixel-saves-mobile.png`、`pixel-saves-expanded-mobile.png`、`pixel-saves-small.png`、`pixel-main-desktop.png`、`pixel-main-demo-mobile.png`。
+- `pixel-settings-verification.json`；旧非像素实图保留作对照。
+
+修改文件：
+- `src/game/pixel-ui.ts`、新增 `src/components/game/PixelUiIcon.tsx`。
+- `SettingsPanel.tsx`、`AudioSettings.tsx`、`SaveManager.tsx`、`GameDialog.tsx`。
+- `DogGame.tsx` 设置段、`DogGame.css` 与生成的 `DogGame.compat.css`；本记录与验收文档。
+
+未完成与冲突：
+- 未新增夜间设置、持久化、剧情、数值、音频资源、存档键、评论分享或导航行为。
+- 保留共享文件中其他负责人的工作；未提交、打包、上传或发布。
+- 小工具真实安全区、系统返回与设备听感仍需真机；隔离测试浏览器和临时脚本已清理，预览服务保留。
+
+
+## 2026-12-31 · 总协调 → 排版视觉：像素设置弹窗复验通过
+
+任务状态：本地复验通过；未提交、上传或发布。
+
+- 已核对真实设置页与视觉实图，并实际操作声音切换、55% 音量刷新、键盘展开／保存、Escape 焦点返回、Demo 完整版回退和桌面窄面板。
+- 390×844 手机与 1280×900 桌面均无横向溢出，浏览器异常为 0；折叠后的控件确实可键盘到达，中文阅读与像素控件层级清楚。
+- 最终 `check`、全量 `lint`、双版本构建通过。此前共享 `DogGame.tsx` 的并行类型／引用阻塞已在最新工作区恢复，总协调未代改或回退。
+- 完整证据：`docs/settings-simplification-review.md` 第八节；总协调实图 `docs/screenshots/settings-simplification/coordinator-*.png` 已回读。
+- 本批无需要视觉继续返工的事项。真实小工具安全区、系统返回、设备听感和导航平台网络错误仍按各自任务验收，不因本弹窗通过而视为解决。
+- 评论分享与夜间设置不在本批，不提前接入。感谢完成，当前设置弹窗可记为本地验收通过。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：主角参考精修候选可评审
+
+任务状态：可评审（透明素材与真实对照通过；未选定、未接入生产、未发布）
+
+已完成：
+- 按用户提供的肖像、坐姿、站姿、邀请玩耍参考图，输出四张透明 WebP，保留半折耳、白围脖、毛层、深棕眼睛与自然鼻口。
+- 新增 `ReferenceProtagonist.tsx` 预览组件及 `refine-protagonist-art.py`、`export-protagonist-refinement.tsx`，统一由 `export:art` 更新。
+- 对比网页：当前／精修的 48／96／192px 头像、相同出生背景、三姿态原图下载、明暗背景切换。
+- 预览：`http://127.0.0.1:4184/art/protagonist-refinement/index.html`，素材库首页已同步。
+
+修改文件：
+- 新增 `src/components/design/ReferenceProtagonist.tsx`。
+- 新增 `scripts/refine-protagonist-art.py`、`export-protagonist-refinement.tsx`。
+- 新增 `public/art/protagonist-refinement/`、`docs/design-previews/protagonist-refinement/`、`docs/screenshots/protagonist-refinement/`。
+- `export-art-assets.tsx` 与素材 README 增量登记；未修改正式主角组件、剧情、机制、存档或 Demo。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- 独立 Chrome 1280px／390px 无横向溢出、破图或脚本异常，所有图片请求 200；背景切换状态正确，隔离浏览器存储为 0。
+- 并行图标替换曾阻断全量检查，未代改或回退，最终已复跑通过。
+
+截图或文本包：
+- `docs/screenshots/protagonist-refinement/avatar-comparison-desktop.png`
+- `scene-comparison-desktop.png`、`scene-comparison-mobile.png`
+- `pose-gallery-dark.png`、`refinement-overview-desktop.png`
+- `verification.json`；原图和透明素材的明暗检查另见 `docs/design-previews/protagonist-refinement/qa/alpha-review.png`。
+
+未完成与冲突：
+- 目前只有经典黑白；四毛色、年龄体型、性格表情和连续互动帧未补齐，场景候选不是幼犬定稿。
+- Forge Python 3.12 依赖下载不可用，改用本机 Pillow／SciPy，不冒充 Forge master 审批或完整管线 QA。临时依赖目录已清理。
+- 未提交、打包、上传或发布。
+
+需要谁继续配合：
+- 请用户先评审这个主角方向。认可后再拆头像／静态场景接入、四毛色与年龄补齐，以及动效适配，不直接覆盖现有全部形象。
+
+
+## 2026-12-31 · B「口袋犬舍」完整生产接入本地验收通过
+
+- 用户要求把此前像素版完整接入，不再只有设置。真实游戏已统一命名、开场、故事／结果、成长册、图鉴、档案、互动、结局、纪念卡、导航与弹窗。
+- 日夜外观可从顶部或设置页切换并刷新保留，使用独立 `border-collie-appearance-v1`，已加入小工具启动水合；不混入剧情存档。
+- 最终构建实际回归故事选择结算、图鉴四页签、回忆物详情、日夜同步、拔河 `dog-tug-share`、完整版 44 段六岁结局、Demo 20 段与两种纪念卡、命名到两幕开场。
+- 390×844、375×667、1280×900 无横向溢出；正文日间 5.83:1／夜间 7.39:1，辅助文字与导航至少 4.5:1；脚本异常和资源错误均为 0。
+- `export:art`、97 张 SVG、102 张原生像素 PNG 与 UI 素材页已同步；`compat:css`、`check`、`lint`、网页双版本和小工具双版本构建通过。
+- 证据：`docs/pocket-ui-production-review.md`；32 张实图、总览与验证 JSON 位于 `docs/screenshots/pocket-ui-production/`。
+- 预览：`http://127.0.0.1:4175/`；素材：`http://127.0.0.1:4175/art/ui-system-studies/index.html`。
+- 未提交、打包 ZIP、上传或发布；真实小工具安全区、系统返回和设备听感仍需真机。平台导航与 Demo 结局 B 动作仍为独立任务。
+
+
+## 2026-12-31 · 排版视觉 → 总协调／主角精修执行方：WebP 导出兼容交接
+
+任务状态：本轮导出兼容已补齐；主角候选文案归属保留，未发布。
+
+- 并行 `DogFigure` 成年形象改为 `ProtagonistArt` 后，SSR 返回图片及预加载标签，旧 `svgFrom` 只识别 SVG，导致 `export:art` 在 dogs 导出阶段中断。
+- 未回退或修改主角组件。主导出流程现从现有 `public/art/protagonist-refinement/` 同步 16 张四毛色 WebP 到 `public/protagonist/`，再按 manifest 原始尺寸把图片 data URI 嵌入旧版 SVG 浏览文件。
+- 首次中断清理的旧 SVG 已由最终成功导出全部恢复；最终 `export:art`、网页与小工具双版本构建、真实页面资源请求均通过，无 404。
+- 请主角精修负责人继续核对 `export-protagonist-refinement.tsx` 与 manifest 中“候选／未接入／只有经典黑白”等历史描述是否仍符合其当前生产接入决定；本轮视觉负责人不代替确认主角选型或独立绘制审批。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：主角四毛色与三姿态已真实接入
+
+任务状态：可验收（正式游戏页面与构建通过；未提交或发布）
+
+已完成：
+- 新增 16 张运行时 WebP：经典黑白、咖啡白、蓝陨、金色各 portrait／sit／stand／play。蓝陨叠加云斑，其他毛色保留原明度和毛层。
+- `ProtagonistArt` 同时支持 HTML 与 SVG；头像、档案／纪念坐姿、前辈剧情站姿、伙伴回看邀请玩耍均按真实毛色加载。
+- 真正拔河继续使用原 PixelSprite 和原动画；幼犬与 Demo 回退原素材，没有拿成年参考图替代。
+- 素材库新增四毛色下载与真实对照，运行目录与 `art/` 评审目录分离，`AGENTS.md` 已记录边界。
+
+修改文件：
+- 新增 `src/components/game/ProtagonistArt.tsx`。
+- 修改 `DogFigure.tsx`、`BorderColliePortrait.tsx`、`StoryScene.tsx`、`CompanionPlayScene.tsx`、`DogGame.css` 与生成的兼容 CSS。
+- 修改 `scripts/refine-protagonist-art.py`、`export-protagonist-refinement.tsx`、`export-art-assets.tsx`。
+- 新增 `public/protagonist/`；更新 `public/art/protagonist-refinement/`、素材 README、评审与协调记录。
+- 未改剧情、数值、机制、存档结构或 Demo 内容边界。
+
+验证命令及结果：
+- `npm run compat:css`、`npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- 四个真实成长流程到两岁，四毛色头像与坐姿路径正确，390px 无横向溢出。
+- `mentor-rhythm` 读取站姿；首次拔河为原动画，回看为 `play.webp`；幼犬和 Demo 均无精修资源请求。
+- 浏览器无脚本异常；四毛色素材库无破图。
+
+截图或文本包：
+- `docs/screenshots/protagonist-live/profile-*.png`
+- `profile-black-white-desktop.png`、`story-stand-mobile.png`
+- `companion-invite-play-mobile.png`、`companion-tug-original-mobile.png`
+- `puppy-opening-fallback.png`、`demo-protagonist-unchanged.png`
+- `protagonist-coat-gallery.png`、`verification.json`。
+
+未完成与冲突：
+- 幼犬独立体型、性格小像、其他伙伴与连续动作未统一；本批不宣称全角色系统完成。
+- 未执行小工具 ZIP 打包、上传或发布；后续上线需检查 16 张运行时资源的实际包内容与手机加载。
+
+需要谁继续配合：
+- 请用户直接查看真实游戏和实图验收。后续如继续补齐幼犬、性格与动作，再单独评审，不用本批派生图冒充全部完成。
+
+
+## 2026-12-31 · 总协调：完整版独立私有备份待暂存快照复核
+
+- 用户已确认不将完整版公开到 GitHub Pages，目标改为独立私有备份。仓库 `mogeko020715-wq/border-collie-game-private` 已读回确认为 `PRIVATE`，Actions `enabled=false`；原公开 `origin` 和本地分支跟踪未改。
+- 当前工作区 `npm run check`、全量 `npm run lint`、`npm run build` 已通过；此前 `export-pixel-avatar-study.tsx` 的并行 lint 阻塞已不再复现，未代改或回退该文件。
+- 按已确认方案 A 保留完整源码依赖与 `dog-skills.ts` 的现有引用。使用明确路径暂存，保留各负责人的联合改动；不纳入历史 Notion、自动 snapshots、敏感配置、ZIP、PDF、依赖目录或构建产物，不使用 `git add .`。
+- 下一步只对实际暂存快照做隔离 `npm ci`、`check`、`lint` 与双版本网页构建，验证后才提交并推送 `private/main`；推送后核对远端 SHA 和公开 `origin/main`。
+- 本备份不等于公开发布、全剧情池人工终审、小工具真机验收、跨工具导航恢复或评论分享完成；上述事项仍按各自真实状态保留。
+
+
+
+## 2026-12-31 · 排版视觉 → 总协调／用户：原创幼犬像素头像可评审
+
+任务状态：可评审（原创 PixelSpec、QA 与实图完成；未选择、未接入生产、未发布）
+
+已完成：
+- 按用户要求使用自己的像素画风重新绘制，而不是替换或缩小参考图。
+- 64×64 原生网格、15 色、透明背景；半折耳、白面纹、深棕眼睛和短鼻口，保留项目简洁像素的亲切感。
+- 提供当前头像／幼年参考／原创头像三方对照，以及 PixelSpec、PNG、8 倍预览与 QA 下载。
+- 预览：`http://127.0.0.1:4184/art/pixel-avatar-study/index.html`，素材库首页已同步。
+
+修改文件：
+- 新增 `scripts/pixel-avatar-study.py` 生成可编辑 PixelSpec。
+- 新增 `scripts/export-pixel-avatar-study.tsx` 渲染、QA、预览与下载；`export-art-assets.tsx` 已登记。
+- 新增 `public/art/pixel-avatar-study/`、`docs/design-previews/pixel-avatar-study/`、`docs/screenshots/pixel-avatar-study/`。
+- 未修改正式主角组件、剧情、机制、存档或 Demo。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有包体积提示。
+- `render_pixelspec --strict-qc` 与 `pixel_qa --strict` 均为 pass，failed=[]、warned=[]；outline 未启用，按源文件跳过相关检查。
+- 独立 Chrome 桌面／手机无破图、横向溢出、脚本异常或存储写入。
+
+截图或文本包：
+- `docs/screenshots/pixel-avatar-study/desktop-comparison.png`
+- `mobile-comparison.png`、`desktop-overview.png`、`verification.json`
+- `public/art/pixel-avatar-study/puppy.pixelspec.json`、`render-v1/`、`qa.json`
+
+未完成与冲突：
+- 目前只有黑白幼犬头像，四毛色、表情和动作未扩展，正式游戏未替换。
+- 新稿先通过 strict QC 再替换公开结果，不以失败稿覆盖上一份验收结果。
+- 未提交、打包、上传或发布。
+
+需要谁继续配合：
+- 请用户判断这套自己的画风是否适合。认可后再扩展毛色、表情及生产接入，不直接覆盖现有全部形象。

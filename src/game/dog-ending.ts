@@ -50,6 +50,7 @@ interface EndingMoment {
   kind: string
   title: string
   choice: string
+  keepsake?: string
 }
 
 export function endingPresentationFor(game: GameState, legacy: LegacyState) {
@@ -112,5 +113,6 @@ function selectMoments(history: HistoryEntry[]): EndingMoment[] {
     kind,
     title: entry.title,
     choice: entry.choice,
+    keepsake: entry.keepsake,
   })).sort((left, right) => left.age - right.age)
 }

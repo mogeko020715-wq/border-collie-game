@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "ef7b98b5b636ddb5e7a0b363861cec9d8210a025d0cb7a71cad6866f833f5358",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#f6f0df",
+      "e": "#72503d",
+      "w": "#f8f3e8",
+      "b": "#e5ded3",
+      "a": "#d8a9a1",
+      "k": "#71836a",
+      "n": "#a67870"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/white-cat.png",
+      "sha256": "693367ad5cc92373f5469db1ba27863001f27701ce18ae58d18ce890aec0c528",
+      "bytes": 593
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/companions-white-cat.pixelspec.json",
+        "sha256": "ef7b98b5b636ddb5e7a0b363861cec9d8210a025d0cb7a71cad6866f833f5358",
+        "bytes": 3355
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/white-cat.png",
+        "sha256": "693367ad5cc92373f5469db1ba27863001f27701ce18ae58d18ce890aec0c528",
+        "bytes": 593
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/white-cat.png",
+        "variant": "base",
+        "frame": "white-cat",
+        "visible": 1669,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 6,
+        "orphans": 3,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          48,
+          48
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "white-cat",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/white-cat.png"
+      }
+    ]
+  }
+}

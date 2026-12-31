@@ -1,0 +1,126 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "bfc067f522f2cd28a597666f88d51b05cf38e461229cf72f49aa0f986b3e2c32",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "m": "#758d8b",
+      "d": "#4b6765",
+      "s": "#dfe9e5",
+      "w": "#fffaf0",
+      "l": "#8e8b81",
+      "a": "#4b6765"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/responsibility-unlocked.png",
+      "sha256": "bee328f79340c1b71e4a5d1963cec364263a40c60b19eaefe1264f9ff545880b",
+      "bytes": 463
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/achievements-responsibility-unlocked.pixelspec.json",
+        "sha256": "bfc067f522f2cd28a597666f88d51b05cf38e461229cf72f49aa0f986b3e2c32",
+        "bytes": 2549
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/responsibility-unlocked.png",
+        "sha256": "bee328f79340c1b71e4a5d1963cec364263a40c60b19eaefe1264f9ff545880b",
+        "bytes": 463
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/responsibility-unlocked.png",
+        "variant": "base",
+        "frame": "responsibility-unlocked",
+        "visible": 808,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 4,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          5,
+          2,
+          36,
+          39
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "responsibility-unlocked",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      40,
+      40
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/responsibility-unlocked.png"
+      }
+    ]
+  }
+}

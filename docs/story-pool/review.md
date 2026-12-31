@@ -280,3 +280,22 @@ npm run sync:story-pool
 - `compat:css`、`lint`、`check`、双版本构建通过。
 - 实图：`docs/screenshots/full-version/adult-life-toothpaste-desktop.png`、`adult-life-toothpaste-result-desktop.png`、`adult-life-pruning-mobile.png`、`adult-life-old-toy-mobile.png`、`adult-life-old-toy-result-mobile.png`。
 - 测试 JSON 已清理，未读取或清空玩家存档；本地完成，未提交、打包、推送或发布。
+
+
+## 选后内心提示弹窗（2026-12-31）
+
+- 自动弹窗发生在结算后，不在点击选项时再次结算；每次选择仅触发一次，关闭后回到原结果。
+- 文案直接读取所选 `choice.hint`，不复制一份提示，不改事件、历史或存档结构。标题“当时你是这么想的”将其定位为小狗内心话，而非攻略。
+- 当前提示适合这种呈现：具体感官与动作的句子最自然，如“鸡肉味的，可以商量”“就这边，先刷两颗”“这次不急着抢”“细的归我，我拖得动”。泛化操作说明仍适合留在选项前，但本次没有为了自动弹窗批量磨平或重写。
+- `GameDialog` 处理焦点循环、Escape 与栈；拔河活动完成前不弹，完成后只弹一次，活动发现与共同纪念正常保留。
+- 实图：`choice-hint-desktop.png`、`choice-hint-country-mobile.png`、`choice-hint-old-toy-mobile.png`、`choice-hint-result-desktop.png`。
+- 生产预览实测通过；并行 `pixel-scenes.ts` 的 `pixelLine` 导入补齐后，全项目 `check`、`lint` 与双版本构建最终通过。
+
+
+## 选后提示实现撤回（2026-12-31）
+
+用户重申需要的是选项按钮上的浮动提示，而不是居中模态弹窗。此前实现方案理解错误，已完整撤回 `ChoiceHintDialog`、触发逻辑、专用样式和实图。剧情、历史、活动与其他视觉工作均未回退。
+
+- `lint`、`check` 和双版本构建通过。
+- 真实结果页已恢复，活动发现与共同纪念正常。
+- 浮动提示的动效与按钮承载方式交由视觉负责人处理，不能把被撤回的居中弹窗当作需求成品。

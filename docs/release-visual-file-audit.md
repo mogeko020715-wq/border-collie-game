@@ -133,3 +133,10 @@
 - 修改 `CompanionPlayScene`、`CatApproachScene`、`CompanionPanel`、`GrowthProfileScene`、`dog-companion-interactions`、游戏样式和素材导出器；仅修正物件映射与既有猫照片物件名称，不改数值或收藏机制。
 - 新增 `props/` 两图、`companion-props.html` 和对应脚本；素材总数修正为 93 张。
 - 详见 `docs/player-facing-art-audit.md`，最终全量检查与双版本构建通过。
+
+
+## 2026-12-29 · 数据一致性修复增量
+
+本轮修改既有组件，没有新增生产组件：猫活动／结果／资料／旧照片／开场完整家庭读取，历史照片年龄，KeepsakeIllustration 阶段，EndingMomentArt／DemoFarewellCard 真实数据，以及 dog-ending 的展示型 keepsake 字段。素材预览脚本增加月龄切换。
+
+这些文件须随最新快照一起打包，不能用较早 release-check 替代。完整清单与证据见 `docs/visual-data-consistency-review.md`；未改活动契约、Demo 规则或存档结构，反馈仍待总协调复验。

@@ -6,6 +6,21 @@ import {
   Sparkles, Star, Sun, Syringe, Trees, UserRound, Volume2, Wind,
 } from 'lucide-react'
 import type { HomeKey } from '../../game/dog-story'
+import type { UiIconName } from '../../game/pixel-ui'
+
+export function pixelStoryIcon(icon: string): UiIconName {
+  if (['vaccine', 'shield', 'heart'].includes(icon)) return 'health'
+  if (['sound'].includes(icon)) return 'sound'
+  if (['moon'].includes(icon)) return 'moon'
+  if (['home'].includes(icon)) return 'home'
+  if (['adventure', 'walk', 'wind', 'cloud', 'water', 'snow', 'leaf', 'fish'].includes(icon)) return 'location'
+  if (['gift', 'bone', 'disc', 'camera', 'key', 'feather'].includes(icon)) return 'gift'
+  if (['training', 'star', 'check', 'award', 'birthday'].includes(icon)) return 'award'
+  if (['birth', 'sparkles', 'palette'].includes(icon)) return 'sparkles'
+  if (['link', 'ear', 'eye'].includes(icon)) return 'bond'
+  if (['sun', 'summer'].includes(icon)) return 'mood'
+  return 'paw'
+}
 
 export type Tab = 'life' | 'journal' | 'collection' | 'profile'
 

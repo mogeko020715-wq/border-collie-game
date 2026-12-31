@@ -62,9 +62,11 @@ export const RELATIONSHIP_CORE_EVENTS: StoryEvent[] = [
             ? `上次你们玩到一半就停了。这次出门，${mentor?.name ?? '前辈'}没有急着把旧玩具叼回来，只放慢一点步子，给你留出并肩的位置。`
             : undefined
       return [
-        preferenceText ?? (previous === '和前辈拔河' || previous === '邀请它追一次玩具'
-          ? `上次你们追过同一个玩具。这次出门，${mentor?.name ?? '前辈'}总会回头看看你有没有跟上。`
-          : `上次你们碰过鼻子。这次出门，${mentor?.name ?? '前辈'}放慢一点步子，给你留出并肩的位置。`),
+        preferenceText ?? (previous === '和前辈拔河'
+          ? `上次你们一人咬住蓝色骨头的一头。这次出门，${mentor?.name ?? '前辈'}总会回头看看你有没有跟上。`
+          : previous === '邀请它追一次玩具'
+            ? `上次你们追过同一个玩具。这次出门，${mentor?.name ?? '前辈'}总会回头看看你有没有跟上。`
+            : `上次你们碰过鼻子。这次出门，${mentor?.name ?? '前辈'}放慢一点步子，给你留出并肩的位置。`),
         '一个停下，另一个也停下；一个回头，另一个就知道该换方向了。',
       ]
     },

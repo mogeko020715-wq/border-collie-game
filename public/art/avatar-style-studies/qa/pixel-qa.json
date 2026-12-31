@@ -1,0 +1,107 @@
+{
+  "status": "pass",
+  "method": "pixel_qa.py: every input PNG is loaded as 8-bit RGBA and measured with codeart_core.qa_pixels (alpha census, exact palette lookup, 4-neighbour outline gaps and L-corners against codeart_core.QA_PIXEL_GATES); optional codeart_core.detect_grid, an anchor bounds check and forge_core.seam_report on the frame loop; each check is valued at the worst frame",
+  "notProven": [
+    "Readability, silhouette and appeal at game scale; look at the review sheet.",
+    "Motion quality, timing and spacing; the onion row and loop seam only flag symptoms.",
+    "That the frames share a registered root; the anchor is only checked to lie inside each canvas.",
+    "Outline continuity and L-corners: no --outline colour was given."
+  ],
+  "checks": [
+    {
+      "id": "partial_alpha",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "id": "off_palette",
+      "status": "pass",
+      "value": 0,
+      "threshold": 0
+    },
+    {
+      "id": "outline_gaps",
+      "status": "skipped",
+      "value": null,
+      "threshold": 0
+    },
+    {
+      "id": "l_corners",
+      "status": "skipped",
+      "value": null,
+      "threshold": 10
+    },
+    {
+      "id": "anchor",
+      "status": "pass",
+      "value": [
+        24.0,
+        44.0
+      ],
+      "threshold": "inside [0, width] x [0, height]"
+    },
+    {
+      "id": "same_size",
+      "status": "pass",
+      "value": [
+        [
+          48,
+          48
+        ]
+      ],
+      "threshold": "one canvas size"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "pixel/black-white/frames/pixel-avatar.png",
+      "sha256": "30dd1e6a7be584f42c829935ceb78a0a43cc30cb25a7fe3f6a0a2f68de664cb2",
+      "bytes": 514
+    },
+    {
+      "path": "pixel/codeart-meta.json",
+      "sha256": "b92fc1b1548bbd44bf9b40939380fdab18b5a0fcaf380cdcfd755088bf8009ad",
+      "bytes": 6295
+    }
+  ],
+  "outputs": [
+    {
+      "path": "pixel-review.png",
+      "sha256": "d1813a5c60447ea9d57e4036a4d97890bc54e639f35559c99950763ed18e1c83",
+      "bytes": 18583
+    }
+  ],
+  "tool": {
+    "name": "pixel_qa.py",
+    "version": "0.6.0"
+  },
+  "frames": [
+    {
+      "file": "pixel/black-white/frames/pixel-avatar.png",
+      "size": [
+        48,
+        48
+      ],
+      "source_mode": "RGBA",
+      "visible": 1110,
+      "partial_alpha": 0,
+      "off_palette": 0,
+      "colors": 5,
+      "orphans": 6,
+      "l_corners": null,
+      "outline_gaps": null,
+      "bbox": [
+        3,
+        5,
+        43,
+        45
+      ],
+      "ground_gap_px": -1.0
+    }
+  ],
+  "palette": {
+    "file": "pixel/codeart-meta.json",
+    "variant": "black-white"
+  }
+}

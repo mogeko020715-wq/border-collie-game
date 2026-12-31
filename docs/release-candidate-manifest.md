@@ -1,7 +1,7 @@
 # 发布候选与文件整理清单
 
 日期：2026-12-29
-状态：整理建议，尚未提交或发布
+状态：方案 A 的网页候选已提交并部署；后续本地增量不属于该提交，详见文末实际结果。
 
 本清单用于 scoped commit，不是删除清单。未纳入发布的内容继续保留在本地，不回退、不覆盖。
 
@@ -135,3 +135,22 @@
 - 历史 Notion、自动 snapshots、重复截图和旧设计预览继续保留本地，默认不进入公开提交。
 - 两个 `.command` 可作为本地开发工具保留，不属于网页运行依赖。
 - 下一步是 scoped commit、干净检出验证、网页 Actions 检查和官方小程序验收；没有自动提交或推送授权。
+
+## 八、实际发布结果（2026-12-29）
+
+- 用户随后明确继续提交与推送。实际提交为 `d58219640cdae34f4aef8f314afd335518bf4a76`，信息为 `Add companion activities and release tooling`，已推送 `origin/main`。
+- 暂存快照在隔离目录完成 `npm ci`、`npm run check`、`npm run lint`、`npm run build`、`npm run package:minitool`，均通过。此结论对应该提交快照，不自动覆盖后续工作区变化。
+- [Actions 52543606503](https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52543606503) 的 build 和 deploy 均成功，部署完成时间为 2026-12-29 22:41:25（本地时间）。
+- 公网 [完整版](https://mogeko020715-wq.github.io/border-collie-game/) 与 [Demo](https://mogeko020715-wq.github.io/border-collie-game/demo.html) 均实际读取到小狗起名页。这是入口与首屏 DOM 验证，不记为公网整局回归；本机内置浏览器截图／元素通道本次超时。
+- 本次公开版本仅为上述提交。提交后其他负责人继续写入的文本修正、道具补全、高清宣发图及本地审核档案均保留在工作区，需另行集成验收，未被回退或自动再次推送。
+
+### 小程序上传候选与剩余验收
+
+| 包 | 字节数 | 约 MiB | SHA-256 |
+|---|---:|---:|---|
+| `小狗在人间-minitool.zip` | 3,353,694 | 3.20 | `b559d8f10cf42a5c4a9ffb5ccee0a2b437bb18044dc5d366d22d9694acaf319d` |
+| `小狗在人间-免费体验版-minitool.zip` | 3,325,765 | 3.17 | `0eb7dd0346ca1bb032a22a6bc0bffc920f505932f2c0be58e09903ebe7f67755` |
+
+两包均在本地成功生成，未进入 Git，且高于打包器建议的 2 MiB 目标。下一步应先做体积优化，再进行官方模拟器与真机验收；本轮没有上传、送审或发布小程序。
+
+隔离验证目录 `art/release-check/` 已逐文件核对：每个非生成文件均在正式工作区有对应文件，没有仅存于副本的源码或档案，也没有敏感文件；该临时目录已删除。正式工作区的未提交增量全部保留。

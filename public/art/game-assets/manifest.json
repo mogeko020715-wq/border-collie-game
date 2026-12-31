@@ -52,6 +52,22 @@
     {
       "id": "熊猫狗画像",
       "file": "keepsakes/panda-drawing.svg"
+    },
+    {
+      "id": "会响的绿恐龙",
+      "file": "keepsakes/green-dino.svg"
+    },
+    {
+      "id": "软软的护肘衣",
+      "file": "keepsakes/elbow-jacket.svg"
+    },
+    {
+      "id": "下班后的旧网球",
+      "file": "keepsakes/off-duty-tennis.svg"
+    },
+    {
+      "id": "塑料雨衣",
+      "file": "keepsakes/bag-raincoat.svg"
     }
   ],
   "personalities": [
@@ -438,6 +454,16 @@
       "file": "avatar-frames/companionship-graduate.svg"
     }
   ],
+  "companionProps": [
+    {
+      "id": "cloth-doll",
+      "file": "props/cloth-doll.svg"
+    },
+    {
+      "id": "fish",
+      "file": "props/fish.svg"
+    }
+  ],
   "animationPreviews": [
     {
       "id": "dog-tug-activity",
@@ -466,6 +492,20 @@
       "category": "主线互动",
       "file": "owner-touch-activity.html",
       "description": "选择下巴、耳后、背部，或随时停止。"
+    },
+    {
+      "id": "companion-props",
+      "title": "猫伙伴 · 布偶与小鱼干",
+      "category": "伙伴道具",
+      "file": "companion-props.html",
+      "description": "切换互动与照片月龄，检查真实道具、历史体型和照片背面。"
+    },
+    {
+      "id": "keepsake-motions",
+      "title": "回忆物 · 四位新成员",
+      "category": "回忆物动效",
+      "file": "keepsake-motions.html",
+      "description": "点击绿恐龙、护肘衣、旧网球和塑料雨衣，查看独立原画与单次小动作。"
     },
     {
       "id": "playground-city",

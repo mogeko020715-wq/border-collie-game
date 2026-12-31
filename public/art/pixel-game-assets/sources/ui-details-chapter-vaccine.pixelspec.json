@@ -1,0 +1,68 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "chapter-vaccine",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "r": "#a45242",
+    "s": "#b99872",
+    "d": "#566f56",
+    "a": "#d4b06d",
+    "w": "#f3e2b7",
+    "c": "#e7c7a5",
+    "o": "#c8a568"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        "........bbbbbbbbbbbbbbbbb.......",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".....bbbbbbbbbrrrrbbbbbbbbbb....",
+        "....bbbbbbbbbbrrrrbbbbbbbbbbb...",
+        "....bbbbbbbbbbrrrrbbbbbbbbbbb...",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbrrrrrrrrrrrrrrrrbbbbbb..",
+        "...bbbbbrrrrrrrrrrrrrrrrbbbbbb..",
+        "..bbbbbbrrrrrrrrrrrrrrrrbbbbbbb.",
+        "...bbbbbrrrrrrrrrrrrrrrrbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "...bbbbbbbbbbbrrrrbbbbbbbbbbbb..",
+        "....bbbbbbbbbbrrrrbbbbbbbbbbb...",
+        "....bbbbbbbbbbrrrrbbbbbbbbbbb...",
+        ".....bbbbbbbbbbbbbbbbbbbbbbb....",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        "........bbbbbbbbbbbbbbbbb.......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b...............",
+        "................................"
+      ]
+    }
+  ]
+}

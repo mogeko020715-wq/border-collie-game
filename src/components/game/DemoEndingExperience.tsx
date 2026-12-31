@@ -7,6 +7,8 @@ import EndingMomentArt from './EndingMomentArt'
 import GameDialog from './GameDialog'
 import KeepsakePersonalityArt from './KeepsakePersonalityArt'
 import { endingPresentationFor } from '../../game/dog-ending'
+import type { OpenFullVersionHandler } from '../../game/dog-full-version-navigation'
+import { fullVersionErrorMessage } from '../../game/dog-full-version-navigation'
 import { ageLabel } from '../../game/dog-story'
 import type { GameState } from '../../game/dog-story'
 import type { LegacyState } from '../../game/dog-progress'
@@ -17,6 +19,8 @@ interface DemoEndingExperienceProps {
   onRestart: () => void
   onOpenJournal: () => void
   onExport: () => void
+  onOpenFullVersion: OpenFullVersionHandler
+  fullVersionOpening: boolean
 }
 
 function RitualProgress({ step }: { step: number }) {
@@ -29,18 +33,27 @@ function RitualProgress({ step }: { step: number }) {
   )
 }
 
-export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJournal, onExport }: DemoEndingExperienceProps) {
+export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJournal, onExport, onOpenFullVersion, fullVersionOpening }: DemoEndingExperienceProps) {
   const [step, setStep] = useState(0)
   const [keepsakeOpen, setKeepsakeOpen] = useState(false)
   const [fullVersionOpen, setFullVersionOpen] = useState(false)
+  const [fullVersionError, setFullVersionError] = useState('')
   const [fullRecordOpen, setFullRecordOpen] = useState(false)
   const presentation = endingPresentationFor(game, legacy)
+
+  const requestFullVersion = async (entry: 'demo-ending' | 'demo-full-record') => {
+    const result = await onOpenFullVersion(entry)
+    if (result.status !== 'opened' && result.status !== 'busy') {
+      setFullVersionError(fullVersionErrorMessage(result))
+      setFullVersionOpen(true)
+    }
+  }
 
   if (fullRecordOpen) {
     return (
       <div className="demo-ending-full-record">
         <button type="button" className="ending-ritual-return" onClick={() => setFullRecordOpen(false)}><ChevronLeft size={15} />回到两岁旅程</button>
-        <EndingCard game={game} legacy={legacy} onRestart={onRestart} onOpenJournal={onOpenJournal} onExport={onExport} />
+        <EndingCard game={game} legacy={legacy} onRestart={onRestart} onOpenJournal={onOpenJournal} onExport={onExport} onOpenFullVersion={onOpenFullVersion} fullVersionOpening={fullVersionOpening} />
       </div>
     )
   }
@@ -56,7 +69,7 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
           onContinue={() => setKeepsakeOpen(true)}
         >
           <div className="demo-farewell-next">
-            <button type="button" onClick={() => setFullVersionOpen(true)}>继续陪它长大</button>
+            <button type="button" className="secondary-button" onClick={() => { void requestFullVersion('demo-ending') }} disabled={fullVersionOpening}>{fullVersionOpening ? '正在打开完整版…' : '继续陪它长大'}</button>
             <button type="button" onClick={onRestart}>重新开始</button>
           </div>
         </DemoFarewellCard>
@@ -123,6 +136,7 @@ export default function DemoEndingExperience({ game, legacy, onRestart, onOpenJo
               <li>继承当前名字、家庭、性格、历史和回忆物</li>
             </ul>
           </section>
+          <p className="full-version-error" role="alert">{fullVersionError || '这次没能自动打开完整版，请去作者主页看看完整版；也可以先导出体验存档。'}</p>
           <p className="full-version-author">玩法与价格详情请看作者主页。也可以先导出体验存档，之后在完整版选择“继承并继续”。</p>
           <button className="continue-button" onClick={() => { setFullVersionOpen(false); onExport() }}><Download size={16} />先导出体验存档</button>
           <button className="secondary-button dialog-secondary-action" onClick={() => setFullVersionOpen(false)}>知道了</button>

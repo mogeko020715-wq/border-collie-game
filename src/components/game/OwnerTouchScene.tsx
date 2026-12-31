@@ -1,15 +1,11 @@
 import DogFigure from './DogFigure'
+import PixelSprite from './PixelSprite'
+import { pixelOwnerHand } from '../../game/pixel-scenes'
 import type { GameState } from '../../game/dog-story'
 import type { SimpleActivityVisualState } from './simple-activity-state'
 
 function OwnerHand() {
-  return (
-    <svg viewBox="0 0 120 60" aria-hidden="true">
-      <path d="M120 7H77L42 12q-10 1-10 8 1 7 11 6l18-2-24 8q-8 4-5 10 3 6 12 3l38-11 38 4Z" fill="#d9b59c" />
-      <path d="m42 24 25-3M48 33l25-7M60 39l21-9" fill="none" stroke="#bd947d" strokeWidth="2" strokeLinecap="round" opacity=".7" />
-      <path d="M82 7q-5 13 4 24" fill="none" stroke="#bd947d" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  )
+  return <PixelSprite data={pixelOwnerHand()} width="120" height="60" />
 }
 
 interface OwnerTouchSceneProps {

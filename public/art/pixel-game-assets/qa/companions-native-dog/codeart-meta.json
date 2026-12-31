@@ -1,0 +1,127 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "6adc8c84e6dcf6506807bba53d850224b5f86fb8a20679ca8bc0847af8dfecaf",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "d": "#bd8c55",
+      "e": "#72503d",
+      "w": "#f1dfc2",
+      "b": "#dce4d6",
+      "a": "#d8a9a1",
+      "k": "#2c312d",
+      "n": "#2d332f"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/native-dog.png",
+      "sha256": "d4ea49a434548e5cdf815d8831ef802f32bf459688f9a09306e91f1af79629d8",
+      "bytes": 584
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/companions-native-dog.pixelspec.json",
+        "sha256": "6adc8c84e6dcf6506807bba53d850224b5f86fb8a20679ca8bc0847af8dfecaf",
+        "bytes": 3356
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/native-dog.png",
+        "sha256": "d4ea49a434548e5cdf815d8831ef802f32bf459688f9a09306e91f1af79629d8",
+        "bytes": 584
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/native-dog.png",
+        "variant": "base",
+        "frame": "native-dog",
+        "visible": 1671,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 5,
+        "orphans": 3,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          1,
+          1,
+          48,
+          48
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "native-dog",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      48,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/native-dog.png"
+      }
+    ]
+  }
+}

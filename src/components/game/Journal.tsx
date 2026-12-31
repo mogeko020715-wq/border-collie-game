@@ -1,4 +1,4 @@
-import { Award, Check, Gift, PawPrint, ScrollText, Syringe } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import { growthGoalsFor, currentEvent, ageLabel } from '../../game/dog-story'
 import type { GameState, HistoryEntry } from '../../game/dog-story'
 import { displayAchievementIdsFor, growthStageForAge } from '../../game/dog-growth'
@@ -40,17 +40,17 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
       {section === 'goals' ? (
         <section className="growth-goals" aria-label="成长小目标">
           <div className="growth-goals-heading">
-            <span><Award size={16} />{!IS_DEMO ? `${stage.label} · 成长小目标` : '成长小目标'}</span>
+            <span><PixelUiIcon name="award" size={16} />{!IS_DEMO ? `${stage.label} · 成长小目标` : '成长小目标'}</span>
             <strong>已完成 {completedGoals}/{goals.length}</strong>
           </div>
           <div className="growth-goal-list">
             {goals.map((goal) => {
-              const GoalIcon = goal.id === 'vaccines' ? Syringe : goal.id === 'friend' ? PawPrint : goal.id === 'keepsake' ? Gift : Award
+              const goalIcon = goal.id === 'vaccines' ? 'health' : goal.id === 'friend' ? 'paw' : goal.id === 'keepsake' ? 'gift' : 'award'
               return (
                 <article className={`growth-goal ${goal.complete ? 'complete' : ''}`} key={goal.id}>
-                  <span className="growth-goal-icon"><GoalIcon size={18} /></span>
+                  <span className="growth-goal-icon"><PixelUiIcon name={goalIcon} size={18} /></span>
                   <div><h3>{goal.title}</h3><p>{goal.description}</p></div>
-                  <span className="growth-goal-progress">{goal.complete ? <><Check size={12} />完成</> : `${goal.value}/${goal.target}`}</span>
+                  <span className="growth-goal-progress">{goal.complete ? <><PixelUiIcon name="check" size={12} />完成</> : `${goal.value}/${goal.target}`}</span>
                 </article>
               )
             })}
@@ -63,7 +63,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
           )}
         </section>
       ) : game.history.length === 0 ? (
-        <div className="empty-state"><ScrollText size={32} /><h3>第一页还没踩上爪印</h3><p>回到生活，先挑一件小事去做吧。</p></div>
+        <div className="empty-state"><PixelUiIcon name="journal" size={32} /><h3>第一页还没踩上爪印</h3><p>回到生活，先挑一件小事去做吧。</p></div>
       ) : (
         <div className="journal-groups">
           {memoryGroups.map((group) => {
@@ -79,7 +79,7 @@ export default function Journal({ game, section, onSectionChange }: JournalProps
                       <div className="journal-entry-body">
                         <h3>{entry.title}</h3>
                         <span className="journal-choice">你的选择 · {entry.choice}</span>
-                        {entry.keepsake && <span className="journal-keepsake"><Gift size={12} />收藏：{entry.keepsake}</span>}
+                        {entry.keepsake && <span className="journal-keepsake"><PixelUiIcon name="gift" size={12} />收藏：{entry.keepsake}</span>}
                         <p>{entry.result}</p>
                       </div>
                     </article>

@@ -1,0 +1,276 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "svg_render.py",
+  "spec_sha256": "b25461218490e5a86daad257eb7c926a3683552cedba08b23b25f0015fb3b4ef",
+  "renderer": {
+    "backend": "chrome",
+    "name": "google chrome",
+    "version": "159.0.8154.113",
+    "zoom": 2,
+    "size": [
+      640,
+      640
+    ]
+  },
+  "palette": {
+    "colors": {
+      "coat": "#353a36",
+      "coatLight": "#9b7d74",
+      "coatShade": "#282c29",
+      "cream": "#faf7ed",
+      "ear": "#9b7d74",
+      "ink": "#30352f",
+      "paper": "#e4eade",
+      "wash": "#bfcfca",
+      "blush": "#dca39a",
+      "shadow": "#c6b69e"
+    },
+    "variants": {
+      "black-white": {
+        "coat": "#353a36",
+        "coatLight": "#9b7d74",
+        "coatShade": "#282c29",
+        "cream": "#faf7ed",
+        "ear": "#9b7d74",
+        "ink": "#30352f",
+        "paper": "#e4eade",
+        "wash": "#bfcfca",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "red-white": {
+        "coat": "#76513d",
+        "coatLight": "#c28e7c",
+        "coatShade": "#5a3e2e",
+        "cream": "#fff5e5",
+        "ear": "#c28e7c",
+        "ink": "#30352f",
+        "paper": "#e4eade",
+        "wash": "#bfcfca",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "blue-merle": {
+        "coat": "#68747a",
+        "coatLight": "#a99ca4",
+        "coatShade": "#4f585d",
+        "cream": "#f4f3eb",
+        "ear": "#a99ca4",
+        "ink": "#30352f",
+        "paper": "#e4eade",
+        "wash": "#bfcfca",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      },
+      "golden": {
+        "coat": "#c59a56",
+        "coatLight": "#a97738",
+        "coatShade": "#967541",
+        "cream": "#fff7e5",
+        "ear": "#a97738",
+        "ink": "#30352f",
+        "paper": "#e4eade",
+        "wash": "#bfcfca",
+        "blush": "#dca39a",
+        "shadow": "#c6b69e"
+      }
+    }
+  },
+  "outputs": [
+    {
+      "path": "black-white/watercolor.svg",
+      "sha256": "08c08a113d2d1c3f2d89f0741a1800f77bfc549ee0b2cb1b50fc286a7d62a4bd",
+      "bytes": 2188
+    },
+    {
+      "path": "black-white/watercolor.png",
+      "sha256": "4da49e96511ca44e653926fc54c490a6f44bd7040d2c3d91c8c546d077502133",
+      "bytes": 120087
+    },
+    {
+      "path": "red-white/watercolor.svg",
+      "sha256": "77b30e23a9ee20635a3f0d1a831245ada5a9cec4c7381fdac6eed83e263ff1f1",
+      "bytes": 2256
+    },
+    {
+      "path": "red-white/watercolor.png",
+      "sha256": "46a06b1a6082e1bdbaf1e50eae4b2db33ae17a687ff7e5d894b567d75400f073",
+      "bytes": 121112
+    },
+    {
+      "path": "blue-merle/watercolor.svg",
+      "sha256": "463370c1042c3240cbd8ec164c4b20d6a6faa02a068906b5e18972642df8dbc7",
+      "bytes": 2257
+    },
+    {
+      "path": "blue-merle/watercolor.png",
+      "sha256": "1254e02e27df633ccb89bc42b11bd5de440d3a0070ac0420afe3099c8e82a644",
+      "bytes": 119851
+    },
+    {
+      "path": "golden/watercolor.svg",
+      "sha256": "1591f105819c815b34a841373f5f387ac0f86fe096b280278c8bca68a96ea2b8",
+      "bytes": 2253
+    },
+    {
+      "path": "golden/watercolor.png",
+      "sha256": "564bdd9c4f14f126a4e9a675c4340f01ff1123352933599e2d4fe68487aa2baa",
+      "bytes": 120871
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+    "notProven": [
+      "Appearance, readability and appeal; look at the PNGs at game size.",
+      "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+      "That the art matches the brief and the intent of the SVG.",
+      "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+    ],
+    "checks": [
+      {
+        "id": "lint",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "profile": "portable"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/avatar-style-studies/sources/watercolor.svg",
+        "sha256": "b25461218490e5a86daad257eb7c926a3683552cedba08b23b25f0015fb3b4ef",
+        "bytes": 2108
+      },
+      {
+        "path": "../../../public/art/avatar-style-studies/sources/watercolor.palette.json",
+        "sha256": "66e8c5f28472ce85c28d7c72a6ffa6dbbc8ecbb5312802a8441795cffc3bf262",
+        "bytes": 1436
+      }
+    ],
+    "outputs": [
+      {
+        "path": "black-white/watercolor.svg",
+        "sha256": "08c08a113d2d1c3f2d89f0741a1800f77bfc549ee0b2cb1b50fc286a7d62a4bd",
+        "bytes": 2188
+      },
+      {
+        "path": "black-white/watercolor.png",
+        "sha256": "4da49e96511ca44e653926fc54c490a6f44bd7040d2c3d91c8c546d077502133",
+        "bytes": 120087
+      },
+      {
+        "path": "red-white/watercolor.svg",
+        "sha256": "77b30e23a9ee20635a3f0d1a831245ada5a9cec4c7381fdac6eed83e263ff1f1",
+        "bytes": 2256
+      },
+      {
+        "path": "red-white/watercolor.png",
+        "sha256": "46a06b1a6082e1bdbaf1e50eae4b2db33ae17a687ff7e5d894b567d75400f073",
+        "bytes": 121112
+      },
+      {
+        "path": "blue-merle/watercolor.svg",
+        "sha256": "463370c1042c3240cbd8ec164c4b20d6a6faa02a068906b5e18972642df8dbc7",
+        "bytes": 2257
+      },
+      {
+        "path": "blue-merle/watercolor.png",
+        "sha256": "1254e02e27df633ccb89bc42b11bd5de440d3a0070ac0420afe3099c8e82a644",
+        "bytes": 119851
+      },
+      {
+        "path": "golden/watercolor.svg",
+        "sha256": "1591f105819c815b34a841373f5f387ac0f86fe096b280278c8bca68a96ea2b8",
+        "bytes": 2253
+      },
+      {
+        "path": "golden/watercolor.png",
+        "sha256": "564bdd9c4f14f126a4e9a675c4340f01ff1123352933599e2d4fe68487aa2baa",
+        "bytes": 120871
+      }
+    ],
+    "tool": {
+      "name": "svg_render.py render",
+      "version": "0.6.0"
+    }
+  },
+  "svg": {
+    "mode": "vector",
+    "profile": "portable",
+    "zoom": 2,
+    "canvas": [
+      320,
+      320
+    ],
+    "anchor_px": null,
+    "palette_source": "file",
+    "variants": {
+      "black-white": "black-white",
+      "red-white": "red-white",
+      "blue-merle": "blue-merle",
+      "golden": "golden"
+    },
+    "images": [
+      {
+        "variant": "black-white",
+        "file": "black-white/watercolor.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 240528,
+        "partial_alpha": 7207,
+        "off_palette": 235945,
+        "colors": 4658
+      },
+      {
+        "variant": "red-white",
+        "file": "red-white/watercolor.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 240528,
+        "partial_alpha": 7207,
+        "off_palette": 236747,
+        "colors": 5171
+      },
+      {
+        "variant": "blue-merle",
+        "file": "blue-merle/watercolor.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 240528,
+        "partial_alpha": 7207,
+        "off_palette": 236464,
+        "colors": 4573
+      },
+      {
+        "variant": "golden",
+        "file": "golden/watercolor.png",
+        "scale": 2,
+        "size": [
+          640,
+          640
+        ],
+        "anchor_px": null,
+        "visible": 240528,
+        "partial_alpha": 7207,
+        "off_palette": 236744,
+        "colors": 5108
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "995c214e874a7793a6a7b5a24f7c11b552ed65b41bc79f7cc46f799e32a99929",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "s": "#d9b59c",
+      "d": "#bd947d"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/owner-hand.png",
+      "sha256": "e499fedaa5d7fadb2e1d5df62640e5c237590a5dd8f14e655f05fda02c951026",
+      "bytes": 194
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/ui-details-owner-hand.pixelspec.json",
+        "sha256": "995c214e874a7793a6a7b5a24f7c11b552ed65b41bc79f7cc46f799e32a99929",
+        "bytes": 1080
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/owner-hand.png",
+        "sha256": "e499fedaa5d7fadb2e1d5df62640e5c237590a5dd8f14e655f05fda02c951026",
+        "bytes": 194
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/owner-hand.png",
+        "variant": "base",
+        "frame": "owner-hand",
+        "visible": 190,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 2,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          8,
+          1,
+          31,
+          12
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "owner-hand",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      32,
+      16
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/owner-hand.png"
+      }
+    ]
+  }
+}

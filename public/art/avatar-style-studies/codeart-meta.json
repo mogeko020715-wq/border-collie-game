@@ -1,0 +1,1079 @@
+{
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "status": "design-study-not-integrated",
+  "note": "reference 为游戏现有头像；pixel / paper / watercolor / clay 为代码绘制的视觉提案，未接入游戏。",
+  "pixel": {
+    "schema": "codeart2d.codeart_meta.v1",
+    "art_source": "code",
+    "placeholder": false,
+    "disclosure": "code-drawn, no image model",
+    "generator": "render_pixelspec.py",
+    "spec_sha256": "1f9117d7e5d9bfe36f73a070ff0eb600618ea583c5d014f2a815ed546e271c9a",
+    "renderer": {
+      "name": "codeart_core.render_pixelspec",
+      "version": "1.1"
+    },
+    "palette": {
+      "colors": {
+        "d": "#353a36",
+        "w": "#faf7ed",
+        "a": "#9b7d74",
+        "m": "#353a36",
+        "k": "#28322e",
+        "p": "#d9928c"
+      },
+      "variants": {
+        "black-white": {},
+        "red-white": {
+          "d": "#76513d",
+          "w": "#fff5e5",
+          "a": "#c28e7c",
+          "m": "#76513d"
+        },
+        "blue-merle": {
+          "d": "#68747a",
+          "w": "#f4f3eb",
+          "a": "#a99ca4",
+          "m": "#a99ca4"
+        },
+        "golden": {
+          "d": "#c59a56",
+          "w": "#fff7e5",
+          "a": "#a97738",
+          "m": "#c59a56"
+        }
+      }
+    },
+    "outputs": [
+      {
+        "path": "black-white/frames/pixel-avatar.png",
+        "sha256": "30dd1e6a7be584f42c829935ceb78a0a43cc30cb25a7fe3f6a0a2f68de664cb2",
+        "bytes": 514
+      },
+      {
+        "path": "red-white/frames/pixel-avatar.png",
+        "sha256": "3597c761dfaf95ffd9acf7ad67a4fe908beacdc2c6e738b403dba001dbd256f9",
+        "bytes": 526
+      },
+      {
+        "path": "blue-merle/frames/pixel-avatar.png",
+        "sha256": "fb21cdc4bd26262143c5a2057009a68ac3db7ea5640c27509d07ac3dc321b4c3",
+        "bytes": 526
+      },
+      {
+        "path": "golden/frames/pixel-avatar.png",
+        "sha256": "bc8dcd1df40721a808110f517af0f4f658972299117e55c92a2cbf402f6ce7ca",
+        "bytes": 526
+      },
+      {
+        "path": "preview-x8.png",
+        "sha256": "6fd03848950c4fe84fd28cbcf48274362110485439d8e661885ec4ff6be9fde1",
+        "bytes": 6310
+      }
+    ],
+    "qa": {
+      "status": "pass",
+      "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+      "notProven": [
+        "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+        "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+        "That the art matches the brief and the intent of the spec.",
+        "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+      ],
+      "checks": [
+        {
+          "id": "partial_alpha",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "id": "off_palette",
+          "status": "pass",
+          "value": 0,
+          "threshold": 0
+        },
+        {
+          "id": "outline_gaps",
+          "status": "skipped",
+          "value": null,
+          "threshold": 0
+        },
+        {
+          "id": "l_corners",
+          "status": "skipped",
+          "value": null,
+          "threshold": 10
+        }
+      ],
+      "inputs": [
+        {
+          "path": "../../../public/art/avatar-style-studies/sources/pixel-avatar.pixelspec.json",
+          "sha256": "1f9117d7e5d9bfe36f73a070ff0eb600618ea583c5d014f2a815ed546e271c9a",
+          "bytes": 3682
+        }
+      ],
+      "outputs": [
+        {
+          "path": "black-white/frames/pixel-avatar.png",
+          "sha256": "30dd1e6a7be584f42c829935ceb78a0a43cc30cb25a7fe3f6a0a2f68de664cb2",
+          "bytes": 514
+        },
+        {
+          "path": "red-white/frames/pixel-avatar.png",
+          "sha256": "3597c761dfaf95ffd9acf7ad67a4fe908beacdc2c6e738b403dba001dbd256f9",
+          "bytes": 526
+        },
+        {
+          "path": "blue-merle/frames/pixel-avatar.png",
+          "sha256": "fb21cdc4bd26262143c5a2057009a68ac3db7ea5640c27509d07ac3dc321b4c3",
+          "bytes": 526
+        },
+        {
+          "path": "golden/frames/pixel-avatar.png",
+          "sha256": "bc8dcd1df40721a808110f517af0f4f658972299117e55c92a2cbf402f6ce7ca",
+          "bytes": 526
+        }
+      ],
+      "tool": {
+        "name": "render_pixelspec.py",
+        "version": "0.6.0"
+      },
+      "frames": [
+        {
+          "file": "black-white/frames/pixel-avatar.png",
+          "variant": "black-white",
+          "frame": "pixel-avatar",
+          "visible": 1110,
+          "partial_alpha": 0,
+          "off_palette": 0,
+          "colors": 5,
+          "orphans": 6,
+          "l_corners": null,
+          "outline_gaps": null,
+          "bbox": [
+            3,
+            5,
+            43,
+            45
+          ]
+        },
+        {
+          "file": "red-white/frames/pixel-avatar.png",
+          "variant": "red-white",
+          "frame": "pixel-avatar",
+          "visible": 1110,
+          "partial_alpha": 0,
+          "off_palette": 0,
+          "colors": 5,
+          "orphans": 6,
+          "l_corners": null,
+          "outline_gaps": null,
+          "bbox": [
+            3,
+            5,
+            43,
+            45
+          ]
+        },
+        {
+          "file": "blue-merle/frames/pixel-avatar.png",
+          "variant": "blue-merle",
+          "frame": "pixel-avatar",
+          "visible": 1110,
+          "partial_alpha": 0,
+          "off_palette": 0,
+          "colors": 5,
+          "orphans": 6,
+          "l_corners": null,
+          "outline_gaps": null,
+          "bbox": [
+            3,
+            5,
+            43,
+            45
+          ]
+        },
+        {
+          "file": "golden/frames/pixel-avatar.png",
+          "variant": "golden",
+          "frame": "pixel-avatar",
+          "visible": 1110,
+          "partial_alpha": 0,
+          "off_palette": 0,
+          "colors": 5,
+          "orphans": 6,
+          "l_corners": null,
+          "outline_gaps": null,
+          "bbox": [
+            3,
+            5,
+            43,
+            45
+          ]
+        }
+      ]
+    },
+    "pixelspec": {
+      "name": "pixel-avatar",
+      "schema": "codeart2d.pixelspec.v1",
+      "canvas": [
+        48,
+        48
+      ],
+      "anchor_px": null,
+      "outline": "none",
+      "variants": {
+        "black-white": "black-white",
+        "red-white": "red-white",
+        "blue-merle": "blue-merle",
+        "golden": "golden"
+      },
+      "frames": [
+        {
+          "index": null,
+          "name": null,
+          "file": "frames/pixel-avatar.png"
+        }
+      ],
+      "preview": {
+        "file": "preview-x8.png",
+        "scale": 8,
+        "layout": "rows are variants, columns are distinct frames"
+      }
+    }
+  },
+  "independentPixelQa": "qa/pixel-qa.json",
+  "vector": {
+    "paper": {
+      "schema": "codeart2d.codeart_meta.v1",
+      "art_source": "code",
+      "placeholder": false,
+      "disclosure": "code-drawn, no image model",
+      "generator": "svg_render.py",
+      "spec_sha256": "0cf0e4ebe2138d0318f570d09f140970d71f6500ef28d6484679e32f4015e9b5",
+      "renderer": {
+        "backend": "chrome",
+        "name": "google chrome",
+        "version": "159.0.8154.113",
+        "zoom": 2,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "palette": {
+        "colors": {
+          "coat": "#353a36",
+          "coatLight": "#9b7d74",
+          "coatShade": "#282c29",
+          "cream": "#faf7ed",
+          "ear": "#9b7d74",
+          "ink": "#30352f",
+          "paper": "#efe0c7",
+          "wash": "#d7d6b5",
+          "blush": "#dca39a",
+          "shadow": "#c6b69e"
+        },
+        "variants": {
+          "black-white": {
+            "coat": "#353a36",
+            "coatLight": "#9b7d74",
+            "coatShade": "#282c29",
+            "cream": "#faf7ed",
+            "ear": "#9b7d74",
+            "ink": "#30352f",
+            "paper": "#efe0c7",
+            "wash": "#d7d6b5",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "red-white": {
+            "coat": "#76513d",
+            "coatLight": "#c28e7c",
+            "coatShade": "#5a3e2e",
+            "cream": "#fff5e5",
+            "ear": "#c28e7c",
+            "ink": "#30352f",
+            "paper": "#efe0c7",
+            "wash": "#d7d6b5",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "blue-merle": {
+            "coat": "#68747a",
+            "coatLight": "#a99ca4",
+            "coatShade": "#4f585d",
+            "cream": "#f4f3eb",
+            "ear": "#a99ca4",
+            "ink": "#30352f",
+            "paper": "#efe0c7",
+            "wash": "#d7d6b5",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "golden": {
+            "coat": "#c59a56",
+            "coatLight": "#a97738",
+            "coatShade": "#967541",
+            "cream": "#fff7e5",
+            "ear": "#a97738",
+            "ink": "#30352f",
+            "paper": "#efe0c7",
+            "wash": "#d7d6b5",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "black-white/paper.svg",
+          "sha256": "a3b122d3d4ed32e3cc7792c92dd44c473b6542985e7c3e8d10f02fa1248f6621",
+          "bytes": 1557
+        },
+        {
+          "path": "black-white/paper.png",
+          "sha256": "156b1276f263d35939252efaccc7f63b17fd35df30b7c4bfc49ddf8289c1a7c4",
+          "bytes": 41934
+        },
+        {
+          "path": "red-white/paper.svg",
+          "sha256": "5d2265d1c52fa5dd07bd4daa4413c3ff9877bd97945752505ef0e6fe670caa46",
+          "bytes": 1668
+        },
+        {
+          "path": "red-white/paper.png",
+          "sha256": "306edf8afb2ca1e0e7cbdec6f7123adb97c3a62caef42adf7f8aff5e3edbaca0",
+          "bytes": 41611
+        },
+        {
+          "path": "blue-merle/paper.svg",
+          "sha256": "aed3cd49abbce1e91fdd9f7715c401bb257e4e31e9222199c40ada389c95bd1b",
+          "bytes": 1669
+        },
+        {
+          "path": "blue-merle/paper.png",
+          "sha256": "8035d25d3f6ace19d9f2ce1e300d18195d93a9ee091ee7afcd7f4b28f25df87b",
+          "bytes": 40787
+        },
+        {
+          "path": "golden/paper.svg",
+          "sha256": "9a140458dc7f30bf02bc0956e3ed816d230b86a22f5354dccfe3df102456bd39",
+          "bytes": 1665
+        },
+        {
+          "path": "golden/paper.png",
+          "sha256": "d44695068206fdd43db40e67c16a2d1cb7ea17e0c7686ecd017ec9388e942308",
+          "bytes": 39447
+        }
+      ],
+      "qa": {
+        "status": "pass",
+        "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+        "notProven": [
+          "Appearance, readability and appeal; look at the PNGs at game size.",
+          "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+          "That the art matches the brief and the intent of the SVG.",
+          "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+        ],
+        "checks": [
+          {
+            "id": "lint",
+            "status": "pass",
+            "value": 0,
+            "threshold": 0,
+            "profile": "portable"
+          }
+        ],
+        "inputs": [
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/paper.svg",
+            "sha256": "0cf0e4ebe2138d0318f570d09f140970d71f6500ef28d6484679e32f4015e9b5",
+            "bytes": 1368
+          },
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/paper.palette.json",
+            "sha256": "c1f996142ddad96c96d97304f9b05a1d587f1cd0f1e88060c36c51ea0a88bcbd",
+            "bytes": 1436
+          }
+        ],
+        "outputs": [
+          {
+            "path": "black-white/paper.svg",
+            "sha256": "a3b122d3d4ed32e3cc7792c92dd44c473b6542985e7c3e8d10f02fa1248f6621",
+            "bytes": 1557
+          },
+          {
+            "path": "black-white/paper.png",
+            "sha256": "156b1276f263d35939252efaccc7f63b17fd35df30b7c4bfc49ddf8289c1a7c4",
+            "bytes": 41934
+          },
+          {
+            "path": "red-white/paper.svg",
+            "sha256": "5d2265d1c52fa5dd07bd4daa4413c3ff9877bd97945752505ef0e6fe670caa46",
+            "bytes": 1668
+          },
+          {
+            "path": "red-white/paper.png",
+            "sha256": "306edf8afb2ca1e0e7cbdec6f7123adb97c3a62caef42adf7f8aff5e3edbaca0",
+            "bytes": 41611
+          },
+          {
+            "path": "blue-merle/paper.svg",
+            "sha256": "aed3cd49abbce1e91fdd9f7715c401bb257e4e31e9222199c40ada389c95bd1b",
+            "bytes": 1669
+          },
+          {
+            "path": "blue-merle/paper.png",
+            "sha256": "8035d25d3f6ace19d9f2ce1e300d18195d93a9ee091ee7afcd7f4b28f25df87b",
+            "bytes": 40787
+          },
+          {
+            "path": "golden/paper.svg",
+            "sha256": "9a140458dc7f30bf02bc0956e3ed816d230b86a22f5354dccfe3df102456bd39",
+            "bytes": 1665
+          },
+          {
+            "path": "golden/paper.png",
+            "sha256": "d44695068206fdd43db40e67c16a2d1cb7ea17e0c7686ecd017ec9388e942308",
+            "bytes": 39447
+          }
+        ],
+        "tool": {
+          "name": "svg_render.py render",
+          "version": "0.6.0"
+        }
+      },
+      "svg": {
+        "mode": "vector",
+        "profile": "portable",
+        "zoom": 2,
+        "canvas": [
+          320,
+          320
+        ],
+        "anchor_px": null,
+        "palette_source": "file",
+        "variants": {
+          "black-white": "black-white",
+          "red-white": "red-white",
+          "blue-merle": "blue-merle",
+          "golden": "golden"
+        },
+        "images": [
+          {
+            "variant": "black-white",
+            "file": "black-white/paper.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 287533,
+            "partial_alpha": 2220,
+            "off_palette": 7401,
+            "colors": 1356
+          },
+          {
+            "variant": "red-white",
+            "file": "red-white/paper.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 287533,
+            "partial_alpha": 2220,
+            "off_palette": 7417,
+            "colors": 1333
+          },
+          {
+            "variant": "blue-merle",
+            "file": "blue-merle/paper.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 287533,
+            "partial_alpha": 2220,
+            "off_palette": 7404,
+            "colors": 1295
+          },
+          {
+            "variant": "golden",
+            "file": "golden/paper.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 287533,
+            "partial_alpha": 2220,
+            "off_palette": 7373,
+            "colors": 1238
+          }
+        ]
+      }
+    },
+    "watercolor": {
+      "schema": "codeart2d.codeart_meta.v1",
+      "art_source": "code",
+      "placeholder": false,
+      "disclosure": "code-drawn, no image model",
+      "generator": "svg_render.py",
+      "spec_sha256": "b25461218490e5a86daad257eb7c926a3683552cedba08b23b25f0015fb3b4ef",
+      "renderer": {
+        "backend": "chrome",
+        "name": "google chrome",
+        "version": "159.0.8154.113",
+        "zoom": 2,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "palette": {
+        "colors": {
+          "coat": "#353a36",
+          "coatLight": "#9b7d74",
+          "coatShade": "#282c29",
+          "cream": "#faf7ed",
+          "ear": "#9b7d74",
+          "ink": "#30352f",
+          "paper": "#e4eade",
+          "wash": "#bfcfca",
+          "blush": "#dca39a",
+          "shadow": "#c6b69e"
+        },
+        "variants": {
+          "black-white": {
+            "coat": "#353a36",
+            "coatLight": "#9b7d74",
+            "coatShade": "#282c29",
+            "cream": "#faf7ed",
+            "ear": "#9b7d74",
+            "ink": "#30352f",
+            "paper": "#e4eade",
+            "wash": "#bfcfca",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "red-white": {
+            "coat": "#76513d",
+            "coatLight": "#c28e7c",
+            "coatShade": "#5a3e2e",
+            "cream": "#fff5e5",
+            "ear": "#c28e7c",
+            "ink": "#30352f",
+            "paper": "#e4eade",
+            "wash": "#bfcfca",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "blue-merle": {
+            "coat": "#68747a",
+            "coatLight": "#a99ca4",
+            "coatShade": "#4f585d",
+            "cream": "#f4f3eb",
+            "ear": "#a99ca4",
+            "ink": "#30352f",
+            "paper": "#e4eade",
+            "wash": "#bfcfca",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "golden": {
+            "coat": "#c59a56",
+            "coatLight": "#a97738",
+            "coatShade": "#967541",
+            "cream": "#fff7e5",
+            "ear": "#a97738",
+            "ink": "#30352f",
+            "paper": "#e4eade",
+            "wash": "#bfcfca",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "black-white/watercolor.svg",
+          "sha256": "08c08a113d2d1c3f2d89f0741a1800f77bfc549ee0b2cb1b50fc286a7d62a4bd",
+          "bytes": 2188
+        },
+        {
+          "path": "black-white/watercolor.png",
+          "sha256": "4da49e96511ca44e653926fc54c490a6f44bd7040d2c3d91c8c546d077502133",
+          "bytes": 120087
+        },
+        {
+          "path": "red-white/watercolor.svg",
+          "sha256": "77b30e23a9ee20635a3f0d1a831245ada5a9cec4c7381fdac6eed83e263ff1f1",
+          "bytes": 2256
+        },
+        {
+          "path": "red-white/watercolor.png",
+          "sha256": "46a06b1a6082e1bdbaf1e50eae4b2db33ae17a687ff7e5d894b567d75400f073",
+          "bytes": 121112
+        },
+        {
+          "path": "blue-merle/watercolor.svg",
+          "sha256": "463370c1042c3240cbd8ec164c4b20d6a6faa02a068906b5e18972642df8dbc7",
+          "bytes": 2257
+        },
+        {
+          "path": "blue-merle/watercolor.png",
+          "sha256": "1254e02e27df633ccb89bc42b11bd5de440d3a0070ac0420afe3099c8e82a644",
+          "bytes": 119851
+        },
+        {
+          "path": "golden/watercolor.svg",
+          "sha256": "1591f105819c815b34a841373f5f387ac0f86fe096b280278c8bca68a96ea2b8",
+          "bytes": 2253
+        },
+        {
+          "path": "golden/watercolor.png",
+          "sha256": "564bdd9c4f14f126a4e9a675c4340f01ff1123352933599e2d4fe68487aa2baa",
+          "bytes": 120871
+        }
+      ],
+      "qa": {
+        "status": "pass",
+        "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+        "notProven": [
+          "Appearance, readability and appeal; look at the PNGs at game size.",
+          "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+          "That the art matches the brief and the intent of the SVG.",
+          "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+        ],
+        "checks": [
+          {
+            "id": "lint",
+            "status": "pass",
+            "value": 0,
+            "threshold": 0,
+            "profile": "portable"
+          }
+        ],
+        "inputs": [
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/watercolor.svg",
+            "sha256": "b25461218490e5a86daad257eb7c926a3683552cedba08b23b25f0015fb3b4ef",
+            "bytes": 2108
+          },
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/watercolor.palette.json",
+            "sha256": "66e8c5f28472ce85c28d7c72a6ffa6dbbc8ecbb5312802a8441795cffc3bf262",
+            "bytes": 1436
+          }
+        ],
+        "outputs": [
+          {
+            "path": "black-white/watercolor.svg",
+            "sha256": "08c08a113d2d1c3f2d89f0741a1800f77bfc549ee0b2cb1b50fc286a7d62a4bd",
+            "bytes": 2188
+          },
+          {
+            "path": "black-white/watercolor.png",
+            "sha256": "4da49e96511ca44e653926fc54c490a6f44bd7040d2c3d91c8c546d077502133",
+            "bytes": 120087
+          },
+          {
+            "path": "red-white/watercolor.svg",
+            "sha256": "77b30e23a9ee20635a3f0d1a831245ada5a9cec4c7381fdac6eed83e263ff1f1",
+            "bytes": 2256
+          },
+          {
+            "path": "red-white/watercolor.png",
+            "sha256": "46a06b1a6082e1bdbaf1e50eae4b2db33ae17a687ff7e5d894b567d75400f073",
+            "bytes": 121112
+          },
+          {
+            "path": "blue-merle/watercolor.svg",
+            "sha256": "463370c1042c3240cbd8ec164c4b20d6a6faa02a068906b5e18972642df8dbc7",
+            "bytes": 2257
+          },
+          {
+            "path": "blue-merle/watercolor.png",
+            "sha256": "1254e02e27df633ccb89bc42b11bd5de440d3a0070ac0420afe3099c8e82a644",
+            "bytes": 119851
+          },
+          {
+            "path": "golden/watercolor.svg",
+            "sha256": "1591f105819c815b34a841373f5f387ac0f86fe096b280278c8bca68a96ea2b8",
+            "bytes": 2253
+          },
+          {
+            "path": "golden/watercolor.png",
+            "sha256": "564bdd9c4f14f126a4e9a675c4340f01ff1123352933599e2d4fe68487aa2baa",
+            "bytes": 120871
+          }
+        ],
+        "tool": {
+          "name": "svg_render.py render",
+          "version": "0.6.0"
+        }
+      },
+      "svg": {
+        "mode": "vector",
+        "profile": "portable",
+        "zoom": 2,
+        "canvas": [
+          320,
+          320
+        ],
+        "anchor_px": null,
+        "palette_source": "file",
+        "variants": {
+          "black-white": "black-white",
+          "red-white": "red-white",
+          "blue-merle": "blue-merle",
+          "golden": "golden"
+        },
+        "images": [
+          {
+            "variant": "black-white",
+            "file": "black-white/watercolor.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 240528,
+            "partial_alpha": 7207,
+            "off_palette": 235945,
+            "colors": 4658
+          },
+          {
+            "variant": "red-white",
+            "file": "red-white/watercolor.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 240528,
+            "partial_alpha": 7207,
+            "off_palette": 236747,
+            "colors": 5171
+          },
+          {
+            "variant": "blue-merle",
+            "file": "blue-merle/watercolor.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 240528,
+            "partial_alpha": 7207,
+            "off_palette": 236464,
+            "colors": 4573
+          },
+          {
+            "variant": "golden",
+            "file": "golden/watercolor.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 240528,
+            "partial_alpha": 7207,
+            "off_palette": 236744,
+            "colors": 5108
+          }
+        ]
+      }
+    },
+    "clay": {
+      "schema": "codeart2d.codeart_meta.v1",
+      "art_source": "code",
+      "placeholder": false,
+      "disclosure": "code-drawn, no image model",
+      "generator": "svg_render.py",
+      "spec_sha256": "ae07809006de5e820dab9b09585e5ce06e2299275c5af96512e847b631ffe422",
+      "renderer": {
+        "backend": "chrome",
+        "name": "google chrome",
+        "version": "159.0.8154.113",
+        "zoom": 2,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "palette": {
+        "colors": {
+          "coat": "#353a36",
+          "coatLight": "#9b7d74",
+          "coatShade": "#282c29",
+          "cream": "#faf7ed",
+          "ear": "#9b7d74",
+          "ink": "#30352f",
+          "paper": "#e7ded3",
+          "wash": "#d2c2ad",
+          "blush": "#dca39a",
+          "shadow": "#c6b69e"
+        },
+        "variants": {
+          "black-white": {
+            "coat": "#353a36",
+            "coatLight": "#9b7d74",
+            "coatShade": "#282c29",
+            "cream": "#faf7ed",
+            "ear": "#9b7d74",
+            "ink": "#30352f",
+            "paper": "#e7ded3",
+            "wash": "#d2c2ad",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "red-white": {
+            "coat": "#76513d",
+            "coatLight": "#c28e7c",
+            "coatShade": "#5a3e2e",
+            "cream": "#fff5e5",
+            "ear": "#c28e7c",
+            "ink": "#30352f",
+            "paper": "#e7ded3",
+            "wash": "#d2c2ad",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "blue-merle": {
+            "coat": "#68747a",
+            "coatLight": "#a99ca4",
+            "coatShade": "#4f585d",
+            "cream": "#f4f3eb",
+            "ear": "#a99ca4",
+            "ink": "#30352f",
+            "paper": "#e7ded3",
+            "wash": "#d2c2ad",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          },
+          "golden": {
+            "coat": "#c59a56",
+            "coatLight": "#a97738",
+            "coatShade": "#967541",
+            "cream": "#fff7e5",
+            "ear": "#a97738",
+            "ink": "#30352f",
+            "paper": "#e7ded3",
+            "wash": "#d2c2ad",
+            "blush": "#dca39a",
+            "shadow": "#c6b69e"
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "black-white/clay.svg",
+          "sha256": "75f74da14f092a552eedf7527d98f4bbf41b6c081a07997baf0aec50231d62a5",
+          "bytes": 2914
+        },
+        {
+          "path": "black-white/clay.png",
+          "sha256": "c78d8c0452c9afc243a05fe2ef51513d7b3cff761abc48da73a66f5168e4f6da",
+          "bytes": 133547
+        },
+        {
+          "path": "red-white/clay.svg",
+          "sha256": "6ce8582acdc5b4643a357bc84e3a55383363964bfd0e44e281415dd0f1fb48e4",
+          "bytes": 3004
+        },
+        {
+          "path": "red-white/clay.png",
+          "sha256": "4f358c07d7069073de294900d3f2ad7d1b515d85ceb7dfb78c1ecf10d5beef1f",
+          "bytes": 136715
+        },
+        {
+          "path": "blue-merle/clay.svg",
+          "sha256": "79de13dd892388b234d61074ae22db4a08e9135eb2e7d85a6ad4d825b4e95bd5",
+          "bytes": 3005
+        },
+        {
+          "path": "blue-merle/clay.png",
+          "sha256": "852269f5ffe5ddda62a5d77b26ac287cc92fb770e8ff52606c7e3be58d77fe3a",
+          "bytes": 138504
+        },
+        {
+          "path": "golden/clay.svg",
+          "sha256": "2c86fbc10f8ac4e84ecfa6f3df3bc91ee87cac823fb859cd70f28f06a7567511",
+          "bytes": 3001
+        },
+        {
+          "path": "golden/clay.png",
+          "sha256": "9fe26f1e5abf5743a901b6e99d64c0e01002937a89bdad4edd5dc6d36cfa07bb",
+          "bytes": 138529
+        }
+      ],
+      "qa": {
+        "status": "pass",
+        "method": "svg_render.py render: every variant's compiled SVG passed codeart_core.lint_portable_svg (portable profile) before rasterizing",
+        "notProven": [
+          "Appearance, readability and appeal; look at the PNGs at game size.",
+          "Agreement with other renderers on this machine; run svg_render.py doctor (renders are bit-exact only for the recorded renderer version).",
+          "That the art matches the brief and the intent of the SVG.",
+          "Pixel gates: vector renders are anti-aliased by design, so partial alpha and colours outside the palette are expected and not checked (render with --crisp for pixel art)."
+        ],
+        "checks": [
+          {
+            "id": "lint",
+            "status": "pass",
+            "value": 0,
+            "threshold": 0,
+            "profile": "portable"
+          }
+        ],
+        "inputs": [
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/clay.svg",
+            "sha256": "ae07809006de5e820dab9b09585e5ce06e2299275c5af96512e847b631ffe422",
+            "bytes": 2782
+          },
+          {
+            "path": "../../../public/art/avatar-style-studies/sources/clay.palette.json",
+            "sha256": "4c0ec7565a173363f43149069dbdcec71ee76e3bbf91c5f68c8f2900a2382546",
+            "bytes": 1436
+          }
+        ],
+        "outputs": [
+          {
+            "path": "black-white/clay.svg",
+            "sha256": "75f74da14f092a552eedf7527d98f4bbf41b6c081a07997baf0aec50231d62a5",
+            "bytes": 2914
+          },
+          {
+            "path": "black-white/clay.png",
+            "sha256": "c78d8c0452c9afc243a05fe2ef51513d7b3cff761abc48da73a66f5168e4f6da",
+            "bytes": 133547
+          },
+          {
+            "path": "red-white/clay.svg",
+            "sha256": "6ce8582acdc5b4643a357bc84e3a55383363964bfd0e44e281415dd0f1fb48e4",
+            "bytes": 3004
+          },
+          {
+            "path": "red-white/clay.png",
+            "sha256": "4f358c07d7069073de294900d3f2ad7d1b515d85ceb7dfb78c1ecf10d5beef1f",
+            "bytes": 136715
+          },
+          {
+            "path": "blue-merle/clay.svg",
+            "sha256": "79de13dd892388b234d61074ae22db4a08e9135eb2e7d85a6ad4d825b4e95bd5",
+            "bytes": 3005
+          },
+          {
+            "path": "blue-merle/clay.png",
+            "sha256": "852269f5ffe5ddda62a5d77b26ac287cc92fb770e8ff52606c7e3be58d77fe3a",
+            "bytes": 138504
+          },
+          {
+            "path": "golden/clay.svg",
+            "sha256": "2c86fbc10f8ac4e84ecfa6f3df3bc91ee87cac823fb859cd70f28f06a7567511",
+            "bytes": 3001
+          },
+          {
+            "path": "golden/clay.png",
+            "sha256": "9fe26f1e5abf5743a901b6e99d64c0e01002937a89bdad4edd5dc6d36cfa07bb",
+            "bytes": 138529
+          }
+        ],
+        "tool": {
+          "name": "svg_render.py render",
+          "version": "0.6.0"
+        }
+      },
+      "svg": {
+        "mode": "vector",
+        "profile": "portable",
+        "zoom": 2,
+        "canvas": [
+          320,
+          320
+        ],
+        "anchor_px": null,
+        "palette_source": "file",
+        "variants": {
+          "black-white": "black-white",
+          "red-white": "red-white",
+          "blue-merle": "blue-merle",
+          "golden": "golden"
+        },
+        "images": [
+          {
+            "variant": "black-white",
+            "file": "black-white/clay.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 283731,
+            "partial_alpha": 2208,
+            "off_palette": 249280,
+            "colors": 4928
+          },
+          {
+            "variant": "red-white",
+            "file": "red-white/clay.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 283731,
+            "partial_alpha": 2208,
+            "off_palette": 251586,
+            "colors": 5143
+          },
+          {
+            "variant": "blue-merle",
+            "file": "blue-merle/clay.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 283731,
+            "partial_alpha": 2208,
+            "off_palette": 250982,
+            "colors": 5216
+          },
+          {
+            "variant": "golden",
+            "file": "golden/clay.png",
+            "scale": 2,
+            "size": [
+              640,
+              640
+            ],
+            "anchor_px": null,
+            "visible": 283731,
+            "partial_alpha": 2208,
+            "off_palette": 251819,
+            "colors": 5376
+          }
+        ]
+      }
+    }
+  }
+}

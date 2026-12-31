@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "golden-corgi-photo",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "p": "#fffaf0",
+    "s": "#dbe4dc",
+    "d": "#c59a56",
+    "w": "#fff7e8",
+    "k": "#29332d",
+    "l": "#c6b99f"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        ".......bbpppppppppppppppbb......",
+        "......bbbpssssssssssssspbbb.....",
+        ".....bbbbpssssssssssssspbbbb....",
+        "....bbbbbpssssssssssssspbbbbb...",
+        "....bbbbbpsssdsssssssdspbbbbb...",
+        "...bbbbbbpsssddsssssddspbbbbbb..",
+        "...bbbbbbpsssdddwwdddsspbbbbbb..",
+        "..bbbbbbbpsssdddwwdddsspbbbbbbb.",
+        "..bbbbbbbpsssdddwwdddsspbbbbbbb.",
+        "..bbbbbbbpsssdkdwwdkdsspbbbbbbb.",
+        "..bbbbbbbpsssdddwwdddsspbbbbbbb.",
+        "..bbbbbbbpsssdwwwwwwdsspbbbbbbb.",
+        ".bbbbbbbbpsssdwwkkwwdsspbbbbbbbb",
+        "..bbbbbbbpsssdwwwwwwdsspbbbbbbb.",
+        "..bbbbbbbpssssssssssssspbbbbbbb.",
+        "..bbbbbbbpssssssssssssspbbbbbbb.",
+        "..bbbbbbbpssssssssssssspbbbbbbb.",
+        "..bbbbbbbpppppppppppppppbbbbbbb.",
+        "...bbbbbbpppppppppppppppbbbbbb..",
+        "...bbbbbbppplllllllllpppbbbbbb..",
+        "....bbbbbpppppppppppppppbbbbb...",
+        "....bbbbbpppppppppppppppbbbbb...",
+        ".....bbbbpppppppppppppppbbbb....",
+        "......bbbpppppppppppppppbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b..............."
+      ]
+    }
+  ]
+}

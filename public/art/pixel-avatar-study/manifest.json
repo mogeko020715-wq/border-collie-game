@@ -1,0 +1,17 @@
+{
+  "status": "design-study-not-integrated",
+  "art_source": "code",
+  "disclosure": "code-drawn, no image model",
+  "canvas": [
+    64,
+    64
+  ],
+  "source": "puppy.pixelspec.json",
+  "image": "render-v1/black-white/frames/puppy-pixel-portrait.png",
+  "qa": "qa.json",
+  "remaining": [
+    "四种毛色",
+    "表情与动作",
+    "用户确认后生产接入"
+  ]
+}

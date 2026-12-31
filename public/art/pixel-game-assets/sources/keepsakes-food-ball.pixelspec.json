@@ -1,0 +1,67 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "food-ball",
+  "canvas": [
+    32,
+    32
+  ],
+  "palette": {
+    "b": "#f4ead3",
+    "o": "#766f55",
+    "w": "#fff8e8",
+    "a": "#c7aa72",
+    "d": "#4e5c4a",
+    "p": "#d9928c",
+    "g": "#91a68b"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "................................",
+        "................b...............",
+        "...........bbbbbbbbbbb..........",
+        ".........bbbbbbbbbbbbbbb........",
+        ".......bbbbbbbbgbbbbbbbbbb......",
+        "......bbbbbgggggggggbbbbbbb.....",
+        ".....bbbbgggggggggggggbbbbbb....",
+        "....bbbbgggggggggggggggbbbbbb...",
+        "....bbbgggggggggggggggggbbbbb...",
+        "...bbbgggggggggggggggggggbbbbb..",
+        "...bbbgggggwgggggggggggggbbbbb..",
+        "..bbbgggggwwwgggggggggggggbbbbb.",
+        "..bbbggggwwwwwggggggggggggbbbbb.",
+        "..bbbgggggwwwggggggwggggggbbbbb.",
+        "..bbbggggggwggggggwwwgggggbbbbb.",
+        "..bbgggggggggggggwwwwwgggggbbbb.",
+        ".bbbbgggggggggggggwwwgggggbbbbbb",
+        "..bbbggggggggggggggwggggggbbbbb.",
+        "..bbbggggggggwggggggggggggbbbbb.",
+        "..bbbgggggggwwwgggggggggggbbbbb.",
+        "..bbbbgggggwwwwwgggggggggbbbbbb.",
+        "..bbbbggggggwwwggggggggggbbbbbb.",
+        "...bbbbggggggwggggggggggbbbbbb..",
+        "...bbbbbggggggggggggggaaaaaaab..",
+        "....bbbbbgggggggggggggaaaaaaa...",
+        "....bbbbbbbgggggggggbbaaaaaaa...",
+        ".....bbbbbbbbbbgbbbbbbbbbbbb....",
+        "......bbbbbbbbbbbbbbbbbbbbb.....",
+        ".......bbbbbbbbbbbbbbbbbbb......",
+        ".........bbbbbbbbbbbbbbb........",
+        "...........bbbbbbbbbbb..........",
+        "................b..............."
+      ]
+    }
+  ]
+}

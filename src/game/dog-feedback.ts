@@ -38,6 +38,7 @@ const RESULT_REACTIONS: Record<string, string> = {
 }
 
 export function resultReactionFor(game: GameState) {
+  if (game.lastCompanionActivity?.activityOutcomeId === 'owner-touch-stop') return '水喝过了，被角也拢好了，今晚就靠着主人休息'
   const specific = RESULT_REACTIONS[currentEvent(game).id]
   if (specific) return specific
   if (game.lastKeepsake) return '主人把东西收好了，你还在旁边看盒子'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Gift, LockKeyhole } from 'lucide-react'
+import PixelUiIcon from './PixelUiIcon'
 import KeepsakeArt from './KeepsakeArt'
 import KeepsakeDetailDialog from './KeepsakeDetailDialog'
 import { EDITION_EVENTS, ageLabel } from '../../game/dog-story'
@@ -22,7 +22,7 @@ export default function KeepsakeCollection({ game, unlockedKeepsakes }: Keepsake
   return (
     <section className="keepsake-collection keepsake-visual-collection" aria-label="珍贵回忆物图鉴">
       <div className="keepsake-collection-heading">
-        <span><Gift size={15} />珍贵回忆盒</span>
+        <span><PixelUiIcon name="gift" size={15} />珍贵回忆盒</span>
         <div><strong>{unlockedKeepsakes.size}/{KEEPSAKES.length}</strong>
           {unlockedKeepsakes.size > 0 && <button className="personality-toggle" onClick={() => setShowAll(current => !current)} aria-expanded={showAll}>{showAll ? '已收藏' : '查看全部'}</button>}
         </div>
@@ -46,7 +46,7 @@ export default function KeepsakeCollection({ game, unlockedKeepsakes }: Keepsake
                 aria-label={isUnlocked ? `查看纪念物：${keepsake.id}` : fullOnly ? `完整版限定：${keepsake.id}` : `尚未收藏：${keepsake.id}`}
               >
                 <span className="keepsake-card-icon">
-                  {isUnlocked ? <KeepsakeArt id={keepsake.id} /> : <LockKeyhole size={22} />}
+                  {isUnlocked ? <KeepsakeArt id={keepsake.id} /> : <PixelUiIcon name="lock" size={22} />}
                 </span>
                 <div>
                   <span>{keepsake.category}{source ? ` · ${ageLabel(source.age)}` : ''}</span>

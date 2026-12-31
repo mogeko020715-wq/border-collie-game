@@ -1,0 +1,74 @@
+{
+  "schema": "codeart2d.pixelspec.v1",
+  "name": "first-year-unlocked",
+  "canvas": [
+    40,
+    40
+  ],
+  "palette": {
+    "m": "#c39a55",
+    "d": "#896835",
+    "s": "#f5ead1",
+    "w": "#fffaf0",
+    "l": "#8e8b81",
+    "a": "#896835"
+  },
+  "variants": {
+    "base": {}
+  },
+  "outline": {
+    "mode": "none"
+  },
+  "layers": [
+    {
+      "name": "pixel-art",
+      "z": 0,
+      "origin": [
+        0,
+        0
+      ],
+      "rows": [
+        "........................................",
+        "........................................",
+        "....................m...................",
+        "...............mmmmmmmmmmm..............",
+        ".............mmmmmmmmmmmmmmm............",
+        "...........mmmmmmmmmsmmmmmmmmm..........",
+        "..........mmmmmmsssssssssmmmmmm.........",
+        ".........mmmmmsssssswssssssmmmmm........",
+        "........mmmmmssswwwwwwwwwsssmmmmm.......",
+        "........mmmmsswwwwwwwwwwwwwssmmmm.......",
+        ".......mmmmsswwwwwwwwwwwawwwssmmmm......",
+        ".......mmmsswwwwwwwwwwaaaaawwssmmm......",
+        "......mmmmsswwwwwwwwwwwwawwwwssmmmm.....",
+        "......mmmsswwwwwaaaawwwwawwwwwssmmm.....",
+        "......mmmsswwwwaaaaaawwwwwwwwwssmmm.....",
+        "......mmmsswwwwaaaaaawwwwwwwwwssmmm.....",
+        "......mmmsswwwwaaaaaawwwwwwwwwssmmm.....",
+        ".....mmmsswwwwwaaaaaawwwwwwwwwwssmmm....",
+        "......mmmsswwwwaaaaaawwwwwwwwwssmmm.....",
+        "......mmmsswwwwwwwwwwawwwwwwwwssmmm.....",
+        "......mmmsswwwwwwwwwwwawwwwwwwssmmm.....",
+        "......mmmsswwwwwwwwwwwwawwwwwwssmmm.....",
+        "......mmmmsswwwwwwwwwwwwawwwwssmmmm.....",
+        ".......mmmsswwwwwwwwwwwwwawwwssmmm......",
+        ".......mmmmsswwwwwwwwwwwwwwwssmmmm......",
+        "........mmmmsswwwwwwwwwwwwwssmmmm.......",
+        "........mmmmmssswwwwwwwwwsssmmmmm.......",
+        ".........mmmmmsssssswssssssmmmmm........",
+        "..........mmmmmmsssssssssmmmmmm.........",
+        "...........mmmmmmmmmsmmmmmmmmm..........",
+        "...........ddmmmmmmmmmmmmmmmdd..........",
+        "...........ddmmmmmmmmmmmmmmmdd..........",
+        "...........ddmmmmmmmmmmmmmmmdd..........",
+        "..........dddmmdddmmdmmdddmmdd..........",
+        "..........dddddddddmdmddddddddd.........",
+        "..........dddd...ddddddd...dddd.........",
+        "..........dd......ddddd......dd.........",
+        "...................ddd..................",
+        "....................d...................",
+        "........................................"
+      ]
+    }
+  ]
+}

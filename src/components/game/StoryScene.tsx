@@ -20,7 +20,7 @@ export default function StoryScene({ game, eventId }: StorySceneProps) {
         <HomeLandscape home={game.home} />
       </svg>
       <span className="story-scene-name">{mentor.name} · 狗前辈</span>
-      <DogFigure name={game.name} coat={game.coat} className="story-player-figure" contextLabel="成长场景插画" />
+      <DogFigure name={game.name} coat={game.coat} className="story-player-figure" pose="stand" contextLabel="成长场景插画" />
       <div className="story-mentor-figure"><CompanionPortrait companion={mentor} /></div>
     </div>
   )

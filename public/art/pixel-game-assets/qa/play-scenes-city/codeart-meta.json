@@ -1,0 +1,128 @@
+{
+  "schema": "codeart2d.codeart_meta.v1",
+  "art_source": "code",
+  "placeholder": false,
+  "disclosure": "code-drawn, no image model",
+  "generator": "render_pixelspec.py",
+  "spec_sha256": "05d8a69fae24dece7ca6c566c7508dfb04377ab721af29aacc057fa954f2a3a2",
+  "renderer": {
+    "name": "codeart_core.render_pixelspec",
+    "version": "1.1"
+  },
+  "palette": {
+    "colors": {
+      "i": "#e5dfd2",
+      "p": "#d8c7a7",
+      "f": "#b7b9a4",
+      "s": "#f4efdf",
+      "m": "#a7b6a7",
+      "g": "#a4b09b",
+      "b": "#927959",
+      "r": "#c2aa85"
+    },
+    "variants": {
+      "base": {}
+    }
+  },
+  "outputs": [
+    {
+      "path": "base/frames/city.png",
+      "sha256": "3a59ee0259fbf6fcc5614d002526f792219bc1c9ff66eb2b0975c347dd0eee96",
+      "bytes": 450
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "render_pixelspec.py: every published frame PNG is read back and measured with codeart_core.qa_pixels against the resolved palette of its variant (alpha census, exact palette lookup and, with an outline, 4-neighbour outline gaps and L-corners); each check is the worst frame against its gate in codeart_core.QA_PIXEL_GATES",
+    "notProven": [
+      "Readability, silhouette and appeal at game scale; check them on a review sheet (pixel_qa.py --review).",
+      "Motion, timing and spacing between frames; numbers do not judge animation quality.",
+      "That the art matches the brief and the intent of the spec.",
+      "Outline continuity and L-corners: the spec has no outline, so they were not measured."
+    ],
+    "checks": [
+      {
+        "id": "partial_alpha",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "off_palette",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0
+      },
+      {
+        "id": "outline_gaps",
+        "status": "skipped",
+        "value": null,
+        "threshold": 0
+      },
+      {
+        "id": "l_corners",
+        "status": "skipped",
+        "value": null,
+        "threshold": 10
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../../../public/art/pixel-game-assets/sources/play-scenes-city.pixelspec.json",
+        "sha256": "05d8a69fae24dece7ca6c566c7508dfb04377ab721af29aacc057fa954f2a3a2",
+        "bytes": 5674
+      }
+    ],
+    "outputs": [
+      {
+        "path": "base/frames/city.png",
+        "sha256": "3a59ee0259fbf6fcc5614d002526f792219bc1c9ff66eb2b0975c347dd0eee96",
+        "bytes": 450
+      }
+    ],
+    "tool": {
+      "name": "render_pixelspec.py",
+      "version": "0.6.0"
+    },
+    "frames": [
+      {
+        "file": "base/frames/city.png",
+        "variant": "base",
+        "frame": "city",
+        "visible": 4608,
+        "partial_alpha": 0,
+        "off_palette": 0,
+        "colors": 8,
+        "orphans": 0,
+        "l_corners": null,
+        "outline_gaps": null,
+        "bbox": [
+          0,
+          0,
+          96,
+          48
+        ]
+      }
+    ]
+  },
+  "pixelspec": {
+    "name": "city",
+    "schema": "codeart2d.pixelspec.v1",
+    "canvas": [
+      96,
+      48
+    ],
+    "anchor_px": null,
+    "outline": "none",
+    "variants": {
+      "base": "base"
+    },
+    "frames": [
+      {
+        "index": null,
+        "name": null,
+        "file": "frames/city.png"
+      }
+    ]
+  }
+}
