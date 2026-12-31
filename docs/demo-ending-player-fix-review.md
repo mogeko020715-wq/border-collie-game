@@ -147,3 +147,4 @@
 - 新实图：`coordinator-farewell-320x568.png`、`coordinator-choice-320x568.png`，均已回读。
 - 当前共享工作区的全量 lint 被未接入的 `scripts/export-story-scenes.tsx:60` 未使用变量阻断；该候选不纳入发布。独立发布快照已完成 `npm ci`、`check`、全量 `lint` 与双版本构建，全部通过。
 - 本结论为正式构建和真实浏览器路径复验，不替代用户手机浏览器／小红书新构建复测；反馈暂不关闭。
+- 公开功能提交 `7c3bd9b` 已由 Actions `52996838799` 成功构建与部署。线上 `demo-Cz1vfOtq.js` 与本地构建 SHA-256 一致，为 `1e33471b1f795f53d9fdf71de61b269a9bcf69e71d3085bb16db82391807cc87`；本机公网 Chrome 下载脚本超时，公网整局复验仍待完成。

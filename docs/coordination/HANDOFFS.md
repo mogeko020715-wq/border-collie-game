@@ -2326,3 +2326,63 @@
 
 需要谁继续配合：
 - 公开推送后核对 Actions 与线上脚本；用户在新网页／小工具包复测结局。反馈在用户手机确认前不关闭。
+
+
+## 2027-01-01 · 公开部署结果：Demo 结局修复已上线
+
+任务状态：公开构建与部署成功；公网整局结局复验受本机下载限制，待用户手机复测。
+
+已完成：
+- 功能提交 `7c3bd9bc16adc7a3070d50cbc1f6dce466bf84d8` 已推送公开 `main`，Actions `52996838799` 的 build／deploy 成功。
+- 公网 Demo 读取新版命名页，线上 `demo-Cz1vfOtq.js` 与本地构建逐字节一致；SHA-256 为 `1e33471b1f795f53d9fdf71de61b269a9bcf69e71d3085bb16db82391807cc87`。
+- 同哈希正式构建的 20 段、12 字名字、四种尺寸、纪念图、继续回退与单次重开均已通过。
+
+未完成：
+- 本机 Chrome 公网 JS 请求超时，不能将公网整局复验写成通过。
+- 用户手机浏览器与小红书新构建复测，平台导航网络错误另案处理。
+
+修改文件：
+- 功能代码与素材见 `7c3bd9b`；本条仅更新发布记录，不再修改生产代码。
+
+验证命令及结果：
+- `gh run watch 52996838799 --exit-status` 成功。
+- 公网脚本 `curl --compressed` 下载后与 `dist/assets/demo-Cz1vfOtq.js` 的 `cmp` 和 SHA-256 一致。
+- 临时测试脚本、隔离浏览器资料与发布快照已清理。
+
+截图或文本包：
+- 同哈希正式构建的 `coordinator-farewell-320x568.png`、`coordinator-choice-320x568.png`；没有把未加载成功的公网页面冒充实图。
+
+与其他 agent 的冲突：
+- 本地私有备份提交未推送；未接入场景候选继续由原负责人处理。
+
+需要谁继续配合：
+- 用户打开 https://mogeko020715-wq.github.io/border-collie-game/demo.html 复测两岁结局；确认前不关闭反馈，不开始评论分享。
+
+
+## 2027-01-01 · 排版视觉 → 总协调／用户：三组中性剧情场景候选可评审
+
+任务状态：可评审（素材、筛选页、手机验收与构建通过；未接入剧情、未发布）
+
+已完成：
+- `pixel-story-scenes.ts`、`StorySceneArt.tsx`：13 个场景差分 × 4 毛色，52 张 96×64 原生像素 PNG，code-drawn, no image model。
+- 诊所三时点、新窝四家庭、三地洗澡两年龄均按用户文案绘制；真实毛色与伙伴来自现有游戏组件和档案样例。
+- `scripts/export-story-scenes.tsx` 输出 PNG、PixelSpec、manifest、QA 与筛选页，并接入 `export-art-assets.tsx`、素材首页和 README。
+- 修正伙伴色键不同步、同窝肤色缺键，以及预览筛选脚本缺少闭合括号的问题；最终实际交互通过。
+
+验证命令及结果：
+- `npm run export:art`、`npm run check`、`npm run lint`、`npm run build` 全部通过，仅既有 chunk 体积提示。
+- 52 份渲染 QA 与三张代表 `pixel_qa --strict` 均为 pass，无 WARN／FAIL；outline 未启用，对应两项检查 skipped。
+- 独立 Chrome：16 种筛选组合、104 个下载地址、390×844 无横向溢出、无效查询回退、脚本异常 0、资源失败 0、localStorage 0。
+
+截图：
+- `docs/screenshots/story-scenes/desktop-all-black-white.png`
+- `desktop-bath-blue-merle.png`
+- `mobile-bath-blue-merle.png`
+- `mobile-home-golden.png`
+- `verification.json`；评审：`docs/art-assets-review.md` 末节。
+
+未完成与冲突：
+- 尚未接入任何正式事件或选择结果，也未改动剧情、数值、存档和 Demo 内容。
+- 需用户先确认中性构图，再另行安排事件接入与结果差分。其他任务的公开发布不包含本批。
+
+下一步：用户在 `http://127.0.0.1:4184/art/story-scenes/index.html` 验收三组中性场景。未提交、打包、上传或发布。

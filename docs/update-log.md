@@ -1879,3 +1879,20 @@
 - `compat:css`、`check`、网页双版本和小工具双版本构建通过。独立发布快照另完成 `npm ci`、`check`、全量 `lint` 与双版本构建，新脚本为 `demo-Cz1vfOtq.js`。
 - 当前共享工作区的全量 lint 被未接入的 `scripts/export-story-scenes.tsx:60` 阻断，该候选及其组件、数据、静态页没有进入公开快照，也未代改或删除。
 - 发布记录：`docs/demo-ending-player-fix-review.md` 第八节；新实图为 `coordinator-farewell-320x568.png` 与 `coordinator-choice-320x568.png`。手机浏览器与小红书继续按新构建复测，平台导航网络错误和评论分享不在本批。
+
+
+## 2027-01-01 · Demo 结局修复公开部署结果
+
+- 功能提交 `7c3bd9bc16adc7a3070d50cbc1f6dce466bf84d8` 已推送到公开 `main`，[Actions 52996838799](https://github.com/mogeko020715-wq/border-collie-game/actions/runs/52996838799) 的 build 与 deploy 均成功。
+- [公开 Demo](https://mogeko020715-wq.github.io/border-collie-game/demo.html) 已读取新版命名页，线上脚本为 `demo-Cz1vfOtq.js`；下载文件与本地构建的 SHA-256 均为 `1e33471b1f795f53d9fdf71de61b269a9bcf69e71d3085bb16db82391807cc87`。
+- 本机 Chrome 对线上脚本的请求再次超时，公网整局结局复验不记为通过；真实 20 段、长名字、小屏和重开结果以同哈希正式构建的实测为准。
+- 本地私有备份提交 `cf8d190` 未推送。未接入场景候选、评论分享与运营草稿未公开；小红书跨工具导航仍按原网络错误单独处理。
+
+
+## 2027-01-01 · 诊所、新窝与三地洗澡中性场景候选
+
+- 按用户提供的三组画面文案，完成 13 个原生像素场景差分 × 4 种毛色，共 52 张 PNG；保留真实年龄、毛色、伙伴物种和同窝关系。
+- 诊所区分肉干袋、分段肉干与成年无针具；新窝区分独宠、远处狗伙伴、高处猫伙伴和牧场同窝；洗澡区分城市浴缸、乡村木桶和草原温水擦洗及年龄体型。
+- 素材页 `http://127.0.0.1:4184/art/story-scenes/index.html` 可筛选、下载 PNG／PixelSpec，并由 `npm run export:art` 持续生成。52 份渲染 QA 与三张代表严格 QA 均通过，无 WARN／FAIL。
+- 16 种筛选组合、104 个下载地址、390×844 手机布局、零脚本／资源错误和零存储写入通过。实图与验证数据在 `docs/screenshots/story-scenes/`，评审在 `docs/art-assets-review.md` 末节。
+- 最终 `export:art`、`check`、`lint`、双版本构建通过，仅有既有 chunk 体积提示。**本批只是中性构图候选，未接入剧情或选择结果，未提交、上传或发布。**
